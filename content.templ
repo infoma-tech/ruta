@@ -1,0 +1,326 @@
+package ruta
+
+// BadgeProps configures Badge.
+type BadgeProps struct {
+	// Tone is the role of the status. Two different meanings in the same
+	// tone side by side (status and priority) become indistinguishable: give
+	// them different tones or show one as text.
+	Tone Tone
+	// Dot shows a dot in the tone color instead of a filled pill.
+	Dot   bool
+	Attrs templ.Attributes
+}
+
+// Badge shows the short status of an object. Units, counts and categories
+// are plain text, not badges: when everything is a pill, a pill stops
+// meaning "status".
+templ Badge(p BadgeProps) {
+	<span class={ cls("r-badge", mod("r-tone-", string(p.Tone)), when(p.Dot, "r-badge-dot")) } { p.Attrs... }>
+		{ children... }
+	</span>
+}
+
+// CalloutProps configures Callout.
+type CalloutProps struct {
+	// Tone defaults to Info.
+	Tone  Tone
+	Title string
+	// Icon overrides the tone's icon; "-" hides it.
+	Icon string
+	// Actions renders on the trailing side.
+	Actions templ.Component
+	Attrs   templ.Attributes
+}
+
+func calloutIcon(t Tone, icon string) string {
+	if icon != "" {
+		return icon
+	}
+	switch t {
+	case Success:
+		return "circle-check"
+	case Warning:
+		return "alert-triangle"
+	case Danger:
+		return "circle-x"
+	default:
+		return "info"
+	}
+}
+
+// Callout is a message in the flow of the page: an explanation, a warning
+// or an error about the whole section. For the result of an action use Toast.
+templ Callout(p CalloutProps) {
+	<div
+		class={ cls("r-callout", "r-tone-"+string(or(p.Tone, Info))) }
+		if p.Tone == Danger {
+			role="alert"
+		}
+		{ p.Attrs... }
+	>
+		if calloutIcon(p.Tone, p.Icon) != "-" {
+			<span class="r-callout-icon">
+				@Icon(calloutIcon(p.Tone, p.Icon))
+			</span>
+		}
+		<div class="r-callout-body">
+			if p.Title != "" {
+				<p class="r-callout-title">{ p.Title }</p>
+			}
+			{ children... }
+		</div>
+		if hasSlot(p.Actions) {
+			<div class="r-callout-actions">
+				@p.Actions
+			</div>
+		}
+	</div>
+}
+
+// CardProps configures Card.
+type CardProps struct {
+	Title string
+	// HeadingLevel of the title, 1–4; defaults to 2.
+	HeadingLevel int
+	Description  string
+	// Actions renders in the header, on the trailing side.
+	Actions templ.Component
+	// Flush removes body padding, for a table that spans the card.
+	Flush bool
+	Attrs templ.Attributes
+}
+
+// Card is a bordered surface (no shadow) for one group of content. Do not
+// nest cards: inside a card, use Section or DescriptionList.
+templ Card(p CardProps) {
+	<section class={ cls("r-card", when(p.Flush, "r-card-flush")) } { p.Attrs... }>
+		if p.Title != "" || hasSlot(p.Actions) {
+			<header class="r-card-head">
+				<div>
+					if p.Title != "" {
+						@heading(headingLevel(p.HeadingLevel), "r-card-title", p.Title)
+					}
+					if p.Description != "" {
+						<p class="r-card-desc">{ p.Description }</p>
+					}
+				</div>
+				if hasSlot(p.Actions) {
+					<div class="r-actions">
+						@p.Actions
+					</div>
+				}
+			</header>
+		}
+		<div class="r-card-body">
+			{ children... }
+		</div>
+	</section>
+}
+
+templ heading(level int, class, text string) {
+	switch level {
+		case 1:
+			<h1 class={ class }>{ text }</h1>
+		case 3:
+			<h3 class={ class }>{ text }</h3>
+		case 4:
+			<h4 class={ class }>{ text }</h4>
+		default:
+			<h2 class={ class }>{ text }</h2>
+	}
+}
+
+// PageHeadProps configures PageHead.
+type PageHeadProps struct {
+	Title string
+	// Subtitle explains what the page is for. Do not repeat the title.
+	Subtitle string
+	// BackHref adds a back link above the title (detail pages). BackLabel
+	// defaults to the locale's Back.
+	BackHref  string
+	BackLabel string
+	// Actions are the page actions; at most one of them is Primary.
+	Actions templ.Component
+	Attrs   templ.Attributes
+}
+
+// PageHead renders the page heading (the only h1) with actions on the
+// trailing side.
+templ PageHead(p PageHeadProps) {
+	<header class="r-page-head" { p.Attrs... }>
+		<div class="r-page-head-text">
+			if p.BackHref != "" {
+				<a class="r-back" href={ templ.SafeURL(p.BackHref) }>
+					@Icon("arrow-left")
+					{ or(p.BackLabel, LocaleFrom(ctx).Back) }
+				</a>
+			}
+			<h1 class="r-page-title">{ p.Title }</h1>
+			if p.Subtitle != "" {
+				<p class="r-page-sub">{ p.Subtitle }</p>
+			}
+		</div>
+		if hasSlot(p.Actions) {
+			<div class="r-actions r-page-actions">
+				@p.Actions
+			</div>
+		}
+	</header>
+}
+
+// SectionProps configures Section.
+type SectionProps struct {
+	Title       string
+	Description string
+	// HeadingLevel of the title, 1–4; defaults to 2.
+	HeadingLevel int
+	Actions      templ.Component
+	Attrs        templ.Attributes
+}
+
+// Section is a named part of a page: the heading sits above the content,
+// actions on the trailing side. It is the system's only section heading style.
+templ Section(p SectionProps) {
+	<section class="r-section" { p.Attrs... }>
+		<header class="r-section-head">
+			<div>
+				@heading(headingLevel(p.HeadingLevel), "r-section-title", p.Title)
+				if p.Description != "" {
+					<p class="r-section-desc">{ p.Description }</p>
+				}
+			</div>
+			if hasSlot(p.Actions) {
+				<div class="r-actions">
+					@p.Actions
+				</div>
+			}
+		</header>
+		{ children... }
+	</section>
+}
+
+// EmptyStateProps configures EmptyState.
+type EmptyStateProps struct {
+	Icon  string
+	Title string
+	// Description says what will appear here and how to start.
+	Description string
+	// Compact renders a single "nothing found" line for a filtered list,
+	// without icon or actions.
+	Compact bool
+	Attrs   templ.Attributes
+}
+
+// EmptyState fills an empty list or section. The first-step actions are
+// children. Do not render table column headers above it.
+templ EmptyState(p EmptyStateProps) {
+	if p.Compact {
+		<p class="r-empty r-empty-compact" { p.Attrs... }>{ p.Title }</p>
+	} else {
+		<div class="r-empty" { p.Attrs... }>
+			<span class="r-empty-icon">
+				@Icon(or(p.Icon, "inbox"))
+			</span>
+			<p class="r-empty-title">{ p.Title }</p>
+			if p.Description != "" {
+				<p class="r-empty-desc">{ p.Description }</p>
+			}
+			<div class="r-actions">
+				{ children... }
+			</div>
+		</div>
+	}
+}
+
+// DescItem is one label–value pair. Value is text; Content replaces it with
+// markup (a badge, a link).
+type DescItem struct {
+	Label   string
+	Value   string
+	Content templ.Component
+}
+
+// DescriptionListProps configures DescriptionList.
+type DescriptionListProps struct {
+	Items []DescItem
+	// Inline puts labels beside values instead of above them.
+	Inline bool
+	Attrs  templ.Attributes
+}
+
+// DescriptionList shows label–value pairs, such as the details of an object.
+// An empty value renders as an em dash.
+templ DescriptionList(p DescriptionListProps) {
+	<dl class={ cls("r-dl", when(p.Inline, "r-dl-inline")) } { p.Attrs... }>
+		for _, it := range p.Items {
+			<div class="r-dl-row">
+				<dt>{ it.Label }</dt>
+				<dd>
+					if it.Content != nil {
+						@it.Content
+					} else {
+						{ or(it.Value, "—") }
+					}
+				</dd>
+			</div>
+		}
+	</dl>
+}
+
+// StepperProps configures Stepper.
+type StepperProps struct {
+	Steps []string
+	// Current is the zero-based index of the current step; earlier steps
+	// count as done.
+	Current int
+	// Label defaults to the locale's Steps.
+	Label string
+	Attrs templ.Attributes
+}
+
+// Stepper shows progress through a multi-step form or process.
+templ Stepper(p StepperProps) {
+	<ol class="r-stepper" aria-label={ or(p.Label, LocaleFrom(ctx).Steps) } { p.Attrs... }>
+		for i, s := range p.Steps {
+			<li
+				class={ cls("r-step", when(i < p.Current, "r-step-done"), when(i == p.Current, "r-step-current")) }
+				if i == p.Current {
+					aria-current="step"
+				}
+			>
+				<span class="r-step-mark">
+					if i < p.Current {
+						@Icon("check")
+					} else {
+						{ stepNum(i) }
+					}
+				</span>
+				<span class="r-step-label">{ s }</span>
+			</li>
+		}
+	</ol>
+}
+
+// MoneyProps configures Money.
+type MoneyProps struct {
+	// Value is the formatted number, for example from Locale.FormatMinor.
+	Value string
+	// Currency is the symbol or code shown after the number ("₴", "EUR").
+	Currency string
+	// Tone: Danger only for debt, Success for money received. Do not color
+	// every amount: color has to mean a state.
+	Tone Tone
+	// Strong marks a key figure (bold).
+	Strong bool
+}
+
+// Money renders an amount: tabular digits, and a smaller, lighter currency
+// symbol so the number reads first.
+templ Money(p MoneyProps) {
+	<span class={ cls("r-money", mod("r-tone-", string(p.Tone)), when(p.Strong, "r-money-strong")) }>
+		{ p.Value }
+		if p.Currency != "" {
+			<span class="r-money-cur">{ p.Currency }</span>
+		}
+	</span>
+}

@@ -1,0 +1,282 @@
+package ruta
+
+// Dismiss sets how a user can close a dialog without its buttons.
+type Dismiss string
+
+// Dismiss modes. DismissAny closes on Esc and on a click outside (viewing,
+// details). DismissRequest closes on Esc only (forms: a stray click outside
+// does not throw away what was typed).
+const (
+	DismissAny     Dismiss = "any"
+	DismissRequest Dismiss = "closerequest"
+)
+
+// DialogProps configures Dialog.
+type DialogProps struct {
+	// ID of the <dialog>; defaults to "dlg-"+Signal. Buttons open it with
+	// OpenDialog(ID).
+	ID string
+	// Signal names a Datastar signal: $sig=true opens the dialog, and closing
+	// it in any way sets the signal back to false.
+	Signal string
+	// CloseHref makes a route dialog (a detail URL such as /tickets/{id}, or
+	// ?new=): it is open as soon as the page renders, and closing it
+	// navigates to CloseHref.
+	CloseHref string
+	// Title is required; it becomes the dialog's accessible name.
+	Title       string
+	Description string
+	// Size: Small for confirmations, Medium for forms, Large for details.
+	Size Size
+	// Dismiss defaults to DismissAny; use DismissRequest for forms.
+	Dismiss Dismiss
+	// Footer is the action row at the bottom (FormActions or buttons).
+	Footer templ.Component
+	Attrs  templ.Attributes
+}
+
+func (p DialogProps) id() string {
+	switch {
+	case p.ID != "":
+		return p.ID
+	case p.Signal != "":
+		return "dlg-" + p.Signal
+	default:
+		return "dlg-route"
+	}
+}
+
+// DialogSync returns attributes that tie a <dialog> to a Datastar signal.
+// The expression reads $sig first and calls nothing that may be missing:
+// otherwise Datastar records no dependency on the signal and the effect
+// never reruns.
+func DialogSync(signal string) templ.Attributes {
+	return templ.Attributes{
+		"data-effect":   "$" + signal + " ? (el.open || el.showModal()) : (el.open && el.close())",
+		"data-on:close": "$" + signal + "=false",
+	}
+}
+
+// OpenDialog returns attributes for a button that opens dialog id, using
+// invoker commands (no application script).
+func OpenDialog(id string) templ.Attributes {
+	return templ.Attributes{"commandfor": id, "command": "show-modal"}
+}
+
+// CloseDialog returns attributes for a button that closes dialog id, such as
+// Cancel. It works in every mode: the signal resets and a route dialog
+// navigates to its CloseHref.
+func CloseDialog(id string) templ.Attributes {
+	return templ.Attributes{"commandfor": id, "command": "close"}
+}
+
+// Dialog is a modal window on the native <dialog> element: showModal keeps
+// focus inside, makes the rest of the page inert, closes on Esc and returns
+// focus to the opener. It opens in one of three ways: a Datastar signal
+// (Signal), a button with OpenDialog(ID), or a route (CloseHref). The body
+// is children.
+templ Dialog(p DialogProps) {
+	if p.Title == "" {
+		@missing("Dialog", "Title", "a dialog without a title has no accessible name")
+	} else {
+		<dialog
+			id={ p.id() }
+			class={ cls("r-dialog", mod("r-dialog-", string(p.Size))) }
+			aria-labelledby={ p.id() + "-title" }
+			if p.Description != "" {
+				aria-describedby={ p.id() + "-desc" }
+			}
+			closedby={ string(or(p.Dismiss, DismissAny)) }
+			{ dialogAttrs(p)... }
+		>
+			<header class="r-dialog-head">
+				<div>
+					<h2 class="r-dialog-title" id={ p.id() + "-title" }>{ p.Title }</h2>
+					if p.Description != "" {
+						<p class="r-dialog-desc" id={ p.id() + "-desc" }>{ p.Description }</p>
+					}
+				</div>
+				<button type="button" class="r-btn r-btn-ghost r-btn-icon r-btn-sm" aria-label={ LocaleFrom(ctx).Close } title={ LocaleFrom(ctx).Close } { CloseDialog(p.id())... }>
+					@Icon("x")
+				</button>
+			</header>
+			<div class="r-dialog-body">
+				{ children... }
+			</div>
+			if hasSlot(p.Footer) {
+				<footer class="r-dialog-foot">
+					@p.Footer
+				</footer>
+			}
+		</dialog>
+	}
+}
+
+// ConfirmButtonProps configures ConfirmButton.
+type ConfirmButtonProps struct {
+	ButtonProps
+	// Question names the action and the object ("Disable sensor Boiler room?").
+	Question string
+	// ConfirmLabel repeats the verb of the question ("Disable"). Required:
+	// "Yes" and "OK" do not say what will happen.
+	ConfirmLabel string
+	// CancelLabel defaults to the locale's Cancel.
+	CancelLabel string
+}
+
+// ConfirmButton submits its form after the user confirms in a dialog
+// (instead of window.confirm). The page needs a ConfirmHost; AppShell
+// renders one. Focus starts on Cancel.
+templ ConfirmButton(p ConfirmButtonProps) {
+	if p.Question == "" || p.ConfirmLabel == "" {
+		@missing("ConfirmButton", "Question and ConfirmLabel", "a confirmation must name the action and its object")
+	} else {
+		@Button(ButtonProps{
+			Variant:  p.Variant,
+			Size:     p.Size,
+			Type:     or(p.Type, "submit"),
+			Icon:     p.Icon,
+			Block:    p.Block,
+			Disabled: p.Disabled,
+			Name:     p.Name,
+			Value:    p.Value,
+			Attrs: merge(p.Attrs, templ.Attributes{
+				"data-ruta-confirm":        p.Question,
+				"data-ruta-confirm-label":  p.ConfirmLabel,
+				"data-ruta-confirm-cancel": or(p.CancelLabel, LocaleFrom(ctx).Cancel),
+				"data-ruta-confirm-tone":   confirmTone(p.Variant),
+			}),
+		}) {
+			{ children... }
+		}
+	}
+}
+
+// ConfirmHost is the shared confirmation dialog. Render it once per page.
+templ ConfirmHost() {
+	<dialog id="ruta-confirm" class="r-dialog r-dialog-sm" closedby="any" aria-labelledby="ruta-confirm-q">
+		<div class="r-dialog-body">
+			<p class="r-confirm-q" id="ruta-confirm-q"></p>
+		</div>
+		<footer class="r-dialog-foot">
+			<div class="r-form-actions">
+				<button type="button" class="r-btn" data-ruta-confirm-cancel autofocus>{ LocaleFrom(ctx).Cancel }</button>
+				<button type="button" class="r-btn r-btn-primary" data-ruta-confirm-ok></button>
+			</div>
+		</footer>
+	</dialog>
+}
+
+// MenuProps configures Menu.
+type MenuProps struct {
+	// ID of the menu panel, unique on the page. Required.
+	ID string
+	// Label is the accessible name of the trigger ("Actions for tariff Water"). Required.
+	Label string
+	// Text is the visible trigger label; empty renders an icon-only trigger.
+	Text string
+	// Icon defaults to more-horizontal for an icon-only trigger.
+	Icon    string
+	Variant Variant
+	Size    Size
+}
+
+// Menu is a dropdown of actions on the native popover, anchored to its
+// trigger. Items are MenuItem. Put destructive row actions here so they are
+// not one slip away from Edit.
+templ Menu(p MenuProps) {
+	if p.ID == "" || p.Label == "" {
+		@missing("Menu", "ID and Label", "a menu trigger needs a target and an accessible name")
+	} else {
+		<button
+			type="button"
+			class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), when(p.Text == "", "r-btn-icon")) }
+			popovertarget={ p.ID }
+			aria-label={ p.Label }
+			title={ p.Label }
+		>
+			if p.Text == "" {
+				@Icon(or(p.Icon, "more-horizontal"))
+			} else {
+				if p.Icon != "" {
+					@Icon(p.Icon)
+				}
+				<span class="r-btn-label">{ p.Text }</span>
+				@Icon("chevron-down")
+			}
+		</button>
+		<div id={ p.ID } class="r-menu" popover>
+			{ children... }
+		</div>
+	}
+}
+
+// MenuItemProps configures MenuItem.
+type MenuItemProps struct {
+	// Href makes the item a link; otherwise it is a button (use Type and
+	// Attrs such as form, formaction or data-on:click).
+	Href string
+	Icon string
+	// Tone Danger marks a destructive action.
+	Tone  Tone
+	Type  string
+	Attrs templ.Attributes
+}
+
+// MenuItem is one entry of a Menu. The label is children.
+templ MenuItem(p MenuItemProps) {
+	if p.Href != "" {
+		<a class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) } href={ templ.SafeURL(p.Href) } { p.Attrs... }>
+			if p.Icon != "" {
+				@Icon(p.Icon)
+			}
+			{ children... }
+		</a>
+	} else {
+		<button type={ or(p.Type, "button") } class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) } { p.Attrs... }>
+			if p.Icon != "" {
+				@Icon(p.Icon)
+			}
+			{ children... }
+		</button>
+	}
+}
+
+// MenuSeparator divides groups of items in a Menu.
+templ MenuSeparator() {
+	<hr class="r-menu-sep"/>
+}
+
+// ToastProps configures Toast.
+type ToastProps struct {
+	// Tone: Success, Info, Warning or Danger. Danger stays until dismissed.
+	Tone    Tone
+	Message string
+}
+
+// Toast is a short message about the result of an action. Wherever it is
+// rendered (the page after a redirect, an SSE fragment), ruta.js moves it
+// into the ToastRegion and runs its timer: 5 s for success and info, 8 s for
+// warnings, errors stay until closed. The timer pauses while the toast has
+// hover or focus.
+templ Toast(p ToastProps) {
+	<div
+		class={ cls("r-toast", "r-tone-"+string(or(p.Tone, Info))) }
+		data-ruta-toast={ string(or(p.Tone, Info)) }
+		if p.Tone == Danger {
+			role="alert"
+		}
+	>
+		@Icon(calloutIcon(or(p.Tone, Info), ""))
+		<span class="r-toast-msg">{ p.Message }</span>
+		<button type="button" class="r-toast-x" aria-label={ LocaleFrom(ctx).DismissNotification }>
+			@Icon("x")
+		</button>
+	</div>
+}
+
+// ToastRegion is the persistent live region for toasts. Render it once,
+// outside any content that gets swapped.
+templ ToastRegion() {
+	<section id="ruta-toasts" class="r-toasts" aria-live="polite" aria-label={ LocaleFrom(ctx).Notifications }></section>
+}

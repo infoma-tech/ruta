@@ -1,0 +1,32 @@
+---
+title: AppShell
+category: Layout
+covers: AppShell, Head, SkipLink, ThemeSwitch
+summary: Document head and the application frame with navigation and top bar.
+---
+## Use
+
+- `Head` inside `<head>`: meta tags, the theme script that runs before first paint, ruta.css, datastar.js (skip with `NoDatastar`) and ruta.js. Mount `ruta.Assets()` at `ruta.AssetPrefix`.
+- `AppShell` inside `<body>`: skip link, side navigation with sections, a pinned `SidebarFoot`, a top bar (`Topbar` slot), `<main id="main">` for the page, plus `ToastRegion` and `ConfirmHost`. On phones the navigation becomes a modal drawer behind a menu button.
+- `ThemeSwitch` lets the user choose system, light or dark.
+
+## Do
+
+- Mark the current page with `NavItem.Active`; it renders `aria-current="page"`.
+- Group navigation by the user's tasks, with short sections.
+- Allow the inline theme script in your CSP with `ruta.ThemeInitCSPHash()`.
+
+## Example
+
+```templ
+<html lang={ ruta.LocaleFrom(ctx).Lang }>
+	<head>
+		@ruta.Head(ruta.HeadProps{Title: title})
+	</head>
+	<body>
+		@ruta.AppShell(ruta.AppShellProps{Brand: brand(), Nav: nav, SidebarFoot: userMenu(), Topbar: ruta.ThemeSwitch()}) {
+			{ children... }
+		}
+	</body>
+</html>
+```

@@ -1,0 +1,33 @@
+package ruta
+
+// FilterBarProps configures FilterBar.
+type FilterBarProps struct {
+	// Action is the list URL the GET form submits to.
+	Action string
+	// Label is the accessible name of the search landmark.
+	Label string
+	// ResetHref shows a reset link; pass it only while a filter is active.
+	ResetHref  string
+	ResetLabel string
+	// Summary is a short text on the trailing side ("41 accounts · 35 in debt").
+	Summary string
+}
+
+// FilterBar is the search and filter row above a list. It is a GET form
+// that applies as you type or change a control (ruta.js), so the filter
+// state is always in the URL: it survives reloads, Back and shared links,
+// and without script it still works with Enter. Fields are children: an
+// Input with Type "search" and LabelHidden, Select, Checkbox.
+templ FilterBar(p FilterBarProps) {
+	<form method="get" action={ templ.SafeURL(p.Action) } class="r-filter-bar" role="search" aria-label={ p.Label } data-ruta-live>
+		{ children... }
+		if p.ResetHref != "" {
+			@Button(ButtonProps{Href: p.ResetHref, Variant: Ghost, Size: Small}) {
+				{ p.ResetLabel }
+			}
+		}
+		if p.Summary != "" {
+			<span class="r-filter-summary">{ p.Summary }</span>
+		}
+	</form>
+}

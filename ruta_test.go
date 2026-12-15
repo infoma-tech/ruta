@@ -1,0 +1,126 @@
+package ruta_test
+
+import (
+	"bytes"
+	"context"
+	"errors"
+	"os"
+	"regexp"
+	"testing"
+
+	"github.com/a-h/templ"
+	"github.com/stretchr/testify/require"
+
+	"github.com/infoma-tech/ruta"
+)
+
+func render(t *testing.T, ctx context.Context, c templ.Component) string {
+	t.Helper()
+	var b bytes.Buffer
+	require.NoError(t, c.Render(ctx, &b))
+	return b.String()
+}
+
+func renderErr(c templ.Component) error {
+	var b bytes.Buffer
+	return c.Render(context.Background(), &b)
+}
+
+func TestRequiredPropsRefuseToRender(t *testing.T) {
+	cases := map[string]templ.Component{
+		"IconButton":    ruta.IconButton(ruta.IconButtonProps{Icon: "trash"}),
+		"Input":         ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"TextArea":      ruta.TextArea(ruta.TextAreaProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"Select":        ruta.Select(ruta.SelectProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"Checkbox":      ruta.Checkbox(ruta.CheckProps{Name: "q"}),
+		"Dialog":        ruta.Dialog(ruta.DialogProps{ID: "d"}),
+		"ConfirmButton": ruta.ConfirmButton(ruta.ConfirmButtonProps{Question: "Delete?"}),
+		"Menu":          ruta.Menu(ruta.MenuProps{ID: "m"}),
+		"Table":         ruta.Table(ruta.TableProps{}),
+	}
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			var missing ruta.ErrMissingProp
+			require.True(t, errors.As(renderErr(c), &missing), "want ErrMissingProp")
+		})
+	}
+}
+
+func TestButtonDefaultsToTypeButton(t *testing.T) {
+	html := render(t, context.Background(), ruta.Button(ruta.ButtonProps{}))
+	require.Contains(t, html, `type="button"`)
+}
+
+func TestButtonWithHrefIsLink(t *testing.T) {
+	html := render(t, context.Background(), ruta.Button(ruta.ButtonProps{Href: "/x", Variant: ruta.Primary}))
+	require.Contains(t, html, `<a href="/x" class="r-btn r-btn-primary"`)
+}
+
+func TestInputLinksHintAndError(t *testing.T) {
+	html := render(t, context.Background(), ruta.Input(ruta.InputProps{
+		FieldProps: ruta.FieldProps{Name: "phone", Label: "Phone", Hint: "h", Error: "e"},
+	}))
+	require.Contains(t, html, `aria-describedby="phone-hint phone-err"`)
+	require.Contains(t, html, `aria-invalid="true"`)
+	require.Contains(t, html, `<label class="r-label" for="phone">`)
+}
+
+func TestDialogBindsSignal(t *testing.T) {
+	html := render(t, context.Background(), ruta.Dialog(ruta.DialogProps{Signal: "editOpen", Title: "Edit"}))
+	require.Contains(t, html, `id="dlg-editOpen"`)
+	require.Contains(t, html, `data-on:close="$editOpen=false"`)
+	require.Contains(t, html, `closedby="any"`)
+	require.Contains(t, html, `aria-labelledby="dlg-editOpen-title"`)
+}
+
+func TestRouteDialogAutoshows(t *testing.T) {
+	html := render(t, context.Background(), ruta.Dialog(ruta.DialogProps{Title: "T", CloseHref: "/tickets"}))
+	require.Contains(t, html, `data-ruta-autoshow`)
+	require.Contains(t, html, `data-ruta-close-href="/tickets"`)
+}
+
+func TestLocaleChangesComponentText(t *testing.T) {
+	ctx := ruta.WithLocale(context.Background(), ruta.Ukrainian)
+	html := render(t, ctx, ruta.Pagination(ruta.PaginationProps{Page: 2, PageSize: 50, Total: 120, PrevHref: "?p=1", NextHref: "?p=3"}))
+	require.Contains(t, html, "51–100 з 120")
+	require.Contains(t, html, "Далі")
+
+	html = render(t, context.Background(), ruta.Pagination(ruta.PaginationProps{Page: 3, PageSize: 50, Total: 120}))
+	require.Contains(t, html, "101–120 of 120")
+}
+
+func TestPaginationHiddenOnSinglePage(t *testing.T) {
+	html := render(t, context.Background(), ruta.Pagination(ruta.PaginationProps{Page: 1, PageSize: 50, Total: 10}))
+	require.Empty(t, html)
+}
+
+func TestNavMarksCurrentPage(t *testing.T) {
+	html := render(t, context.Background(), ruta.Tabs(ruta.TabsProps{Items: []ruta.TabItem{
+		{Label: "A", Href: "?a", Active: true}, {Label: "B", Href: "?b"},
+	}}))
+	require.Equal(t, 1, bytes.Count([]byte(html), []byte(`aria-current="page"`)))
+}
+
+func TestFormatMinor(t *testing.T) {
+	require.Equal(t, "109,249.81", ruta.English.FormatMinor(10924981))
+	require.Equal(t, "109 249,81", ruta.Ukrainian.FormatMinor(10924981))
+	require.Equal(t, "0.05", ruta.English.FormatMinor(5))
+	require.Equal(t, "−1,000.00", ruta.English.FormatMinor(-100000))
+}
+
+func TestIconNamesAllRender(t *testing.T) {
+	fallback := render(t, context.Background(), ruta.Icon("no-such-icon"))
+	for _, n := range ruta.IconNames {
+		require.NotEqual(t, fallback, render(t, context.Background(), ruta.Icon(n)), n)
+	}
+}
+
+func TestIconNamesMatchSource(t *testing.T) {
+	src, err := os.ReadFile("icons.templ")
+	require.NoError(t, err)
+	var names []string
+	for _, m := range regexp.MustCompile(`case "([a-z-]+)"`).FindAllStringSubmatch(string(src), -1) {
+		names = append(names, m[1])
+	}
+	require.Equal(t, names, ruta.IconNames, "update icon_names.go")
+}
