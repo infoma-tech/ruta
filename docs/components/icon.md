@@ -1,0 +1,22 @@
+---
+title: Icon
+category: Content
+covers: Icon
+summary: Inline stroke icons by name, sized to the text.
+---
+## Use
+
+`@ruta.Icon("calendar")` renders a 1em stroke icon in `currentColor`. Components that take an `Icon` field accept the same names. Run `ruta icons` for the list; unknown names render a circle.
+
+## Do
+
+- Pair icons with visible text. An icon alone needs an `IconButton` label.
+
+## Don't
+
+- Don't mix emoji and line icons in the same role.
+- Don't color icons for decoration: color means a tone.
+
+## Accessibility
+
+Icons are `aria-hidden`; the accessible name comes from text or a label.

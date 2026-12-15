@@ -1,0 +1,35 @@
+/* ruta/feedback.css — Callout and Toast */
+@layer ruta.components {
+	/* ── Callout and Toast ── */
+	.r-tone-info { --_tone: var(--r-info-text); --_soft: var(--r-info-soft); }
+	.r-tone-success { --_tone: var(--r-success-text); --_soft: var(--r-success-soft); }
+	.r-tone-warning { --_tone: var(--r-warning-text); --_soft: var(--r-warning-soft); }
+	.r-tone-danger { --_tone: var(--r-danger-text); --_soft: var(--r-danger-soft); }
+	.r-tone-brand { --_tone: var(--r-brand-text); --_soft: var(--r-brand-soft); }
+	.r-callout {
+		display: flex; flex-wrap: wrap; gap: var(--r-space-3); align-items: flex-start;
+		padding: var(--r-space-3) var(--r-space-4); border-radius: var(--r-radius-md);
+		background: var(--_soft); border: 1px solid color-mix(in oklab, var(--_tone) 25%, transparent);
+	}
+	.r-callout-icon { color: var(--_tone); font-size: 1.125rem; padding-top: .0625rem; }
+	.r-callout-body { flex: 1 1 14rem; min-width: 0; }
+	.r-callout-title { font-weight: var(--r-weight-medium); }
+	.r-callout-actions { display: flex; gap: var(--r-space-2); align-self: center; }
+
+	.r-toasts {
+		position: fixed; inset-block-end: var(--r-space-4); inset-inline-end: var(--r-space-4); z-index: 1000;
+		display: flex; flex-direction: column; gap: var(--r-space-2); width: min(24rem, calc(100vw - 2rem));
+	}
+	.r-toast {
+		display: flex; align-items: flex-start; gap: var(--r-space-3);
+		padding: var(--r-space-3) var(--r-space-4); border-radius: var(--r-radius-md);
+		background: var(--r-surface); border: 1px solid var(--r-border); border-inline-start: 3px solid var(--_tone);
+		box-shadow: var(--r-shadow-layer);
+		animation: r-in var(--r-duration) var(--r-ease);
+	}
+	.r-toast > .r-icon { color: var(--_tone); font-size: 1.125rem; margin-top: .0625rem; }
+	.r-toast-msg { flex: 1; }
+	.r-toast-x { border: 0; background: none; padding: 0; color: var(--r-fg-muted); cursor: pointer; font-size: 1rem; }
+	.r-toast[data-leaving] { opacity: 0; translate: 0 .5rem; transition: opacity var(--r-duration), translate var(--r-duration); }
+	@keyframes r-in { from { opacity: 0; translate: 0 .5rem; } }
+}

@@ -1,0 +1,12 @@
+/* ruta/utilities.css — small single-purpose classes for text and spacing. */
+@layer ruta.utilities {
+	.r-muted { color: var(--r-fg-muted); }
+	.r-text-xs { font-size: var(--r-text-xs); }
+	.r-text-sm { font-size: var(--r-text-sm); }
+	.r-text-md { font-size: var(--r-text-md); }
+	.r-medium { font-weight: var(--r-weight-medium); }
+	.r-bold { font-weight: var(--r-weight-bold); }
+	.r-num { font-variant-numeric: tabular-nums; }
+	.r-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+	.r-ml-auto { margin-inline-start: auto; }
+}

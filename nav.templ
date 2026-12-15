@@ -1,0 +1,261 @@
+package ruta
+
+// TabItem is one tab of Tabs.
+type TabItem struct {
+	Label  string
+	Href   string
+	Active bool
+	// Count is shown next to the label; empty hides it.
+	Count string
+}
+
+// TabsProps configures Tabs.
+type TabsProps struct {
+	// Label is the accessible name of the navigation ("Ticket sections");
+	// defaults to the locale's Tabs.
+	Label string
+	Items []TabItem
+	// Segmented renders a compact view switch (2–3 items) instead of underlined tabs.
+	Segmented bool
+}
+
+// Tabs switches between views of one page with links (?tab=…): the state
+// lives in the URL, works without script, and Back returns to the previous tab.
+templ Tabs(p TabsProps) {
+	<nav class={ when(p.Segmented, "r-seg"), when(!p.Segmented, "r-tabs") } aria-label={ or(p.Label, LocaleFrom(ctx).Tabs) }>
+		for _, it := range p.Items {
+			<a
+				class={ when(p.Segmented, "r-seg-item"), when(!p.Segmented, "r-tab") }
+				href={ templ.SafeURL(it.Href) }
+				if it.Active {
+					aria-current="page"
+				}
+			>
+				{ it.Label }
+				if it.Count != "" {
+					<span class="r-count">{ it.Count }</span>
+				}
+			</a>
+		}
+	</nav>
+}
+
+// PaginationProps configures Pagination.
+type PaginationProps struct {
+	PrevHref string
+	NextHref string
+	// Page is the current page, starting at 1.
+	Page     int
+	PageSize int
+	Total    int
+}
+
+// Pagination is server-side paging under a table: a range summary and
+// previous/next links. It renders nothing when everything fits on one page.
+templ Pagination(p PaginationProps) {
+	if p.Total > p.PageSize && p.PageSize > 0 {
+		<nav class="r-pagination" aria-label={ LocaleFrom(ctx).Pages }>
+			<span class="r-pagination-info">{ pageRange(LocaleFrom(ctx), p.Page, p.Total, p.PageSize) }</span>
+			<div class="r-actions">
+				if p.PrevHref != "" {
+					@Button(ButtonProps{Href: p.PrevHref, Size: Small, Icon: "chevron-left", Attrs: templ.Attributes{"rel": "prev"}}) {
+						{ LocaleFrom(ctx).Prev }
+					}
+				}
+				if p.NextHref != "" {
+					@Button(ButtonProps{Href: p.NextHref, Size: Small, IconEnd: "chevron-right", Attrs: templ.Attributes{"rel": "next"}}) {
+						{ LocaleFrom(ctx).Next }
+					}
+				}
+			</div>
+		</nav>
+	}
+}
+
+// TableProps configures Table.
+type TableProps struct {
+	// Caption names the table and its scroll region. Required.
+	// CaptionHidden hides it visually.
+	Caption       string
+	CaptionHidden bool
+	// Stack turns rows into cards on narrow screens (≤40rem), labelled from
+	// the <thead>; ruta.js keeps the table roles.
+	Stack bool
+	Attrs templ.Attributes
+}
+
+// Table renders a data table. Children are a <thead> with <th scope="col">
+// and a <tbody>; numeric cells take class="r-num" (end-aligned, tabular
+// digits). A wide table scrolls inside a keyboard-focusable region.
+templ Table(p TableProps) {
+	if p.Caption == "" {
+		@missing("Table", "Caption", "a table needs a name for screen readers")
+	} else {
+		<div class="r-table-wrap" role="region" tabindex="0" aria-label={ p.Caption }>
+			<table class={ cls("r-table", when(p.Stack, "r-table-stack")) } { p.Attrs... }>
+				<caption class={ when(p.CaptionHidden, "r-sr-only") }>{ p.Caption }</caption>
+				{ children... }
+			</table>
+		</div>
+	}
+}
+
+// NavItem is one entry of the side navigation.
+type NavItem struct {
+	Label  string
+	Href   string
+	Icon   string
+	Active bool
+	// Badge is a count of new items; empty hides it.
+	Badge string
+}
+
+// NavSection is a titled group of navigation entries.
+type NavSection struct {
+	Title string
+	Items []NavItem
+}
+
+// AppShellProps configures AppShell.
+type AppShellProps struct {
+	// Brand is the logo and name in the top corner.
+	Brand templ.Component
+	Nav   []NavSection
+	// SidebarFoot is pinned to the bottom of the sidebar (profile, sign out)
+	// and always visible; only the navigation scrolls.
+	SidebarFoot templ.Component
+	// Topbar is the trailing part of the top bar (search, notifications, theme).
+	Topbar templ.Component
+	// NavLabel is the accessible name of the navigation; defaults to the
+	// locale's MainMenu.
+	NavLabel string
+}
+
+// AppShell is the application frame: a skip link, the side navigation (a
+// modal drawer behind a menu button on phones), the top bar and
+// <main id="main">. Page content is children. It also renders ToastRegion
+// and ConfirmHost.
+templ AppShell(p AppShellProps) {
+	@SkipLink("main")
+	<div class="r-shell">
+		<aside class="r-sidebar">
+			<div class="r-sidebar-brand">
+				if hasSlot(p.Brand) {
+					@p.Brand
+				}
+			</div>
+			@navList(p.Nav, or(p.NavLabel, LocaleFrom(ctx).MainMenu))
+			if hasSlot(p.SidebarFoot) {
+				<div class="r-sidebar-foot">
+					@p.SidebarFoot
+				</div>
+			}
+		</aside>
+		<dialog id="ruta-nav" class="r-drawer" closedby="any" aria-label={ or(p.NavLabel, LocaleFrom(ctx).MainMenu) }>
+			<div class="r-sidebar-brand">
+				if hasSlot(p.Brand) {
+					@p.Brand
+				}
+				<button type="button" class="r-btn r-btn-ghost r-btn-icon" aria-label={ LocaleFrom(ctx).CloseMenu } { CloseDialog("ruta-nav")... }>
+					@Icon("x")
+				</button>
+			</div>
+			@navList(p.Nav, or(p.NavLabel, LocaleFrom(ctx).MainMenu))
+			if hasSlot(p.SidebarFoot) {
+				<div class="r-sidebar-foot">
+					@p.SidebarFoot
+				</div>
+			}
+		</dialog>
+		<div class="r-shell-main">
+			<header class="r-topbar">
+				<button type="button" class="r-btn r-btn-ghost r-btn-icon r-burger" aria-label={ LocaleFrom(ctx).OpenMenu } aria-haspopup="dialog" { OpenDialog("ruta-nav")... }>
+					@Icon("menu")
+				</button>
+				<div class="r-topbar-end">
+					if hasSlot(p.Topbar) {
+						@p.Topbar
+					}
+				</div>
+			</header>
+			<main id="main" class="r-main" tabindex="-1">
+				{ children... }
+			</main>
+		</div>
+	</div>
+	@ToastRegion()
+	@ConfirmHost()
+}
+
+templ navList(sections []NavSection, label string) {
+	<nav class="r-nav" aria-label={ label }>
+		for _, s := range sections {
+			<div class="r-nav-section">
+				if s.Title != "" {
+					<p class="r-nav-title">{ s.Title }</p>
+				}
+				<ul>
+					for _, it := range s.Items {
+						<li>
+							<a
+								class="r-nav-item"
+								href={ templ.SafeURL(it.Href) }
+								if it.Active {
+									aria-current="page"
+								}
+							>
+								if it.Icon != "" {
+									@Icon(it.Icon)
+								}
+								<span>{ it.Label }</span>
+								if it.Badge != "" {
+									<span class="r-count">{ it.Badge }</span>
+								}
+							</a>
+						</li>
+					}
+				</ul>
+			</div>
+		}
+	</nav>
+}
+
+// StackProps configures Stack and Cluster.
+type StackProps struct {
+	// Gap is a step of the spacing scale, 1–8; 0 uses the default.
+	Gap int
+	// Align on the cross axis: start, center, end or baseline.
+	Align string
+	// Justify, for Cluster: start, between or end.
+	Justify string
+	Attrs   templ.Attributes
+}
+
+// Stack lays children out vertically with even gaps.
+templ Stack(p StackProps) {
+	<div class={ cls("r-stack", mod("r-gap-", gap(p.Gap)), mod("r-align-", p.Align)) } { p.Attrs... }>
+		{ children... }
+	</div>
+}
+
+// Cluster lays children out in a wrapping row (buttons, badges, filters).
+templ Cluster(p StackProps) {
+	<div class={ cls("r-cluster", mod("r-gap-", gap(p.Gap)), mod("r-align-", p.Align), mod("r-justify-", p.Justify)) } { p.Attrs... }>
+		{ children... }
+	</div>
+}
+
+// GridProps configures Grid.
+type GridProps struct {
+	// Min is the smallest column width: "sm" (12rem), "md" (16rem, default) or "lg" (22rem).
+	Min   string
+	Gap   int
+	Attrs templ.Attributes
+}
+
+// Grid fits as many columns as there is room for at width Min or wider.
+templ Grid(p GridProps) {
+	<div class={ cls("r-grid", mod("r-gap-", gap(p.Gap)), mod("r-grid-", p.Min)) } { p.Attrs... }>
+		{ children... }
+	</div>
+}

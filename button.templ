@@ -1,0 +1,117 @@
+package ruta
+
+// Variant is the visual style of a button. The zero value is Secondary.
+type Variant string
+
+// Button variants. Use at most one Primary per screen.
+const (
+	Secondary   Variant = ""
+	Primary     Variant = "primary"
+	Ghost       Variant = "ghost"
+	Destructive Variant = "danger"
+	// DangerQuiet is a destructive action without fill (table rows, menus).
+	DangerQuiet Variant = "danger-quiet"
+	// LinkStyle is a button that looks like a link in running text.
+	LinkStyle Variant = "link"
+)
+
+// ButtonProps configures Button.
+type ButtonProps struct {
+	Variant Variant
+	Size    Size
+	// Type is the button type. Empty means "button", so a button never
+	// submits a form by accident.
+	Type string
+	// Href renders an <a> styled as a button: navigation, not an action.
+	Href string
+	// Icon goes before the label, IconEnd after it.
+	Icon    string
+	IconEnd string
+	// Block stretches the button to the container width.
+	Block    bool
+	Disabled bool
+	// Busy names a Datastar signal (for example a request indicator). While
+	// it is true the button is disabled and shows a spinner.
+	Busy  string
+	Name  string
+	Value string
+	Attrs templ.Attributes
+}
+
+func buttonClass(v Variant, s Size, block bool) string {
+	return cls("r-btn", mod("r-btn-", string(v)), mod("r-btn-", string(s)), when(block, "r-btn-block"))
+}
+
+// Button renders an action, or navigation styled as a button. The label is
+// children.
+templ Button(p ButtonProps) {
+	if p.Href != "" {
+		<a href={ templ.SafeURL(p.Href) } class={ buttonClass(p.Variant, p.Size, p.Block) } { p.Attrs... }>
+			@buttonInner(p.Icon, p.IconEnd) {
+				{ children... }
+			}
+		</a>
+	} else {
+		<button
+			type={ or(p.Type, "button") }
+			class={ buttonClass(p.Variant, p.Size, p.Block) }
+			disabled?={ p.Disabled }
+			if p.Name != "" {
+				name={ p.Name }
+				value={ p.Value }
+			}
+			if p.Busy != "" {
+				data-attr:aria-busy={ "$" + p.Busy }
+				data-attr:disabled={ "$" + p.Busy }
+			}
+			{ p.Attrs... }
+		>
+			@buttonInner(p.Icon, p.IconEnd) {
+				{ children... }
+			}
+		</button>
+	}
+}
+
+templ buttonInner(icon, iconEnd string) {
+	if icon != "" {
+		@Icon(icon)
+	}
+	<span class="r-btn-label">
+		{ children... }
+	</span>
+	if iconEnd != "" {
+		@Icon(iconEnd)
+	}
+}
+
+// IconButtonProps configures IconButton.
+type IconButtonProps struct {
+	Icon string
+	// Label is the accessible name and tooltip. Required. Name the action and
+	// the object ("Delete tariff Water"), not just the action: a screen reader
+	// lists twenty identical "Delete" buttons otherwise.
+	Label string
+	// Variant defaults to Ghost.
+	Variant Variant
+	Size    Size
+	Type    string
+	Href    string
+	Attrs   templ.Attributes
+}
+
+// IconButton renders a button with only an icon. It refuses to render
+// without Label.
+templ IconButton(p IconButtonProps) {
+	if p.Label == "" {
+		@missing("IconButton", "Label", "a button without text needs an accessible name")
+	} else if p.Href != "" {
+		<a href={ templ.SafeURL(p.Href) } class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), "r-btn-icon") } aria-label={ p.Label } title={ p.Label } { p.Attrs... }>
+			@Icon(p.Icon)
+		</a>
+	} else {
+		<button type={ or(p.Type, "button") } class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), "r-btn-icon") } aria-label={ p.Label } title={ p.Label } { p.Attrs... }>
+			@Icon(p.Icon)
+		</button>
+	}
+}

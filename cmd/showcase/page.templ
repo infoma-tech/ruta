@@ -1,0 +1,414 @@
+package main
+
+import (
+	"github.com/infoma-tech/ruta"
+	"github.com/infoma-tech/ruta/ds"
+)
+
+type pageVM struct {
+	Lang   string
+	Brand  string
+	Done   bool
+	Query  string
+	Tab    string
+	Search string
+}
+
+func (vm pageVM) tr(en, uk string) string {
+	if vm.Lang == "uk" {
+		return uk
+	}
+	return en
+}
+
+func (vm pageVM) link(key, value string) string {
+	q := map[string]string{"lang": vm.Lang, "brand": vm.Brand, "tab": vm.Tab}
+	q[key] = value
+	out := "/?"
+	for _, k := range []string{"lang", "brand", "tab"} {
+		if q[k] != "" && q[k] != "en" {
+			out += k + "=" + q[k] + "&"
+		}
+	}
+	return out
+}
+
+func (vm pageVM) nav() []ruta.NavSection {
+	return []ruta.NavSection{
+		{Title: vm.tr("Components", "Компоненти"), Items: []ruta.NavItem{
+			{Label: vm.tr("Actions", "Дії"), Href: "#actions", Icon: "sparkles", Active: true},
+			{Label: vm.tr("Feedback", "Зворотний звʼязок"), Href: "#feedback", Icon: "bell", Badge: "3"},
+			{Label: vm.tr("Content", "Вміст"), Href: "#content", Icon: "file-text"},
+			{Label: vm.tr("Forms", "Форми"), Href: "#forms", Icon: "pencil"},
+			{Label: vm.tr("Overlays", "Шари"), Href: "#overlays", Icon: "copy"},
+			{Label: vm.tr("Navigation", "Навігація"), Href: "#navigation", Icon: "map"},
+			{Label: vm.tr("Tables", "Таблиці"), Href: "#tables", Icon: "receipt"},
+		}},
+	}
+}
+
+templ page(vm pageVM) {
+	<!DOCTYPE html>
+	<html lang={ vm.Lang } data-brand={ vm.Brand }>
+		<head>
+			@ruta.Head(ruta.HeadProps{Title: "ruta showcase"})
+		</head>
+		<body>
+			@ruta.AppShell(ruta.AppShellProps{
+				Brand:       brand(),
+				Nav:         vm.nav(),
+				SidebarFoot: sidebarFoot(vm),
+				Topbar:      topbar(vm),
+			}) {
+				@ruta.PageHead(ruta.PageHeadProps{
+					Title:    vm.tr("Showcase", "Вітрина"),
+					Subtitle: vm.tr("Every ruta component in one place. Switch theme, brand and language in the top bar.", "Усі компоненти ruta на одній сторінці. Тема, бренд і мова — у верхній панелі."),
+					Actions:  headActions(vm),
+				})
+				if vm.Done {
+					@ruta.Toast(ruta.ToastProps{Tone: ruta.Success, Message: vm.tr("Action confirmed and submitted.", "Дію підтверджено й відправлено.")})
+				}
+				<div>
+					@actions(vm)
+					@feedback(vm)
+					@content(vm)
+					@forms(vm)
+					@overlays(vm)
+					@navigation(vm)
+					@tables(vm)
+				</div>
+			}
+		</body>
+	</html>
+}
+
+templ brand() {
+	<a href="/" class="r-cluster">
+		<span class="r-badge r-tone-brand">R</span>
+		ruta
+	</a>
+}
+
+templ sidebarFoot(vm pageVM) {
+	@ruta.Button(ruta.ButtonProps{Href: "https://github.com/infoma-tech/ruta", Variant: ruta.Ghost, Block: true, Icon: "globe"}) {
+		GitHub
+	}
+}
+
+templ topbar(vm pageVM) {
+	<nav class="r-seg" aria-label={ vm.tr("Brand", "Бренд") }>
+		<a class="r-seg-item" href={ templ.SafeURL(vm.link("brand", "")) } if vm.Brand == "" { aria-current="page" }>{ vm.tr("Blue", "Синій") }</a>
+		<a class="r-seg-item" href={ templ.SafeURL(vm.link("brand", "smereka")) } if vm.Brand == "smereka" { aria-current="page" }>{ vm.tr("Smereka", "Смерека") }</a>
+	</nav>
+	<nav class="r-seg" aria-label={ vm.tr("Language", "Мова") }>
+		<a class="r-seg-item" href={ templ.SafeURL(vm.link("lang", "en")) } if vm.Lang == "en" { aria-current="page" }>EN</a>
+		<a class="r-seg-item" href={ templ.SafeURL(vm.link("lang", "uk")) } if vm.Lang == "uk" { aria-current="page" }>UK</a>
+	</nav>
+	@ruta.ThemeSwitch()
+}
+
+templ headActions(vm pageVM) {
+	@ruta.Button(ruta.ButtonProps{Icon: "download"}) {
+		{ vm.tr("Export", "Експорт") }
+	}
+	@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: "plus", Attrs: ruta.OpenDialog("new-tariff")}) {
+		{ vm.tr("Add tariff", "Додати тариф") }
+	}
+}
+
+templ actions(vm pageVM) {
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("Actions", "Дії"), Attrs: templ.Attributes{"id": "actions"}}) {
+		@ruta.Card(ruta.CardProps{}) {
+			@ruta.Stack(ruta.StackProps{}) {
+				@ruta.Cluster(ruta.StackProps{}) {
+					@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary}) {
+						{ vm.tr("Primary", "Головна") }
+					}
+					@ruta.Button(ruta.ButtonProps{}) {
+						{ vm.tr("Secondary", "Звичайна") }
+					}
+					@ruta.Button(ruta.ButtonProps{Variant: ruta.Ghost}) {
+						{ vm.tr("Ghost", "Прозора") }
+					}
+					@ruta.Button(ruta.ButtonProps{Variant: ruta.Destructive, Icon: "trash"}) {
+						{ vm.tr("Delete", "Видалити") }
+					}
+					@ruta.Button(ruta.ButtonProps{Variant: ruta.DangerQuiet}) {
+						{ vm.tr("Revoke", "Відкликати") }
+					}
+					@ruta.Button(ruta.ButtonProps{Variant: ruta.LinkStyle}) {
+						{ vm.tr("Link style", "Як посилання") }
+					}
+					@ruta.Button(ruta.ButtonProps{Disabled: true}) {
+						{ vm.tr("Disabled", "Недоступна") }
+					}
+				}
+				@ruta.Cluster(ruta.StackProps{}) {
+					@ruta.Button(ruta.ButtonProps{Size: ruta.Small}) {
+						{ vm.tr("Small", "Мала") }
+					}
+					@ruta.Button(ruta.ButtonProps{Size: ruta.Large, Variant: ruta.Primary, IconEnd: "chevron-right"}) {
+						{ vm.tr("Large", "Велика") }
+					}
+					@ruta.IconButton(ruta.IconButtonProps{Icon: "pencil", Label: vm.tr("Edit tariff Water", "Редагувати тариф «Вода»")})
+					@ruta.IconButton(ruta.IconButtonProps{Icon: "copy", Label: vm.tr("Copy", "Копіювати"), Variant: ruta.Secondary})
+					<span { ds.Signals(map[string]any{"busy": false})... }>
+						@ruta.Button(ruta.ButtonProps{Busy: "busy", Attrs: ds.On("click", "$busy=true; setTimeout(() => $busy=false, 1500)")}) {
+							{ vm.tr("Busy for 1.5 s", "Зайнята 1,5 с") }
+						}
+					</span>
+				}
+			}
+		}
+	}
+}
+
+templ feedback(vm pageVM) {
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("Feedback", "Зворотний звʼязок"), Attrs: templ.Attributes{"id": "feedback"}}) {
+		@ruta.Callout(ruta.CalloutProps{Title: vm.tr("Readings close on the 25th", "Показання приймаються до 25 числа")}) {
+			{ vm.tr("Readings sent later count toward next month.", "Показання, подані пізніше, підуть у наступний місяць.") }
+		}
+		@ruta.Callout(ruta.CalloutProps{Tone: ruta.Warning, Title: vm.tr("Payment provider is not connected", "Платіжного провайдера не підключено"), Actions: connectButton(vm)}) {
+			{ vm.tr("Residents cannot pay online until you connect one.", "Мешканці не зможуть сплатити онлайн, доки ви його не підключите.") }
+		}
+		@ruta.Callout(ruta.CalloutProps{Tone: ruta.Success}) {
+			{ vm.tr("All invoices for December are issued.", "Усі рахунки за грудень виставлено.") }
+		}
+		@ruta.Callout(ruta.CalloutProps{Tone: ruta.Danger, Title: vm.tr("Import failed", "Імпорт не вдався")}) {
+			{ vm.tr("Row 14: the account number is missing.", "Рядок 14: немає номера рахунку.") }
+		}
+		@ruta.Card(ruta.CardProps{}) {
+			@ruta.EmptyState(ruta.EmptyStateProps{Icon: "receipt", Title: vm.tr("No tariffs yet", "Тарифів ще немає"), Description: vm.tr("Tariffs set the price of each service in invoices.", "Тарифи задають ціну кожної послуги в рахунках.")}) {
+				@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: "plus", Attrs: ruta.OpenDialog("new-tariff")}) {
+					{ vm.tr("Add the first tariff", "Додати перший тариф") }
+				}
+			}
+		}
+	}
+}
+
+templ connectButton(vm pageVM) {
+	@ruta.Button(ruta.ButtonProps{Size: ruta.Small}) {
+		{ vm.tr("Connect", "Підключити") }
+	}
+}
+
+templ content(vm pageVM) {
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("Content", "Вміст"), Attrs: templ.Attributes{"id": "content"}}) {
+		@ruta.Grid(ruta.GridProps{}) {
+			@ruta.Card(ruta.CardProps{Title: vm.tr("Statuses", "Статуси")}) {
+				@ruta.Cluster(ruta.StackProps{}) {
+					@ruta.Badge(ruta.BadgeProps{}) {
+						{ vm.tr("Draft", "Чернетка") }
+					}
+					@ruta.Badge(ruta.BadgeProps{Tone: ruta.Info}) {
+						{ vm.tr("New", "Нове") }
+					}
+					@ruta.Badge(ruta.BadgeProps{Tone: ruta.Success}) {
+						{ vm.tr("Paid", "Оплачено") }
+					}
+					@ruta.Badge(ruta.BadgeProps{Tone: ruta.Warning}) {
+						{ vm.tr("Pending", "Очікує") }
+					}
+					@ruta.Badge(ruta.BadgeProps{Tone: ruta.Danger}) {
+						{ vm.tr("Overdue", "Прострочено") }
+					}
+					@ruta.Badge(ruta.BadgeProps{Tone: ruta.Brand}) {
+						{ vm.tr("Mine", "Моє") }
+					}
+					@ruta.Badge(ruta.BadgeProps{Tone: ruta.Warning, Dot: true}) {
+						{ vm.tr("Awaiting approval", "На погодженні") }
+					}
+				}
+			}
+			@ruta.Card(ruta.CardProps{Title: vm.tr("Amounts", "Суми")}) {
+				@ruta.DescriptionList(ruta.DescriptionListProps{Inline: true, Items: []ruta.DescItem{
+					{Label: vm.tr("Charged", "Нараховано"), Content: ruta.Money(ruta.MoneyProps{Value: ruta.LocaleFrom(ctx).FormatMinor(206841), Currency: "₴"})},
+					{Label: vm.tr("Debt", "Борг"), Content: ruta.Money(ruta.MoneyProps{Value: ruta.LocaleFrom(ctx).FormatMinor(35341), Currency: "₴", Tone: ruta.Danger, Strong: true})},
+					{Label: vm.tr("Received", "Отримано"), Content: ruta.Money(ruta.MoneyProps{Value: ruta.LocaleFrom(ctx).FormatMinor(10924981), Currency: "₴", Tone: ruta.Success})},
+					{Label: vm.tr("Comment", "Коментар")},
+				}})
+			}
+			@ruta.Card(ruta.CardProps{Title: vm.tr("Progress", "Прогрес"), Description: vm.tr("Organization setup", "Налаштування громади")}) {
+				@ruta.Stepper(ruta.StepperProps{Current: 1, Steps: []string{vm.tr("Organization", "Громада"), vm.tr("Properties", "Нерухомість"), vm.tr("Residents", "Мешканці")}})
+			}
+		}
+	}
+}
+
+templ forms(vm pageVM) {
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("Forms", "Форми"), Attrs: templ.Attributes{"id": "forms"}}) {
+		@ruta.Card(ruta.CardProps{}) {
+			<form method="post" action={ templ.SafeURL("/action?" + vm.Query) }>
+				@ruta.FormGrid() {
+					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "name", Label: vm.tr("Name", "Назва"), Required: true}, Placeholder: vm.tr("Water", "Вода")})
+					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Hint: vm.tr("Used to sign in.", "Для входу в кабінет.")}, Type: "tel", Autocomplete: "tel", Inputmode: "tel"})
+					@ruta.Select(ruta.SelectProps{FieldProps: ruta.FieldProps{Name: "unit", Label: vm.tr("Unit", "Одиниця"), Required: true}, Placeholder: vm.tr("Choose…", "Оберіть…"), Options: []ruta.Option{{Value: "m3", Label: "м³"}, {Value: "kwh", Label: vm.tr("kWh", "кВт·год")}, {Value: "person", Label: vm.tr("per person", "з особи")}}})
+					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "price", Label: vm.tr("Price", "Ціна"), Error: vm.tr("Enter a price above zero.", "Вкажіть ціну, більшу за нуль.")}, Type: "number", Step: "0.01", Inputmode: "decimal", Value: "0"})
+					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "from", Label: vm.tr("Valid from", "Діє з")}, Type: "date"})
+					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "password", Label: vm.tr("Password", "Пароль")}, Type: "password", Autocomplete: "new-password", Reveal: true})
+					@ruta.TextArea(ruta.TextAreaProps{FieldProps: ruta.FieldProps{Name: "note", Label: vm.tr("Note", "Примітка"), Hint: vm.tr("Shown to residents on the invoice.", "Мешканці побачать її в рахунку.")}})
+					@ruta.Checkbox(ruta.CheckProps{Name: "notify", Label: vm.tr("Notify residents", "Сповістити мешканців"), Description: vm.tr("Sends a message to everyone this tariff applies to.", "Надішле повідомлення всім, кого стосується тариф."), Checked: true})
+					@ruta.Switch(ruta.CheckProps{Name: "active", Label: vm.tr("Active", "Активний"), Description: vm.tr("Used for new invoices.", "Використовується в нових рахунках.")})
+					@ruta.FormActions(ruta.FormActionsProps{Start: deleteTariff(vm)}) {
+						@ruta.Button(ruta.ButtonProps{Variant: ruta.Ghost}) {
+							{ ruta.LocaleFrom(ctx).Cancel }
+						}
+						@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: "submit"}) {
+							{ vm.tr("Save", "Зберегти") }
+						}
+					}
+				}
+			</form>
+		}
+	}
+}
+
+templ deleteTariff(vm pageVM) {
+	@ruta.ConfirmButton(ruta.ConfirmButtonProps{
+		ButtonProps:  ruta.ButtonProps{Variant: ruta.DangerQuiet, Icon: "trash", Attrs: templ.Attributes{"formnovalidate": true}},
+		Question:     vm.tr("Delete tariff Water? Issued invoices keep it.", "Видалити тариф «Вода»? У виставлених рахунках він залишиться."),
+		ConfirmLabel: vm.tr("Delete", "Видалити"),
+	}) {
+		{ vm.tr("Delete tariff", "Видалити тариф") }
+	}
+}
+
+templ overlays(vm pageVM) {
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("Overlays", "Шари"), Attrs: templ.Attributes{"id": "overlays"}}) {
+		@ruta.Card(ruta.CardProps{}) {
+			<div class="r-cluster" { ds.Signals(map[string]any{"editOpen": false})... }>
+				@ruta.Button(ruta.ButtonProps{Attrs: ruta.OpenDialog("new-tariff")}) {
+					{ vm.tr("Dialog via button", "Модалка кнопкою") }
+				}
+				@ruta.Button(ruta.ButtonProps{Attrs: ds.On("click", ds.Set("editOpen", "true"))}) {
+					{ vm.tr("Dialog via signal", "Модалка сигналом") }
+				}
+				@ruta.Menu(ruta.MenuProps{ID: "demo-menu", Label: vm.tr("Actions for tariff Water", "Дії з тарифом «Вода»"), Text: vm.tr("Actions", "Дії"), Variant: ruta.Secondary}) {
+					@ruta.MenuItem(ruta.MenuItemProps{Href: "#", Icon: "pencil"}) {
+						{ vm.tr("Edit", "Редагувати") }
+					}
+					@ruta.MenuItem(ruta.MenuItemProps{Icon: "copy"}) {
+						{ vm.tr("Duplicate", "Дублювати") }
+					}
+					@ruta.MenuSeparator()
+					@ruta.MenuItem(ruta.MenuItemProps{Icon: "trash", Tone: ruta.Danger}) {
+						{ vm.tr("Delete", "Видалити") }
+					}
+				}
+				@ruta.Menu(ruta.MenuProps{ID: "demo-menu-2", Label: vm.tr("More actions", "Більше дій")}) {
+					@ruta.MenuItem(ruta.MenuItemProps{Icon: "download"}) {
+						{ vm.tr("Download PDF", "Завантажити PDF") }
+					}
+				}
+				@ruta.Dialog(ruta.DialogProps{Signal: "editOpen", Title: vm.tr("Opened by a signal", "Відкрито сигналом"), Description: vm.tr("Esc or a click outside resets $editOpen.", "Esc або клік повз скидає $editOpen.")}) {
+					<p>
+						{ vm.tr("This dialog follows a Datastar signal.", "Ця модалка стежить за сигналом Datastar.") }
+					</p>
+				}
+			</div>
+		}
+		@ruta.Dialog(ruta.DialogProps{ID: "new-tariff", Title: vm.tr("New tariff", "Новий тариф"), Dismiss: ruta.DismissRequest, Footer: dialogFooter(vm)}) {
+			<form id="tariff-form" method="post" action={ templ.SafeURL("/action?" + vm.Query) }>
+				@ruta.Stack(ruta.StackProps{}) {
+					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "name", ID: "dlg-name", Label: vm.tr("Name", "Назва"), Required: true}})
+					@ruta.Select(ruta.SelectProps{FieldProps: ruta.FieldProps{Name: "unit", ID: "dlg-unit", Label: vm.tr("Unit", "Одиниця")}, Options: []ruta.Option{{Value: "m3", Label: "м³"}, {Value: "kwh", Label: vm.tr("kWh", "кВт·год")}}})
+				}
+			</form>
+		}
+	}
+}
+
+templ dialogFooter(vm pageVM) {
+	@ruta.FormActions(ruta.FormActionsProps{}) {
+		@ruta.Button(ruta.ButtonProps{Variant: ruta.Ghost, Attrs: ruta.CloseDialog("new-tariff")}) {
+			{ ruta.LocaleFrom(ctx).Cancel }
+		}
+		@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: "submit", Attrs: templ.Attributes{"form": "tariff-form"}}) {
+			{ vm.tr("Create", "Створити") }
+		}
+	}
+}
+
+templ navigation(vm pageVM) {
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("Navigation", "Навігація"), Attrs: templ.Attributes{"id": "navigation"}}) {
+		@ruta.Tabs(ruta.TabsProps{Label: vm.tr("Ticket views", "Види звернень"), Items: []ruta.TabItem{
+			{Label: vm.tr("Board", "Дошка"), Href: vm.link("tab", "") + "#navigation", Active: vm.Tab == ""},
+			{Label: vm.tr("List", "Список"), Href: vm.link("tab", "list") + "#navigation", Active: vm.Tab == "list", Count: "41"},
+			{Label: vm.tr("Archive", "Архів"), Href: vm.link("tab", "archive") + "#navigation", Active: vm.Tab == "archive"},
+		}})
+		@ruta.Tabs(ruta.TabsProps{Segmented: true, Label: vm.tr("Billing view", "Вид білінгу"), Items: []ruta.TabItem{
+			{Label: vm.tr("Accruals", "Нарахування"), Href: "#navigation", Active: true},
+			{Label: vm.tr("Balances", "Баланси"), Href: "#navigation"},
+		}})
+	}
+}
+
+templ tables(vm pageVM) {
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("Tables", "Таблиці"), Attrs: templ.Attributes{"id": "tables"}}) {
+		@ruta.FilterBar(ruta.FilterBarProps{Action: "/", Label: vm.tr("Filter accounts", "Фільтр рахунків"), Summary: vm.tr("3 accounts · 2 in debt", "3 рахунки · 2 з боргом"), ResetHref: resetHref(vm), ResetLabel: vm.tr("Reset", "Скинути")}) {
+			if vm.Lang == "uk" {
+				<input type="hidden" name="lang" value="uk"/>
+			}
+			@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: vm.tr("Search", "Пошук"), LabelHidden: true}, Type: "search", Value: vm.Search, Placeholder: vm.tr("Account or resident", "Рахунок або мешканець")})
+		}
+		@ruta.Card(ruta.CardProps{Flush: true}) {
+			@ruta.Table(ruta.TableProps{Caption: vm.tr("Accounts", "Рахунки"), CaptionHidden: true, Stack: true}) {
+				<thead>
+					<tr>
+						<th scope="col">{ vm.tr("Account", "Рахунок") }</th>
+						<th scope="col">{ vm.tr("Resident", "Мешканець") }</th>
+						<th scope="col">{ vm.tr("Status", "Статус") }</th>
+						<th scope="col" class="r-num">{ vm.tr("Debt", "Борг") }</th>
+						<th scope="col"><span class="r-sr-only">{ vm.tr("Actions", "Дії") }</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, a := range accounts(vm) {
+						<tr>
+							<th scope="row">{ a.Number }</th>
+							<td>{ a.Resident }</td>
+							<td>
+								@ruta.Badge(ruta.BadgeProps{Tone: a.Tone}) {
+									{ a.Status }
+								}
+							</td>
+							<td class="r-num">
+								if a.Debt > 0 {
+									@ruta.Money(ruta.MoneyProps{Value: ruta.LocaleFrom(ctx).FormatMinor(a.Debt), Currency: "₴", Tone: ruta.Danger})
+								} else {
+									—
+								}
+							</td>
+							<td class="r-cell-actions" data-label="">
+								@ruta.IconButton(ruta.IconButtonProps{Icon: "chevron-right", Label: vm.tr("Open account ", "Відкрити рахунок ") + a.Number, Href: "#tables", Size: ruta.Small})
+							</td>
+						</tr>
+					}
+				</tbody>
+			}
+		}
+		@ruta.Pagination(ruta.PaginationProps{Page: 1, PageSize: 3, Total: 41, NextHref: "#tables"})
+	}
+}
+
+func resetHref(vm pageVM) string {
+	if vm.Search == "" {
+		return ""
+	}
+	return vm.link("q", "") + "#tables"
+}
+
+type account struct {
+	Number, Resident, Status string
+	Tone                     ruta.Tone
+	Debt                     int64
+}
+
+func accounts(vm pageVM) []account {
+	return []account{
+		{"PA-100001", vm.tr("Maria Petrenko", "Петренко Марія"), vm.tr("Overdue", "Прострочено"), ruta.Danger, 35341},
+		{"PA-100002", vm.tr("Vasyl Sydorenko", "Сидоренко Василь"), vm.tr("Paid", "Оплачено"), ruta.Success, 0},
+		{"PA-100003", vm.tr("Olena Kovalenko", "Коваленко Олена"), vm.tr("Partly paid", "Частково"), ruta.Warning, 106150},
+	}
+}

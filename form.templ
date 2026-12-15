@@ -1,0 +1,319 @@
+package ruta
+
+import "strings"
+
+// FieldProps holds what every form field shares.
+type FieldProps struct {
+	Name string
+	// ID defaults to Name.
+	ID string
+	// Label is the visible label. Required. LabelHidden hides it visually
+	// (a search box in a filter bar) but keeps it for screen readers.
+	Label       string
+	LabelHidden bool
+	// Hint explains the field below it (format, limits).
+	Hint string
+	// Error is a validation message from the server.
+	Error    string
+	Required bool
+	Disabled bool
+}
+
+func (f FieldProps) id() string { return or(f.ID, f.Name) }
+
+func (f FieldProps) describedBy() string {
+	var ids []string
+	if f.Hint != "" {
+		ids = append(ids, f.id()+"-hint")
+	}
+	if f.Error != "" {
+		ids = append(ids, f.id()+"-err")
+	}
+	return strings.Join(ids, " ")
+}
+
+templ fieldShell(f FieldProps) {
+	<div class={ cls("r-field", when(f.Error != "", "r-field-invalid")) }>
+		<label class={ cls("r-label", when(f.LabelHidden, "r-sr-only")) } for={ f.id() }>
+			{ f.Label }
+			if f.Required {
+				<span class="r-req" aria-hidden="true">*</span>
+			}
+		</label>
+		{ children... }
+		if f.Hint != "" {
+			<p class="r-hint" id={ f.id() + "-hint" }>{ f.Hint }</p>
+		}
+		if f.Error != "" {
+			<p class="r-error" id={ f.id() + "-err" }>
+				@Icon("circle-x")
+				{ f.Error }
+			</p>
+		}
+	</div>
+}
+
+// InputProps configures Input.
+type InputProps struct {
+	FieldProps
+	// Type is text (default), email, tel, number, password, search, date,
+	// datetime-local, time or url. Set Autocomplete and Inputmode with it so
+	// phones show the right keyboard and browsers can fill the field.
+	Type         string
+	Value        string
+	Placeholder  string
+	Autocomplete string
+	Inputmode    string
+	Min, Max     string
+	Step         string
+	// Bind names a Datastar signal to two-way bind instead of Value.
+	Bind string
+	// Reveal adds a show-password toggle for type=password.
+	Reveal bool
+	// Attrs go on the <input> itself.
+	Attrs templ.Attributes
+}
+
+// Input renders a single-line field with label, hint and error. Hint and
+// error are tied to the control with aria-describedby.
+templ Input(p InputProps) {
+	if p.Label == "" {
+		@missing("Input", "Label", "a field without a label has no accessible name")
+	} else {
+		@fieldShell(p.FieldProps) {
+			if p.Reveal {
+				<div class="r-reveal">
+					@input(p)
+					<button type="button" class="r-reveal-btn" data-ruta-reveal={ p.id() } aria-controls={ p.id() } aria-pressed="false" aria-label={ LocaleFrom(ctx).ShowPassword } data-label-show={ LocaleFrom(ctx).ShowPassword } data-label-hide={ LocaleFrom(ctx).HidePassword }>
+						@Icon("eye")
+					</button>
+				</div>
+			} else {
+				@input(p)
+			}
+		}
+	}
+}
+
+templ input(p InputProps) {
+	<input
+		class="r-input"
+		id={ p.id() }
+		name={ p.Name }
+		type={ or(p.Type, "text") }
+		if p.Bind != "" {
+			data-bind={ p.Bind }
+		} else {
+			value={ p.Value }
+		}
+		placeholder={ p.Placeholder }
+		required?={ p.Required }
+		disabled?={ p.Disabled }
+		if p.Autocomplete != "" {
+			autocomplete={ p.Autocomplete }
+		}
+		if p.Inputmode != "" {
+			inputmode={ p.Inputmode }
+		}
+		if p.Min != "" {
+			min={ p.Min }
+		}
+		if p.Max != "" {
+			max={ p.Max }
+		}
+		if p.Step != "" {
+			step={ p.Step }
+		}
+		if p.describedBy() != "" {
+			aria-describedby={ p.describedBy() }
+		}
+		if p.Error != "" {
+			aria-invalid="true"
+		}
+		{ p.Attrs... }
+	/>
+}
+
+// TextAreaProps configures TextArea.
+type TextAreaProps struct {
+	FieldProps
+	Value       string
+	Placeholder string
+	// Rows defaults to 4; the field grows with its content where supported.
+	Rows  int
+	Bind  string
+	Attrs templ.Attributes
+}
+
+// TextArea renders a multi-line field with label, hint and error.
+templ TextArea(p TextAreaProps) {
+	if p.Label == "" {
+		@missing("TextArea", "Label", "a field without a label has no accessible name")
+	} else {
+		@fieldShell(p.FieldProps) {
+			<textarea
+				class="r-input r-textarea"
+				id={ p.id() }
+				name={ p.Name }
+				rows={ rows(p.Rows) }
+				placeholder={ p.Placeholder }
+				required?={ p.Required }
+				disabled?={ p.Disabled }
+				if p.Bind != "" {
+					data-bind={ p.Bind }
+				}
+				if p.describedBy() != "" {
+					aria-describedby={ p.describedBy() }
+				}
+				if p.Error != "" {
+					aria-invalid="true"
+				}
+				{ p.Attrs... }
+			>{ p.Value }</textarea>
+		}
+	}
+}
+
+// Option is one choice of a Select.
+type Option struct {
+	Value string
+	Label string
+}
+
+// SelectProps configures Select.
+type SelectProps struct {
+	FieldProps
+	Options []Option
+	Value   string
+	// Placeholder adds an empty first option ("Choose…"). With Required the
+	// form cannot be sent until the user picks a real option.
+	Placeholder string
+	Bind        string
+	Attrs       templ.Attributes
+}
+
+// Select picks one value. It is a native <select>, styled with
+// appearance: base-select where the browser supports it and a plain native
+// list elsewhere; keyboard and screen readers work everywhere.
+templ Select(p SelectProps) {
+	if p.Label == "" {
+		@missing("Select", "Label", "a field without a label has no accessible name")
+	} else {
+		@fieldShell(p.FieldProps) {
+			<select
+				class="r-input r-select"
+				id={ p.id() }
+				name={ p.Name }
+				required?={ p.Required }
+				disabled?={ p.Disabled }
+				if p.Bind != "" {
+					data-bind={ p.Bind }
+				}
+				if p.describedBy() != "" {
+					aria-describedby={ p.describedBy() }
+				}
+				if p.Error != "" {
+					aria-invalid="true"
+				}
+				{ p.Attrs... }
+			>
+				<button type="button"><selectedcontent></selectedcontent></button>
+				if p.Placeholder != "" {
+					<option value="" selected?={ p.Value == "" }>{ p.Placeholder }</option>
+				}
+				for _, o := range p.Options {
+					<option value={ o.Value } selected?={ o.Value == p.Value }>{ o.Label }</option>
+				}
+			</select>
+		}
+	}
+}
+
+// CheckProps configures Checkbox and Switch.
+type CheckProps struct {
+	Name string
+	ID   string
+	// Value defaults to "on" for Checkbox and "true" for Switch.
+	Value       string
+	Label       string
+	Description string
+	Checked     bool
+	Disabled    bool
+	Bind        string
+	Attrs       templ.Attributes
+}
+
+func (c CheckProps) id() string { return or(c.ID, c.Name) }
+
+// Checkbox renders a checkbox with a label and an optional description.
+templ Checkbox(p CheckProps) {
+	@check(p, "checkbox", or(p.Value, "on"))
+}
+
+// Switch renders an on/off toggle that is submitted with its form. If the
+// change applies at once, without a save button, say so in the label or
+// description.
+templ Switch(p CheckProps) {
+	@check(p, "switch", or(p.Value, "true"))
+}
+
+templ check(p CheckProps, kind, value string) {
+	if p.Label == "" {
+		@missing("Checkbox", "Label", "a checkbox without a label has no accessible name")
+	} else {
+		<label class={ "r-check", "r-check-" + kind }>
+			<input
+				type="checkbox"
+				class={ "r-" + kind }
+				if kind == "switch" {
+					role="switch"
+				}
+				if p.id() != "" {
+					id={ p.id() }
+				}
+				name={ p.Name }
+				value={ value }
+				checked?={ p.Checked }
+				disabled?={ p.Disabled }
+				if p.Bind != "" {
+					data-bind={ p.Bind }
+				}
+				{ p.Attrs... }
+			/>
+			<span class="r-check-text">
+				<span class="r-check-label">{ p.Label }</span>
+				if p.Description != "" {
+					<span class="r-check-desc">{ p.Description }</span>
+				}
+			</span>
+		</label>
+	}
+}
+
+// FormActionsProps configures FormActions.
+type FormActionsProps struct {
+	// Start holds actions on the leading side, such as Delete, kept away from Save.
+	Start templ.Component
+	Attrs templ.Attributes
+}
+
+// FormActions is the row of actions under a form: the primary action is the
+// last one, on the trailing side. Pages and dialogs use the same layout.
+templ FormActions(p FormActionsProps) {
+	<div class="r-form-actions" { p.Attrs... }>
+		if hasSlot(p.Start) {
+			<div class="r-form-actions-start">
+				@p.Start
+			</div>
+		}
+		{ children... }
+	</div>
+}
+
+// FormGrid lays out form fields: two columns when wide, one when narrow,
+// capped at a readable width (--r-form-width, 42rem).
+templ FormGrid() {
+	<div class="r-form-grid">
+		{ children... }
+	</div>
+}

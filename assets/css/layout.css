@@ -1,0 +1,13 @@
+/* ruta/layout.css — Layout */
+@layer ruta.components {
+	/* ── Layout ── */
+	.r-stack { display: flex; flex-direction: column; gap: var(--r-space-4); }
+	.r-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--r-space-2); }
+	.r-grid { display: grid; gap: var(--r-space-4); grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); }
+	.r-grid-sm { grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr)); }
+	.r-grid-lg { grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); }
+	.r-gap-1 { gap: var(--r-space-1); } .r-gap-2 { gap: var(--r-space-2); } .r-gap-3 { gap: var(--r-space-3); } .r-gap-4 { gap: var(--r-space-4); }
+	.r-gap-5 { gap: var(--r-space-5); } .r-gap-6 { gap: var(--r-space-6); } .r-gap-7 { gap: var(--r-space-7); } .r-gap-8 { gap: var(--r-space-8); }
+	.r-align-start { align-items: flex-start; } .r-align-center { align-items: center; } .r-align-end { align-items: flex-end; } .r-align-baseline { align-items: baseline; }
+	.r-justify-between { justify-content: space-between; } .r-justify-end { justify-content: flex-end; } .r-justify-start { justify-content: flex-start; }
+}

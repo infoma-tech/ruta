@@ -1,0 +1,45 @@
+/* ruta/table.css — Table.
+   Element selectors (th, td, tr) are scoped to one table and stop at a nested
+   table, so markup inside cells is never styled by accident. */
+@layer ruta.components {
+	.r-table-wrap {
+		--r-table-cell-px: var(--r-space-4);
+		--r-table-cell-py: var(--r-space-2);
+		--r-table-head-bg: var(--r-surface-2);
+		overflow-x: auto; border: 1px solid var(--r-border); border-radius: var(--r-radius-lg); background: var(--r-surface);
+	}
+
+	@scope (.r-table) to (.r-table-wrap) {
+		:scope { width: 100%; border-collapse: collapse; }
+		caption { text-align: start; padding: var(--r-space-3) var(--r-table-cell-px); font-weight: var(--r-weight-medium); }
+		th, td {
+			padding: var(--r-table-cell-py) var(--r-table-cell-px); text-align: start;
+			border-bottom: 1px solid var(--r-border); vertical-align: middle;
+		}
+		thead th {
+			position: sticky; top: 0; z-index: 1; background: var(--r-table-head-bg);
+			color: var(--r-fg-muted); font-size: var(--r-text-sm); font-weight: var(--r-weight-medium); white-space: nowrap;
+		}
+		tbody tr:last-child > * { border-bottom: 0; }
+		tbody tr:hover { background: color-mix(in oklab, var(--r-surface-2) 50%, transparent); }
+		.r-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+		.r-cell-actions { width: 1%; white-space: nowrap; text-align: end; }
+	}
+
+	@media (max-width: 40rem) {
+		@scope (.r-table-stack) to (.r-table-wrap) {
+			thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+			:scope, tbody, tr, td, th { display: block; }
+			tr { padding: var(--r-space-3) var(--r-table-cell-px); border-bottom: 1px solid var(--r-border); }
+			td, tbody th {
+				display: grid; grid-template-columns: 40% 1fr; gap: var(--r-space-3);
+				padding: var(--r-space-1) 0; border: 0; text-align: start;
+			}
+			td::before, tbody th::before { content: attr(data-label); color: var(--r-fg-muted); font-size: var(--r-text-sm); }
+			:is(td, th)[data-label=""] { grid-template-columns: 1fr; }
+			:is(td, th)[data-label=""]::before { display: none; }
+			.r-num { text-align: start; }
+			:is(td, th) > * { justify-self: start; }
+		}
+	}
+}

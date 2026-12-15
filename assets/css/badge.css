@@ -1,0 +1,24 @@
+/* ruta/badge.css — Badge */
+@layer ruta.components {
+	/* ── Badge ── */
+	.r-badge {
+		--_fg: var(--r-fg-muted); --_bg: var(--r-surface-2);
+		display: inline-flex; align-items: center; gap: var(--r-space-1);
+		padding: .125rem var(--r-space-2); border-radius: var(--r-radius-pill);
+		background: var(--_bg); color: var(--_fg);
+		font-size: var(--r-text-xs); font-weight: var(--r-weight-medium); line-height: 1.4; white-space: nowrap;
+	}
+	.r-badge.r-tone-brand { --_fg: var(--r-brand-text); --_bg: var(--r-brand-soft); }
+	.r-badge.r-tone-info { --_fg: var(--r-info-text); --_bg: var(--r-info-soft); }
+	.r-badge.r-tone-success { --_fg: var(--r-success-text); --_bg: var(--r-success-soft); }
+	.r-badge.r-tone-warning { --_fg: var(--r-warning-text); --_bg: var(--r-warning-soft); }
+	.r-badge.r-tone-danger { --_fg: var(--r-danger-text); --_bg: var(--r-danger-soft); }
+	.r-badge-dot { background: none; padding-inline: 0; }
+	.r-badge-dot::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+	.r-badge-dot:not([class*=r-tone-]) { color: var(--r-fg-muted); }
+	.r-count {
+		display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding: 0 .375rem;
+		border-radius: var(--r-radius-pill); background: var(--r-surface-2); color: var(--r-fg-muted);
+		font-size: var(--r-text-xs); font-weight: var(--r-weight-medium); font-variant-numeric: tabular-nums;
+	}
+}

@@ -1,0 +1,45 @@
+/* ruta/button.css — Button */
+@layer ruta.components {
+	/* ── Button ── */
+	.r-btn {
+		--_bg: var(--r-surface); --_fg: var(--r-fg); --_bd: var(--r-border-strong);
+		display: inline-flex; align-items: center; justify-content: center; gap: var(--r-space-2);
+		min-height: var(--r-control-h); padding: 0 var(--r-space-4);
+		border: 1px solid var(--_bd); border-radius: var(--r-button-radius, var(--r-radius-md));
+		background: var(--_bg); color: var(--_fg);
+		font-size: var(--r-text-base); font-weight: var(--r-weight-medium); line-height: 1;
+		text-decoration: none; white-space: nowrap; cursor: pointer; user-select: none;
+		transition: background-color var(--r-duration) var(--r-ease), border-color var(--r-duration) var(--r-ease);
+	}
+	.r-btn:hover { background: color-mix(in oklab, var(--_bg), var(--r-fg) 6%); }
+	.r-btn:active { background: color-mix(in oklab, var(--_bg), var(--r-fg) 12%); }
+	.r-btn:disabled, .r-btn[aria-disabled=true] { opacity: .5; cursor: not-allowed; }
+	.r-btn > .r-icon { font-size: 1.125em; }
+	.r-btn-primary { --_bg: var(--r-brand); --_fg: var(--r-on-brand); --_bd: transparent; }
+	.r-btn-primary:hover { background: color-mix(in oklab, var(--_bg), black 10%); }
+	.r-btn-ghost { --_bg: transparent; --_bd: transparent; }
+	.r-btn-ghost:hover { background: var(--r-surface-2); }
+	.r-btn-danger { --_bg: var(--r-danger-solid); --_fg: var(--r-on-danger); --_bd: transparent; }
+	.r-btn-danger:hover { background: color-mix(in oklab, var(--_bg), black 10%); }
+	.r-btn-danger, .r-btn-danger-quiet { --r-focus: var(--r-danger-text); }
+	.r-btn-danger-quiet { --_bg: transparent; --_fg: var(--r-danger-text); --_bd: transparent; }
+	.r-btn-danger-quiet:hover { background: var(--r-danger-soft); }
+	.r-btn-link {
+		--_bg: transparent; --_fg: var(--r-brand-text); --_bd: transparent;
+		min-height: auto; padding: 0; text-decoration: underline; text-underline-offset: .15em;
+	}
+	.r-btn-link:hover { background: none; text-decoration-thickness: 2px; }
+	.r-btn-sm { min-height: var(--r-control-h-sm); padding: 0 var(--r-space-3); font-size: var(--r-text-sm); }
+	.r-btn-lg { min-height: var(--r-control-h-lg); padding: 0 var(--r-space-5); font-size: var(--r-text-md); }
+	.r-btn-icon { width: var(--r-control-h); padding: 0; }
+	.r-btn-icon.r-btn-sm { width: var(--r-control-h-sm); }
+	.r-btn-block { display: flex; width: 100%; }
+	.r-btn[aria-busy=true] { position: relative; color: transparent; pointer-events: none; }
+	.r-btn[aria-busy=true]::after {
+		content: ""; position: absolute; width: 1em; height: 1em; border-radius: 50%;
+		border: 2px solid var(--_fg); border-inline-end-color: transparent; animation: r-spin .7s linear infinite;
+	}
+	@keyframes r-spin { to { rotate: 1turn; } }
+
+	.r-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--r-space-2); }
+}
