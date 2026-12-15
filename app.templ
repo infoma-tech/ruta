@@ -1,0 +1,314 @@
+package ruta
+
+// HintProps configures Hint.
+type HintProps struct {
+	// Key identifies the hint; ruta.js remembers in localStorage that the
+	// user hid it. Required.
+	Key   string
+	Title string
+	// Dismissed renders the hint collapsed, for applications that track
+	// dismissal on the server.
+	Dismissed bool
+}
+
+// Hint is an explanation worth reading once: how a page works, what a term
+// means. It starts open; "Got it, hide" collapses it and remembers that,
+// while the title stays so it can be opened again. Not for current state or
+// errors: use Callout.
+templ Hint(p HintProps) {
+	if p.Key == "" || p.Title == "" {
+		@missing("Hint", "Key and Title", "a hint needs a title and a key to remember it by")
+	} else {
+		<details class="r-hint-box" data-ruta-hint={ p.Key } open?={ !p.Dismissed }>
+			<summary class="r-hint-summary">
+				@Icon("circle-help")
+				<span>{ p.Title }</span>
+				<span class="r-hint-chevron">
+					@Icon("chevron-down")
+				</span>
+			</summary>
+			<div class="r-hint-body">
+				{ children... }
+				<div>
+					@Button(ButtonProps{Variant: Ghost, Size: Small, Attrs: templ.Attributes{"data-ruta-hint-hide": true}}) {
+						{ LocaleFrom(ctx).GotIt }
+					}
+				</div>
+			</div>
+		</details>
+	}
+}
+
+// StatProps configures Stat.
+type StatProps struct {
+	Label string
+	// Value is the figure as text; Content replaces it with markup (Money).
+	Value   string
+	Content templ.Component
+	// Hint qualifies the figure ("35 accounts", "for December").
+	Hint string
+	// Tone colors the figure when it is a state: Danger for debt.
+	Tone Tone
+	// Href makes the whole stat a link to the details behind it.
+	Href  string
+	Attrs templ.Attributes
+}
+
+// Stat shows one key figure with its label. Group several in StatGroup.
+// No decorative icon tiles: the label says what the number is.
+templ Stat(p StatProps) {
+	if p.Href != "" {
+		<a class={ cls("r-stat r-stat-link", mod("r-tone-", string(p.Tone))) } href={ templ.SafeURL(p.Href) } { p.Attrs... }>
+			@statBody(p)
+		</a>
+	} else {
+		<div class={ cls("r-stat", mod("r-tone-", string(p.Tone))) } { p.Attrs... }>
+			@statBody(p)
+		</div>
+	}
+}
+
+templ statBody(p StatProps) {
+	<span class="r-stat-label">{ p.Label }</span>
+	<span class="r-stat-value">
+		if p.Content != nil {
+			@p.Content
+		} else {
+			{ p.Value }
+		}
+	</span>
+	if p.Hint != "" {
+		<span class="r-stat-hint">{ p.Hint }</span>
+	}
+}
+
+// StatGroup lays out Stats in one bordered row, two columns on phones.
+templ StatGroup() {
+	<div class="r-stat-group">
+		{ children... }
+	</div>
+}
+
+// Notification is one item of NotificationsMenu.
+type Notification struct {
+	Title   string
+	Message string
+	// Time is already formatted ("5 min ago", "Dec 12, 14:05").
+	Time string
+	// Href opens what the notification is about.
+	Href   string
+	Unread bool
+}
+
+// NotificationsMenuProps configures NotificationsMenu.
+type NotificationsMenuProps struct {
+	// ID of the panel; the list is ID+"-list" and the count ID+"-count".
+	// Defaults to "ruta-notifications".
+	ID     string
+	Unread int
+	Items  []Notification
+	// Actions render in the panel header ("Mark all as read").
+	Actions templ.Component
+	// TriggerAttrs go on the bell button, for example a Datastar @get that
+	// loads the list when the panel opens.
+	TriggerAttrs templ.Attributes
+}
+
+func (p NotificationsMenuProps) id() string { return or(p.ID, "ruta-notifications") }
+
+// NotificationsMenu is the bell in the top bar with an unread count and a
+// popover panel of recent notifications. NotificationCount and
+// NotificationList render the two parts a server patches live (SSE).
+templ NotificationsMenu(p NotificationsMenuProps) {
+	<button
+		type="button"
+		class="r-btn r-btn-ghost r-btn-icon r-bell"
+		popovertarget={ p.id() }
+		aria-label={ LocaleFrom(ctx).UnreadCount(p.Unread) }
+		title={ LocaleFrom(ctx).Notifications }
+		{ p.TriggerAttrs... }
+	>
+		@Icon("bell")
+		@NotificationCount(p.id(), p.Unread)
+	</button>
+	<div id={ p.id() } class="r-menu r-notifications" popover>
+		<header class="r-notifications-head">
+			<p class="r-medium">{ LocaleFrom(ctx).Notifications }</p>
+			if hasSlot(p.Actions) {
+				<div class="r-actions">
+					@p.Actions
+				</div>
+			}
+		</header>
+		@NotificationList(p.id(), p.Items)
+	</div>
+}
+
+// NotificationCount renders the unread badge with id panelID+"-count".
+templ NotificationCount(panelID string, n int) {
+	<span id={ panelID + "-count" } class="r-bell-count" hidden?={ n == 0 } aria-hidden="true">{ countLabel(n) }</span>
+}
+
+// NotificationList renders the list with id panelID+"-list".
+templ NotificationList(panelID string, items []Notification) {
+	<ul id={ panelID + "-list" } class="r-notifications-list">
+		if len(items) == 0 {
+			<li class="r-empty r-empty-compact">{ LocaleFrom(ctx).NoNotifications }</li>
+		}
+		for _, it := range items {
+			<li>
+				if it.Href != "" {
+					<a class={ cls("r-notification", when(it.Unread, "r-notification-unread")) } href={ templ.SafeURL(it.Href) }>
+						@notificationBody(it)
+					</a>
+				} else {
+					<div class={ cls("r-notification", when(it.Unread, "r-notification-unread")) }>
+						@notificationBody(it)
+					</div>
+				}
+			</li>
+		}
+	</ul>
+}
+
+templ notificationBody(it Notification) {
+	<span class="r-notification-title">{ it.Title }</span>
+	if it.Message != "" {
+		<span class="r-notification-msg">{ it.Message }</span>
+	}
+	if it.Time != "" {
+		<span class="r-notification-time">{ it.Time }</span>
+	}
+}
+
+// Command is one entry of CommandPalette.
+type Command struct {
+	Label string
+	// Href is where the command goes. Without it, choosing the command
+	// clicks it, so Attrs (data-on:click, form) run the action.
+	Href string
+	Icon string
+	// Keywords are extra words that find the command (synonyms, English).
+	Keywords string
+	Attrs    templ.Attributes
+}
+
+// CommandGroup is a titled group of commands.
+type CommandGroup struct {
+	Title string
+	Items []Command
+}
+
+// CommandPaletteProps configures CommandPalette.
+type CommandPaletteProps struct {
+	// ID of the dialog; defaults to "ruta-command".
+	ID     string
+	Groups []CommandGroup
+}
+
+func (p CommandPaletteProps) id() string { return or(p.ID, "ruta-command") }
+
+// CommandPalette is a search dialog over pages and actions, opened with
+// Ctrl+K or ⌘K anywhere on the page, or with CommandTrigger. Typing filters,
+// arrow keys move, Enter runs.
+templ CommandPalette(p CommandPaletteProps) {
+	<dialog id={ p.id() } class="r-dialog r-command" closedby="any" aria-label={ LocaleFrom(ctx).Search } data-ruta-command>
+		<div class="r-command-search">
+			@Icon("search")
+			<input
+				class="r-command-input"
+				type="text"
+				role="combobox"
+				aria-expanded="true"
+				aria-autocomplete="list"
+				aria-controls={ p.id() + "-list" }
+				aria-label={ LocaleFrom(ctx).Search }
+				placeholder={ LocaleFrom(ctx).CommandPlaceholder }
+				autocomplete="off"
+				spellcheck="false"
+			/>
+			<kbd class="r-kbd">Esc</kbd>
+		</div>
+		<div id={ p.id() + "-list" } class="r-command-list" role="listbox" aria-label={ LocaleFrom(ctx).Search }>
+			for gi, g := range p.Groups {
+				<div class="r-command-group" role="group" aria-labelledby={ p.id() + "-g" + stepNum(gi) }>
+					<p class="r-command-group-title" id={ p.id() + "-g" + stepNum(gi) }>{ g.Title }</p>
+					for ii, c := range g.Items {
+						<div
+							id={ p.id() + "-c" + stepNum(gi) + "-" + stepNum(ii) }
+							class="r-option r-command-item"
+							role="option"
+							aria-selected="false"
+							data-keywords={ c.Keywords + " " + g.Title }
+							if c.Href != "" {
+								data-href={ c.Href }
+							}
+							{ c.Attrs... }
+						>
+							if c.Icon != "" {
+								@Icon(c.Icon)
+							}
+							<span>{ c.Label }</span>
+						</div>
+					}
+				</div>
+			}
+			<p class="r-option-empty" hidden>{ LocaleFrom(ctx).NoResults }</p>
+		</div>
+	</dialog>
+}
+
+// CommandTrigger is a search-looking button in the top bar that opens the
+// CommandPalette with the given ID ("" for the default).
+templ CommandTrigger(id string) {
+	<button type="button" class="r-command-trigger" { OpenDialog(or(id, "ruta-command"))... }>
+		@Icon("search")
+		<span class="r-command-trigger-text">{ LocaleFrom(ctx).Search }…</span>
+		<kbd class="r-kbd">Ctrl K</kbd>
+	</button>
+}
+
+// SectionLayoutProps configures SectionLayout.
+type SectionLayoutProps struct {
+	// Label is the accessible name of the section navigation ("Settings sections").
+	Label string
+	Items []NavItem
+}
+
+// SectionLayout splits a section with several subpages (settings, a
+// profile) into a side navigation and the content (children). On narrow
+// screens the navigation becomes a scrolling row above the content.
+templ SectionLayout(p SectionLayoutProps) {
+	if p.Label == "" {
+		@missing("SectionLayout", "Label", "the section navigation needs an accessible name")
+	} else {
+		<div class="r-section-layout">
+			<nav class="r-subnav" aria-label={ p.Label }>
+				<ul>
+					for _, it := range p.Items {
+						<li>
+							<a
+								class="r-subnav-item"
+								href={ templ.SafeURL(it.Href) }
+								if it.Active {
+									aria-current="page"
+								}
+							>
+								if it.Icon != "" {
+									@Icon(it.Icon)
+								}
+								<span>{ it.Label }</span>
+								if it.Badge != "" {
+									<span class="r-count">{ it.Badge }</span>
+								}
+							</a>
+						</li>
+					}
+				</ul>
+			</nav>
+			<div class="r-section-main">
+				{ children... }
+			</div>
+		</div>
+	}
+}

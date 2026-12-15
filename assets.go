@@ -24,7 +24,7 @@ var assetsFS embed.FS
 // (always including "tokens") in any order: see HeadProps.CSSModules.
 var CSSModules = []string{
 	"tokens", "reset", "base",
-	"button", "badge", "feedback", "surface", "form", "overlay", "nav", "table", "shell", "layout",
+	"button", "badge", "feedback", "surface", "form", "picker", "overlay", "nav", "table", "panels", "shell", "layout",
 	"utilities",
 }
 
