@@ -1,0 +1,214 @@
+package ruta
+
+// ComboboxProps configures Combobox.
+type ComboboxProps struct {
+	FieldProps
+	Options []Option
+	// Value is the selected option's value; its label fills the field.
+	Value       string
+	Placeholder string
+	// Bind names a Datastar signal that receives the selected value.
+	Bind string
+	// SearchURL switches to server search for long lists: typing updates the
+	// signal SearchSignal and runs @get(SearchURL), and the server patches
+	// the list with ComboboxList. Without it, options are filtered in the
+	// browser.
+	SearchURL    string
+	SearchSignal string
+	Attrs        templ.Attributes
+}
+
+// Combobox picks one value from a long list by typing to filter: accounts,
+// people, tariffs. It follows the ARIA combobox pattern (arrow keys, Enter,
+// Escape, aria-activedescendant); the list renders in the top layer, so a
+// dialog or a scrolling table never clips it. The chosen value is submitted
+// under Name; the visible text is not.
+templ Combobox(p ComboboxProps) {
+	if p.Label == "" {
+		@missing("Combobox", "Label", "a field without a label has no accessible name")
+	} else if p.SearchURL != "" && p.SearchSignal == "" {
+		@missing("Combobox", "SearchSignal", "server search needs a signal to carry the query")
+	} else {
+		@fieldShell(p.FieldProps) {
+			<div class="r-combobox" data-ruta-combobox { comboboxAttrs(p)... }>
+				<input
+					type="hidden"
+					class="r-combobox-value"
+					name={ p.Name }
+					value={ p.Value }
+					if p.Bind != "" {
+						data-bind={ p.Bind }
+					}
+				/>
+				<input
+					class="r-input r-combobox-input"
+					id={ p.id() }
+					type="text"
+					role="combobox"
+					aria-autocomplete="list"
+					aria-expanded="false"
+					aria-controls={ p.id() + "-list" }
+					autocomplete="off"
+					spellcheck="false"
+					value={ optionLabel(p.Options, p.Value) }
+					placeholder={ p.Placeholder }
+					required?={ p.Required }
+					disabled?={ p.Disabled }
+					if p.describedBy() != "" {
+						aria-describedby={ p.describedBy() }
+					}
+					if p.Error != "" {
+						aria-invalid="true"
+					}
+					{ comboboxInputAttrs(p)... }
+				/>
+				<span class="r-combobox-icon">
+					@Icon("chevron-down")
+				</span>
+				@ComboboxList(ComboboxListProps{ID: p.id(), Label: p.Label, Options: p.Options, Value: p.Value})
+			</div>
+		}
+	}
+}
+
+// ComboboxListProps configures ComboboxList.
+type ComboboxListProps struct {
+	// ID is the Combobox field ID; the list's id is ID+"-list".
+	ID      string
+	Label   string
+	Options []Option
+	Value   string
+}
+
+// ComboboxList renders the options of a Combobox. A server-search endpoint
+// patches it (by id ID+"-list") with the options that match the query.
+templ ComboboxList(p ComboboxListProps) {
+	<ul id={ p.ID + "-list" } class="r-combobox-list" role="listbox" aria-label={ p.Label } popover="manual">
+		for i, o := range p.Options {
+			<li id={ p.ID + "-opt-" + stepNum(i) } class="r-option" role="option" data-value={ o.Value } aria-selected={ boolStr(o.Value == p.Value) }>
+				{ o.Label }
+			</li>
+		}
+		<li class="r-option-empty" role="presentation" hidden?={ len(p.Options) > 0 }>{ LocaleFrom(ctx).NoResults }</li>
+	</ul>
+}
+
+// TagsInputProps configures TagsInput.
+type TagsInputProps struct {
+	FieldProps
+	// Values are the current tags; each is submitted as its own Name value.
+	Values      []string
+	Placeholder string
+	// Suggestions offers known values while typing (a native datalist).
+	Suggestions []string
+}
+
+// TagsInput collects several short values: tags, e-mails, plate numbers.
+// Enter, a comma or leaving the field adds the typed value; Backspace in the
+// empty field removes the last one; pasting a comma-separated list adds them
+// all. The server reads the values as r.Form[Name].
+templ TagsInput(p TagsInputProps) {
+	if p.Label == "" {
+		@missing("TagsInput", "Label", "a field without a label has no accessible name")
+	} else {
+		@fieldShell(p.FieldProps) {
+			<div class="r-tags" data-ruta-tags data-name={ p.Name } data-remove-label={ LocaleFrom(ctx).Remove }>
+				<ul class="r-tags-list" aria-label={ p.Label }>
+					for _, v := range p.Values {
+						<li class="r-tag">
+							<span>{ v }</span>
+							<button type="button" class="r-tag-x" aria-label={ LocaleFrom(ctx).Remove + " " + v }>
+								@Icon("x")
+							</button>
+							<input type="hidden" name={ p.Name } value={ v }/>
+						</li>
+					}
+				</ul>
+				<input
+					class="r-tags-input"
+					id={ p.id() }
+					type="text"
+					autocomplete="off"
+					placeholder={ p.Placeholder }
+					disabled?={ p.Disabled }
+					if len(p.Suggestions) > 0 {
+						list={ p.id() + "-suggest" }
+					}
+					if p.describedBy() != "" {
+						aria-describedby={ p.describedBy() }
+					}
+				/>
+				if len(p.Suggestions) > 0 {
+					<datalist id={ p.id() + "-suggest" }>
+						for _, s := range p.Suggestions {
+							<option value={ s }></option>
+						}
+					</datalist>
+				}
+			</div>
+		}
+	}
+}
+
+// DateRangeProps configures DateRange.
+type DateRangeProps struct {
+	// Label names the pair ("Period"); LabelHidden hides it visually.
+	Label       string
+	LabelHidden bool
+	FromName    string
+	ToName      string
+	FromValue   string
+	ToValue     string
+	// Min and Max bound both dates (YYYY-MM-DD).
+	Min, Max string
+	Hint     string
+	Error    string
+}
+
+// DateRange is a pair of native date fields, "from" and "to", grouped under
+// one label. Each bounds the other (the end cannot come before the start).
+// Native date fields give every platform its own picker and full keyboard
+// support; the displayed format follows the browser's locale.
+templ DateRange(p DateRangeProps) {
+	if p.Label == "" || p.FromName == "" || p.ToName == "" {
+		@missing("DateRange", "Label, FromName and ToName", "the range needs a name and two fields")
+	} else {
+		<fieldset class={ cls("r-field r-daterange", when(p.Error != "", "r-field-invalid")) } data-ruta-daterange>
+			<legend class={ cls("r-label", when(p.LabelHidden, "r-sr-only")) }>{ p.Label }</legend>
+			<div class="r-daterange-row">
+				@dateEnd(p.FromName, LocaleFrom(ctx).From, p.FromValue, p.Min, or(p.ToValue, p.Max), "from")
+				<span class="r-daterange-sep" aria-hidden="true">–</span>
+				@dateEnd(p.ToName, LocaleFrom(ctx).To, p.ToValue, or(p.FromValue, p.Min), p.Max, "to")
+			</div>
+			if p.Hint != "" {
+				<p class="r-hint">{ p.Hint }</p>
+			}
+			if p.Error != "" {
+				<p class="r-error" role="alert">
+					@Icon("circle-x")
+					{ p.Error }
+				</p>
+			}
+		</fieldset>
+	}
+}
+
+templ dateEnd(name, label, value, minDate, maxDate, end string) {
+	<label class="r-daterange-end">
+		<span class="r-sr-only">{ label }</span>
+		<input
+			class="r-input"
+			type="date"
+			name={ name }
+			value={ value }
+			aria-label={ label }
+			data-end={ end }
+			if minDate != "" {
+				min={ minDate }
+			}
+			if maxDate != "" {
+				max={ maxDate }
+			}
+		/>
+	</label>
+}

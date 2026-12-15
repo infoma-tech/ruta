@@ -39,7 +39,9 @@ func (vm pageVM) nav() []ruta.NavSection {
 			{Label: vm.tr("Actions", "Дії"), Href: "#actions", Icon: "sparkles", Active: true},
 			{Label: vm.tr("Feedback", "Зворотний звʼязок"), Href: "#feedback", Icon: "bell", Badge: "3"},
 			{Label: vm.tr("Content", "Вміст"), Href: "#content", Icon: "file-text"},
-			{Label: vm.tr("Forms", "Форми"), Href: "#forms", Icon: "pencil"},
+								{Label: vm.tr("App controls", "Керування"), Href: "#app-controls", Icon: "command"},
+								{Label: vm.tr("Forms", "Форми"), Href: "#forms", Icon: "pencil"},
+								{Label: vm.tr("Pickers", "Вибір"), Href: "#pickers", Icon: "list-filter"},
 			{Label: vm.tr("Overlays", "Шари"), Href: "#overlays", Icon: "copy"},
 			{Label: vm.tr("Navigation", "Навігація"), Href: "#navigation", Icon: "map"},
 			{Label: vm.tr("Tables", "Таблиці"), Href: "#tables", Icon: "receipt"},
@@ -72,8 +74,10 @@ templ page(vm pageVM) {
 					@actions(vm)
 					@feedback(vm)
 					@content(vm)
-					@forms(vm)
-					@overlays(vm)
+								@appControls(vm)
+								@forms(vm)
+								@pickers(vm)
+								@overlays(vm)
 					@navigation(vm)
 					@tables(vm)
 				</div>
@@ -389,6 +393,76 @@ templ tables(vm pageVM) {
 			}
 		}
 		@ruta.Pagination(ruta.PaginationProps{Page: 1, PageSize: 3, Total: 41, NextHref: "#tables"})
+	}
+}
+
+templ appControls(vm pageVM) {
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("App controls", "Керування інтерфейсом"), Attrs: templ.Attributes{"id": "app-controls"}}) {
+		@ruta.Card(ruta.CardProps{}) {
+			@ruta.Stack(ruta.StackProps{}) {
+				@ruta.Hint(ruta.HintProps{Key: "showcase-invoices", Title: vm.tr("How invoices are calculated", "Як розраховуються рахунки")}) {
+					<p>{ vm.tr("Invoices use approved readings for the period.", "Рахунки використовують підтверджені показання за період.") }</p>
+				}
+				@ruta.StatGroup() {
+					@ruta.Stat(ruta.StatProps{Label: vm.tr("Accounts", "Рахунки"), Value: "128", Hint: vm.tr("active", "активних")})
+					@ruta.Stat(ruta.StatProps{Label: vm.tr("Debt", "Борг"), Value: "1 200", Hint: "UAH", Tone: ruta.Danger, Href: "#app-controls"})
+				}
+				@ruta.NotificationsMenu(ruta.NotificationsMenuProps{Unread: 2, Items: []ruta.Notification{
+					{
+						Title:  vm.tr("Reading approved", "Показання підтверджено"),
+						Message: vm.tr("October readings for Building A", "Листопадові показання будинку А"),
+						Time:   "5 min ago",
+						Href:   "#app-controls",
+						Unread: true,
+					},
+				}})
+				@ruta.CommandPalette(ruta.CommandPaletteProps{Groups: []ruta.CommandGroup{
+					{Title: vm.tr("Pages", "Сторінки"), Items: []ruta.Command{
+						{Label: vm.tr("Residents", "Мешканці"), Href: "#app-controls", Icon: "users"},
+					}},
+					{Title: vm.tr("Actions", "Дії"), Items: []ruta.Command{
+						{Label: vm.tr("New tariff", "Новий тариф"), Icon: "plus"},
+					}},
+				}})
+				@ruta.SectionLayout(ruta.SectionLayoutProps{Label: vm.tr("Settings sections", "Секції налаштувань"), Items: []ruta.NavItem{
+					{Label: vm.tr("Profile", "Профіль"), Href: "#app-controls", Active: true},
+					{Label: vm.tr("Security", "Безпека"), Href: "#app-controls"},
+				}}) {
+					<p>{ vm.tr("Section content goes here.", "Вміст сторінки тут.") }</p>
+				}
+			}
+		}
+	}
+}
+
+templ pickers(vm pageVM) {
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("Pickers", "Вибір значень"), Attrs: templ.Attributes{"id": "pickers"}}) {
+		@ruta.Card(ruta.CardProps{}) {
+			@ruta.Stack(ruta.StackProps{}) {
+				@ruta.Combobox(ruta.ComboboxProps{
+					FieldProps:  ruta.FieldProps{Name: "resident", Label: vm.tr("Resident", "Мешканець")},
+					Options:     []ruta.Option{{Value: "1", Label: vm.tr("Maria Petrenko", "Петренко Марія")}, {Value: "2", Label: vm.tr("Vasyl Sydorenko", "Сидоренко Василь")}},
+					Value:       "1",
+					Placeholder: vm.tr("Type a name", "Введіть ім'я"),
+				})
+				@ruta.TagsInput(ruta.TagsInputProps{
+					FieldProps:  ruta.FieldProps{Name: "tags", Label: vm.tr("Tags", "Теги")},
+					Values:      []string{"billing", "urgent"},
+					Placeholder: vm.tr("Add a tag", "Додати тег"),
+					Suggestions: []string{"billing", "urgent", "contract"},
+				})
+				@ruta.DateRange(ruta.DateRangeProps{
+					Label:     vm.tr("Period", "Період"),
+					FromName:  "from",
+					ToName:    "to",
+					FromValue: "2026-01-01",
+					ToValue:   "2026-01-31",
+					Min:       "2026-01-01",
+					Max:       "2026-12-31",
+					Hint:      vm.tr("Both dates are inclusive.", "Обидві дати входять в період."),
+				})
+			}
+		}
 	}
 }
 

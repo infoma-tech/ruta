@@ -37,6 +37,18 @@ type Locale struct {
 	ThemeSystem         string
 	ThemeLight          string
 	ThemeDark           string
+	Search              string
+	NoResults           string
+	Remove              string
+	From                string
+	To                  string
+	GotIt               string
+	NoNotifications     string
+	CommandPlaceholder  string
+
+	// UnreadCount names the notifications trigger with its count, e.g.
+	// "Notifications, 3 unread".
+	UnreadCount func(n int) string
 
 	// PageRange renders the pagination summary, e.g. "1–50 of 120".
 	PageRange func(from, to, total int) string
@@ -69,6 +81,20 @@ var English = Locale{
 	ThemeSystem:         "Match system",
 	ThemeLight:          "Light",
 	ThemeDark:           "Dark",
+	Search:              "Search",
+	NoResults:           "Nothing found",
+	Remove:              "Remove",
+	From:                "From",
+	To:                  "To",
+	GotIt:               "Got it, hide",
+	NoNotifications:     "No notifications",
+	CommandPlaceholder:  "Search pages and actions…",
+	UnreadCount: func(n int) string {
+		if n == 0 {
+			return "Notifications"
+		}
+		return "Notifications, " + strconv.Itoa(n) + " unread"
+	},
 	PageRange: func(from, to, total int) string {
 		return strconv.Itoa(from) + "–" + strconv.Itoa(to) + " of " + strconv.Itoa(total)
 	},
@@ -99,6 +125,20 @@ var Ukrainian = Locale{
 	ThemeSystem:         "Як у системі",
 	ThemeLight:          "Світла",
 	ThemeDark:           "Темна",
+	Search:              "Пошук",
+	NoResults:           "Нічого не знайдено",
+	Remove:              "Прибрати",
+	From:                "З",
+	To:                  "По",
+	GotIt:               "Зрозуміло, сховати",
+	NoNotifications:     "Сповіщень немає",
+	CommandPlaceholder:  "Пошук сторінки або дії…",
+	UnreadCount: func(n int) string {
+		if n == 0 {
+			return "Сповіщення"
+		}
+		return "Сповіщення, непрочитаних: " + strconv.Itoa(n)
+	},
 	PageRange: func(from, to, total int) string {
 		return strconv.Itoa(from) + "–" + strconv.Itoa(to) + " з " + strconv.Itoa(total)
 	},
