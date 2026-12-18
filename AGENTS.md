@@ -8,7 +8,7 @@ ruta is a public design-system library. Never commit internal links, hostnames, 
 - `ruta.go`, `locale.go`, `assets.go` — shared types, locales, asset serving.
 - `ds/` — Datastar attribute helpers.
 - `assets/css/` — one stylesheet module per component group; the list and bundle order is `CSSModules` in `assets.go`.
-- `assets/js/` — runtime ES modules; `ruta.js` is the entry. `datastar.js` is vendored.
+- `assets/js/` — runtime ES modules; `ruta.js` is the entry. `assets/datastar.js` is vendored.
 - `docs/` — usage pages (`components/`, `guides/`), English plus `<page>.<lang>.md` translations, embedded by package `docs`.
 - `cmd/ruta` — CLI (`docs`, `lint`, `icons`). `cmd/showcase` — every component on one page.
 
