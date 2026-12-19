@@ -180,6 +180,10 @@ templ actions(vm pageVM) {
 					}
 					@ruta.IconButton(ruta.IconButtonProps{Icon: "pencil", Label: vm.tr("Edit tariff Water", "Редагувати тариф «Вода»")})
 					@ruta.IconButton(ruta.IconButtonProps{Icon: "copy", Label: vm.tr("Copy", "Копіювати"), Variant: ruta.Secondary})
+					@ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Follow ticket", "Стежити за зверненням"), Pressed: true, Icon: "eye", IconOff: "eye-off",
+						Hint: vm.tr("You get notified about comments and status changes. Click to stop following", "Ви отримуєте сповіщення про коментарі й зміну стану. Натисніть, щоб не стежити")})
+					@ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Follow ticket", "Стежити за зверненням"), Icon: "eye", IconOff: "eye-off",
+						Hint: vm.tr("Follow: get notified about comments and status changes", "Стежити: отримувати сповіщення про коментарі й зміну стану")})
 					<span { ds.Signals(map[string]any{"busy": false})... }>
 						@ruta.Button(ruta.ButtonProps{Busy: "busy", Attrs: ds.On("click", "$busy=true; setTimeout(() => $busy=false, 1500)")}) {
 							{ vm.tr("Busy for 1.5 s", "Зайнята 1,5 с") }

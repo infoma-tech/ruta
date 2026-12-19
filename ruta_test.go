@@ -29,6 +29,7 @@ func renderErr(c templ.Component) error {
 func TestRequiredPropsRefuseToRender(t *testing.T) {
 	cases := map[string]templ.Component{
 		"IconButton":    ruta.IconButton(ruta.IconButtonProps{Icon: "trash"}),
+		"ToggleButton":  ruta.ToggleButton(ruta.ToggleButtonProps{Icon: "eye"}),
 		"Input":         ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
 		"TextArea":      ruta.TextArea(ruta.TextAreaProps{FieldProps: ruta.FieldProps{Name: "q"}}),
 		"Select":        ruta.Select(ruta.SelectProps{FieldProps: ruta.FieldProps{Name: "q"}}),

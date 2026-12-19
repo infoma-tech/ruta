@@ -1,7 +1,7 @@
 ---
 title: Button
 category: Actions
-covers: Button, IconButton
+covers: Button, IconButton, ToggleButton
 summary: Runs an action; with Href, navigates while looking like a button.
 ---
 ## Use
@@ -9,6 +9,7 @@ summary: Runs an action; with Href, navigates while looking like a button.
 - `Button` for actions: save, send, create. The label is children.
 - `Href` renders an `<a>`: use it when the button only takes the user to another page.
 - `IconButton` when there is no room for text (table rows, toolbars).
+- `ToggleButton` for an on/off state of one object (follow, pin, mute) where an icon says enough. Put it in the page header next to the object's other actions, not as a full-width button under its details.
 
 Variants, from strongest to quietest: `Primary`, `Secondary` (default), `Ghost`, `LinkStyle`. Destructive actions use `Destructive` (filled) or `DangerQuiet` (text only, for rows and menus).
 
@@ -29,6 +30,7 @@ Variants, from strongest to quietest: `Primary`, `Secondary` (default), `Ghost`,
 
 - `IconButton` will not render without `Label`. Name the object too: "Delete tariff Water", not "Delete": a screen reader lists all buttons of a page by name.
 - Focus is a 2px ring in the brand color (danger buttons: danger color) on every variant.
+- `ToggleButton` keeps one `Label` in both states; `aria-pressed` carries the state. `Hint` says what the current state gives and what a click does.
 
 ## Example
 
@@ -44,4 +46,7 @@ Variants, from strongest to quietest: `Primary`, `Secondary` (default), `Ghost`,
 	Attrs: ds.Merge(ds.Indicator("saving"), ds.On("click", ds.Post("/save")))}) {
 	Save
 }
+@ruta.ToggleButton(ruta.ToggleButtonProps{Label: "Follow ticket", Pressed: t.Following,
+	Icon: "eye", IconOff: "eye-off", Type: "submit", Name: "following", Value: strconv.FormatBool(!t.Following),
+	Hint: "Get notified about comments and status changes"})
 ```

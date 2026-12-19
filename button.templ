@@ -1,5 +1,7 @@
 package ruta
 
+import "strconv"
+
 // Variant is the visual style of a button. The zero value is Secondary.
 type Variant string
 
@@ -112,6 +114,53 @@ templ IconButton(p IconButtonProps) {
 	} else {
 		<button type={ or(p.Type, "button") } class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), "r-btn-icon") } aria-label={ p.Label } title={ p.Label } { p.Attrs... }>
 			@Icon(p.Icon)
+		</button>
+	}
+}
+
+// ToggleButtonProps configures ToggleButton.
+type ToggleButtonProps struct {
+	// Label is the accessible name. Required. It stays the same in both
+	// states ("Follow ticket"); the state is in aria-pressed.
+	Label   string
+	Pressed bool
+	// Icon shows while pressed, IconOff while not. IconOff defaults to Icon.
+	Icon    string
+	IconOff string
+	// Hint is the tooltip. Say what the current state gives and what a click
+	// does. Empty means Label.
+	Hint  string
+	Size  Size
+	Type  string
+	Name  string
+	Value string
+	Attrs templ.Attributes
+}
+
+// ToggleButton renders an icon-only on/off switch for one object: follow,
+// pin, mute. Pressed is drawn in the brand color, unpressed is muted. It
+// refuses to render without Label.
+templ ToggleButton(p ToggleButtonProps) {
+	if p.Label == "" {
+		@missing("ToggleButton", "Label", "a button without text needs an accessible name")
+	} else {
+		<button
+			type={ or(p.Type, "button") }
+			class={ cls(buttonClass(Ghost, p.Size, false), "r-btn-icon", "r-btn-toggle") }
+			aria-pressed={ strconv.FormatBool(p.Pressed) }
+			aria-label={ p.Label }
+			title={ or(p.Hint, p.Label) }
+			if p.Name != "" {
+				name={ p.Name }
+				value={ p.Value }
+			}
+			{ p.Attrs... }
+		>
+			if p.Pressed {
+				@Icon(p.Icon)
+			} else {
+				@Icon(or(p.IconOff, p.Icon))
+			}
 		</button>
 	}
 }
