@@ -4,7 +4,7 @@ ruta is a public design-system library. Never commit internal links, hostnames, 
 
 ## Layout
 
-- `*.templ` — components, one file per group (`button`, `content`, `form`, `overlay`, `nav`, `filter`, `document`, `icons`). `*_templ.go` is generated: run `make generate`, never edit it.
+- `*.templ` — components, one file per group (`button`, `content`, `form`, `picker`, `overlay`, `nav`, `filter`, `app`, `document`, `icons`). `*_templ.go` is generated: run `make generate`, never edit it.
 - `ruta.go`, `locale.go`, `assets.go` — shared types, locales, asset serving.
 - `ds/` — Datastar attribute helpers.
 - `assets/css/` — one stylesheet module per component group; the list and bundle order is `CSSModules` in `assets.go`.

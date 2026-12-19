@@ -28,7 +28,7 @@ summary: Type-to-filter combobox, tag input and a paired date range with native 
 
 - `Combobox` is a single `combobox` with `aria-expanded`, `aria-controls` and `aria-activedescendant` managed by `ruta.js`; the list is a `listbox` of `option` elements, and the visible label is linked through the field shell.
 - `TagsInput` labels the list with the field label, gives each remove button an accessible name ("Remove {value}"), and keeps the typed input labelled by the field shell.
-- `DateRange` uses a `fieldset`/`legend` so both dates share one accessible name; each input has a visible "from"/"to" label (visually hidden when `LabelHidden`) and `min`/`max` bounds.
+- `DateRange` uses a `fieldset`/`legend` so both dates share one accessible name; each date field is named "From"/"To" from the locale (read by screen readers, not shown) and carries `min`/`max` bounds that `ruta.js` keeps in step.
 
 ## Example
 

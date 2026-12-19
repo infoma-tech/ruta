@@ -37,6 +37,14 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 		"ConfirmButton": ruta.ConfirmButton(ruta.ConfirmButtonProps{Question: "Delete?"}),
 		"Menu":          ruta.Menu(ruta.MenuProps{ID: "m"}),
 		"Table":         ruta.Table(ruta.TableProps{}),
+		"Combobox":      ruta.Combobox(ruta.ComboboxProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"ComboboxSearch": ruta.Combobox(ruta.ComboboxProps{
+			FieldProps: ruta.FieldProps{Name: "q", Label: "Account"}, SearchURL: "/accounts",
+		}),
+		"TagsInput":     ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"DateRange":     ruta.DateRange(ruta.DateRangeProps{Label: "Period", FromName: "from"}),
+		"Hint":          ruta.Hint(ruta.HintProps{Title: "How it works"}),
+		"SectionLayout": ruta.SectionLayout(ruta.SectionLayoutProps{}),
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -123,4 +131,46 @@ func TestIconNamesMatchSource(t *testing.T) {
 		names = append(names, m[1])
 	}
 	require.Equal(t, names, ruta.IconNames, "update icon_names.go")
+}
+
+func TestComboboxShowsSelectedLabelAndSubmitsValue(t *testing.T) {
+	html := render(t, context.Background(), ruta.Combobox(ruta.ComboboxProps{
+		FieldProps: ruta.FieldProps{Name: "account", Label: "Account"},
+		Options:    []ruta.Option{{Value: "a1", Label: "Flat 1"}, {Value: "a2", Label: "Flat 2"}},
+		Value:      "a2",
+	}))
+	require.Contains(t, html, `name="account" value="a2"`)
+	require.Contains(t, html, `role="combobox"`)
+	require.Contains(t, html, `value="Flat 2"`)
+	require.Contains(t, html, `data-value="a2" aria-selected="true"`)
+}
+
+func TestComboboxServerSearchQuotesURL(t *testing.T) {
+	html := render(t, context.Background(), ruta.Combobox(ruta.ComboboxProps{
+		FieldProps: ruta.FieldProps{Name: "account", Label: "Account"},
+		SearchURL:  "/accounts?it's", SearchSignal: "q",
+	}))
+	require.Contains(t, html, "data-remote")
+	require.Contains(t, html, `data-bind:q`)
+	require.Contains(t, html, `@get(&#39;/accounts?it\&#39;s&#39;)`)
+}
+
+func TestDateRangeBoundsEachEnd(t *testing.T) {
+	html := render(t, context.Background(), ruta.DateRange(ruta.DateRangeProps{
+		Label: "Period", FromName: "from", ToName: "to", FromValue: "2026-01-01", ToValue: "2026-02-01",
+	}))
+	require.Contains(t, html, `name="from" value="2026-01-01" aria-label="From" data-end="from" max="2026-02-01"`)
+	require.Contains(t, html, `name="to" value="2026-02-01" aria-label="To" data-end="to" min="2026-01-01"`)
+}
+
+func TestNotificationCountHidesAtZeroAndCaps(t *testing.T) {
+	require.Contains(t, render(t, context.Background(), ruta.NotificationCount("n", 0)), "hidden")
+	require.Contains(t, render(t, context.Background(), ruta.NotificationCount("n", 250)), ">99+<")
+}
+
+func TestHintDismissedRendersClosed(t *testing.T) {
+	open := render(t, context.Background(), ruta.Hint(ruta.HintProps{Key: "k", Title: "T"}))
+	closed := render(t, context.Background(), ruta.Hint(ruta.HintProps{Key: "k", Title: "T", Dismissed: true}))
+	require.Contains(t, open, " open")
+	require.NotContains(t, closed, " open")
 }
