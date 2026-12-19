@@ -34,6 +34,9 @@
 	.r-btn-icon { width: var(--r-control-h); padding: 0; }
 	.r-btn-icon.r-btn-sm { width: var(--r-control-h-sm); }
 	.r-btn-block { display: flex; width: 100%; }
+	.r-btn-toggle[aria-pressed=false] { --_fg: var(--r-fg-muted); }
+	.r-btn-toggle[aria-pressed=true] { --_bg: var(--r-brand-soft); --_fg: var(--r-brand-text); --_bd: color-mix(in oklab, var(--r-brand-text) 35%, transparent); }
+	.r-btn-toggle[aria-pressed=true]:hover { background: color-mix(in oklab, var(--_bg), var(--r-brand-text) 10%); }
 	.r-btn[aria-busy=true] { position: relative; color: transparent; pointer-events: none; }
 	.r-btn[aria-busy=true]::after {
 		content: ""; position: absolute; width: 1em; height: 1em; border-radius: 50%;
