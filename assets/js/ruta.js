@@ -11,5 +11,10 @@ import * as table from './table.js';
 import * as filter from './filter.js';
 import * as reveal from './reveal.js';
 import * as menu from './menu.js';
+import * as combobox from './combobox.js';
+import * as tags from './tags.js';
+import * as daterange from './daterange.js';
+import * as hint from './hint.js';
+import * as command from './command.js';
 
-for (const m of [polyfills, theme, dialog, confirm, toast, table, filter, reveal, menu]) m.init();
+for (const m of [polyfills, theme, dialog, confirm, toast, table, filter, reveal, menu, combobox, tags, daterange, hint, command]) m.init();
