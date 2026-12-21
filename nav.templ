@@ -151,32 +151,19 @@ type AppShellProps struct {
 	Attrs templ.Attributes
 }
 
-// AppShell is the application frame: a skip link, the side navigation (a
-// modal drawer behind a menu button on phones), the top bar and
+// AppShell is the application frame: a skip link, the side navigation (on
+// phones a popover drawer behind a menu button, rendered once), the top bar and
 // <main id="main">. Page content is children. It also renders ToastRegion
 // and ConfirmHost.
 templ AppShell(p AppShellProps) {
 	@SkipLink("main")
 	<div class="r-shell" { p.Attrs... }>
-		<aside class="r-sidebar">
+		<aside id="ruta-nav" class="r-sidebar" popover>
 			<div class="r-sidebar-brand">
 				if hasSlot(p.Brand) {
 					@p.Brand
 				}
-			</div>
-			@navList(p.Nav, or(p.NavLabel, LocaleFrom(ctx).MainMenu))
-			if hasSlot(p.SidebarFoot) {
-				<div class="r-sidebar-foot">
-					@p.SidebarFoot
-				</div>
-			}
-		</aside>
-		<dialog id="ruta-nav" class="r-drawer" closedby="any" aria-label={ or(p.NavLabel, LocaleFrom(ctx).MainMenu) }>
-			<div class="r-sidebar-brand">
-				if hasSlot(p.Brand) {
-					@p.Brand
-				}
-				<button type="button" class="r-btn r-btn-ghost r-btn-icon" aria-label={ LocaleFrom(ctx).CloseMenu } { CloseDialog("ruta-nav")... }>
+				<button type="button" class="r-btn r-btn-ghost r-btn-icon r-sidebar-close" aria-label={ LocaleFrom(ctx).CloseMenu } popovertarget="ruta-nav" popovertargetaction="hide">
 					@Icon("x")
 				</button>
 			</div>
@@ -186,10 +173,10 @@ templ AppShell(p AppShellProps) {
 					@p.SidebarFoot
 				</div>
 			}
-		</dialog>
+		</aside>
 		<div class="r-shell-main">
 			<header class="r-topbar">
-				<button type="button" class="r-btn r-btn-ghost r-btn-icon r-burger" aria-label={ LocaleFrom(ctx).OpenMenu } aria-haspopup="dialog" { OpenDialog("ruta-nav")... }>
+				<button type="button" class="r-btn r-btn-ghost r-btn-icon r-burger" aria-label={ LocaleFrom(ctx).OpenMenu } popovertarget="ruta-nav">
 					@Icon("menu")
 				</button>
 				if len(p.Crumbs) > 0 {
