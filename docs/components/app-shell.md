@@ -7,7 +7,7 @@ summary: Document head and the application frame with navigation and top bar.
 ## Use
 
 - `Head` inside `<head>`: meta tags, the theme script that runs before first paint, ruta.css, datastar.js (skip with `NoDatastar`) and ruta.js. Mount `ruta.Assets()` at `ruta.AssetPrefix`.
-- `AppShell` inside `<body>`: skip link, side navigation with sections, a pinned `SidebarFoot`, a top bar (`Topbar` slot), `<main id="main">` for the page, plus `ToastRegion` and `ConfirmHost`. On phones the navigation becomes a modal drawer behind a menu button.
+- `AppShell` inside `<body>`: skip link, side navigation with sections, a pinned `SidebarFoot`, a top bar (`Topbar` slot), `<main id="main">` for the page, plus `ToastRegion` and `ConfirmHost`. On phones the same sidebar opens as a drawer (a popover: Esc and a click outside close it) behind a menu button; the navigation is rendered once.
 - `NavItem.Children` turns an item into a collapsible group; it starts open when a child is active.
 - `Crumbs` puts a breadcrumb trail at the start of the top bar; on phones only the current page shows.
 - `TabBar` puts three to five main destinations in a bottom bar on phones, in place of the drawer: make one of them a page that lists the rest. It needs `TabBarLabel`.
