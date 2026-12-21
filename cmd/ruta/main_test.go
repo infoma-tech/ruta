@@ -11,8 +11,8 @@ import (
 
 func TestDocsFallsBackAndShowsProps(t *testing.T) {
 	var out bytes.Buffer
-	require.NoError(t, run([]string{"docs", "badge", "--lang", "uk"}, &out))
-	require.Contains(t, out.String(), `no "uk" translation`)
+	require.NoError(t, run([]string{"docs", "badge", "--lang", "de"}, &out))
+	require.Contains(t, out.String(), `no "de" translation`)
 	require.Contains(t, out.String(), "go doc github.com/infoma-tech/ruta.BadgeProps")
 }
 
