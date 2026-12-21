@@ -77,7 +77,9 @@
 		--r-sidebar-width: 15.5rem;
 
 		/* Depth: shadows only for layers above the page */
-		--r-shadow-layer: light-dark(0 16px 40px -12px rgb(24 33 43 / .28), 0 16px 40px -12px rgb(0 0 0 / .7));
+		--r-shadow-layer: 0 16px 40px -12px light-dark(rgb(24 33 43 / .28), rgb(0 0 0 / .7));
+		/* Dims the page under a modal layer. */
+		--r-scrim: rgb(10 14 20 / .45);
 		--r-z-sticky: 10;
 		--r-z-topbar: 20;
 

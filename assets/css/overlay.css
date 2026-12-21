@@ -10,7 +10,7 @@
 		flex-direction: column;
 	}
 	.r-dialog[open] { display: flex; animation: r-in var(--r-duration) var(--r-ease); }
-	.r-dialog::backdrop { background: rgb(10 14 20 / .45); }
+	.r-dialog::backdrop { background: var(--r-scrim); }
 	.r-dialog-sm { width: min(26rem, calc(100vw - 2rem)); }
 	.r-dialog-lg { width: min(52rem, calc(100vw - 2rem)); }
 	.r-dialog-head {
