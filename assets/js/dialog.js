@@ -1,9 +1,31 @@
 // @ts-check
-// dialog.js — route dialogs: open on render, navigate to CloseHref on close.
-// Only same-origin targets are followed.
+// dialog.js — route dialogs open on render and navigate to CloseHref on
+// close (same-origin targets only). Every dialog starts focus on its first
+// field: showModal alone would focus the close button in the header.
 import { onElement, sameOriginURL } from './dom.js';
 
+const FIELD = [
+  'input:not([type=hidden]):not(:disabled)',
+  'textarea:not(:disabled)',
+  'select:not(:disabled)',
+  '[role=combobox]:not(:disabled)',
+  'button[aria-haspopup]:not(:disabled)',
+].join(',');
+
+/** @param {HTMLDialogElement} d */
+function focusFirstField(d) {
+  if (d.querySelector('[autofocus]')) return;
+  const field = d.querySelector(`.r-dialog-body :is(${FIELD})`);
+  if (field instanceof HTMLElement) field.focus();
+}
+
 export function init() {
+  // toggle does not bubble: listen in the capture phase for every dialog.
+  document.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (d instanceof HTMLDialogElement && d.classList.contains('r-dialog') && d.open) focusFirstField(d);
+  }, true);
+
   onElement('dialog[data-ruta-autoshow]', (d) => {
     if (!(d instanceof HTMLDialogElement)) return;
     d.addEventListener('close', () => {
