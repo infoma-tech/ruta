@@ -108,6 +108,16 @@ type NavItem struct {
 	Active bool
 	// Badge is a count of new items; empty hides it.
 	Badge string
+	// Children make the item a collapsible group of links; Href is then
+	// unused. The group starts open when the item or a child is Active.
+	Children []NavItem
+}
+
+// Crumb is one step of the breadcrumb trail. The last crumb is the current
+// page and is not a link.
+type Crumb struct {
+	Label string
+	Href  string
 }
 
 // NavSection is a titled group of navigation entries.
@@ -129,6 +139,13 @@ type AppShellProps struct {
 	// NavLabel is the accessible name of the navigation; defaults to the
 	// locale's MainMenu.
 	NavLabel string
+	// Crumbs is the breadcrumb trail shown at the start of the top bar.
+	Crumbs []Crumb
+	// TabBar holds the few main destinations shown as a bottom bar on
+	// phones, next to the drawer. Children are ignored.
+	TabBar []NavItem
+	// TabBarLabel is the accessible name of the tab bar; required with TabBar.
+	TabBarLabel string
 }
 
 // AppShell is the application frame: a skip link, the side navigation (a
@@ -172,6 +189,9 @@ templ AppShell(p AppShellProps) {
 				<button type="button" class="r-btn r-btn-ghost r-btn-icon r-burger" aria-label={ LocaleFrom(ctx).OpenMenu } aria-haspopup="dialog" { OpenDialog("ruta-nav")... }>
 					@Icon("menu")
 				</button>
+				if len(p.Crumbs) > 0 {
+					@crumbs(p.Crumbs)
+				}
 				<div class="r-topbar-end">
 					if hasSlot(p.Topbar) {
 						@p.Topbar
@@ -182,6 +202,9 @@ templ AppShell(p AppShellProps) {
 				{ children... }
 			</main>
 		</div>
+		if len(p.TabBar) > 0 {
+			@tabBar(p.TabBar, p.TabBarLabel)
+		}
 	</div>
 	@ToastRegion()
 	@ConfirmHost()
@@ -197,27 +220,98 @@ templ navList(sections []NavSection, label string) {
 				<ul>
 					for _, it := range s.Items {
 						<li>
-							<a
-								class="r-nav-item"
-								href={ templ.SafeURL(it.Href) }
-								if it.Active {
-									aria-current="page"
-								}
-							>
-								if it.Icon != "" {
-									@Icon(it.Icon)
-								}
-								<span>{ it.Label }</span>
-								if it.Badge != "" {
-									<span class="r-count">{ it.Badge }</span>
-								}
-							</a>
+							if len(it.Children) > 0 {
+								@navGroup(it)
+							} else {
+								@navLink(it)
+							}
 						</li>
 					}
 				</ul>
 			</div>
 		}
 	</nav>
+}
+
+templ navGroup(it NavItem) {
+	<details class="r-nav-group" open?={ it.Active || anyActive(it.Children) }>
+		<summary class="r-nav-item">
+			if it.Icon != "" {
+				@Icon(it.Icon)
+			}
+			<span>{ it.Label }</span>
+			if it.Badge != "" {
+				<span class="r-count">{ it.Badge }</span>
+			}
+			<span class="r-nav-chevron">
+				@Icon("chevron-down")
+			</span>
+		</summary>
+		<ul>
+			for _, c := range it.Children {
+				<li>
+					@navLink(c)
+				</li>
+			}
+		</ul>
+	</details>
+}
+
+templ navLink(it NavItem) {
+	<a
+		class="r-nav-item"
+		href={ templ.SafeURL(it.Href) }
+		if it.Active {
+			aria-current="page"
+		}
+	>
+		if it.Icon != "" {
+			@Icon(it.Icon)
+		}
+		<span>{ it.Label }</span>
+		if it.Badge != "" {
+			<span class="r-count">{ it.Badge }</span>
+		}
+	</a>
+}
+
+templ crumbs(items []Crumb) {
+	<nav class="r-crumbs" aria-label={ LocaleFrom(ctx).Breadcrumbs }>
+		<ol>
+			for i, c := range items {
+				<li>
+					if i == len(items)-1 {
+						<span aria-current="page">{ c.Label }</span>
+					} else if c.Href != "" {
+						<a href={ templ.SafeURL(c.Href) }>{ c.Label }</a>
+					} else {
+						<span>{ c.Label }</span>
+					}
+				</li>
+			}
+		</ol>
+	</nav>
+}
+
+templ tabBar(items []NavItem, label string) {
+	if label == "" {
+		@missing("AppShell", "TabBarLabel", "the tab bar is a second navigation landmark and needs its own name")
+	} else {
+		<nav class="r-tabbar" aria-label={ label }>
+			for _, it := range items {
+				<a
+					class="r-tabbar-item"
+					href={ templ.SafeURL(it.Href) }
+					if it.Active {
+						aria-current="page"
+					}
+				>
+					@Icon(it.Icon)
+					<span>{ it.Label }</span>
+				</a>
+			}
+		</nav>
+	}
 }
 
 // StackProps configures Stack and Cluster.

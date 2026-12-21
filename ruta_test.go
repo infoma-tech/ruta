@@ -46,6 +46,7 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 		"DateRange":     ruta.DateRange(ruta.DateRangeProps{Label: "Period", FromName: "from"}),
 		"Hint":          ruta.Hint(ruta.HintProps{Title: "How it works"}),
 		"SectionLayout": ruta.SectionLayout(ruta.SectionLayoutProps{}),
+		"AppShell":      ruta.AppShell(ruta.AppShellProps{TabBar: []ruta.NavItem{{Label: "Home", Href: "/", Icon: "home"}}}),
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -174,4 +175,21 @@ func TestHintDismissedRendersClosed(t *testing.T) {
 	closed := render(t, context.Background(), ruta.Hint(ruta.HintProps{Key: "k", Title: "T", Dismissed: true}))
 	require.Contains(t, open, " open")
 	require.NotContains(t, closed, " open")
+}
+
+func TestAppShellNavGroupsCrumbsAndTabBar(t *testing.T) {
+	html := render(t, context.Background(), ruta.AppShell(ruta.AppShellProps{
+		Nav: []ruta.NavSection{{Items: []ruta.NavItem{
+			{Label: "Billing", Icon: "receipt", Children: []ruta.NavItem{{Label: "Invoices", Href: "/invoices", Active: true}}},
+			{Label: "Settings", Icon: "settings", Children: []ruta.NavItem{{Label: "Profile", Href: "/profile"}}},
+		}}},
+		Crumbs:      []ruta.Crumb{{Label: "Billing", Href: "/billing"}, {Label: "Invoices"}},
+		TabBar:      []ruta.NavItem{{Label: "Home", Href: "/", Icon: "home"}},
+		TabBarLabel: "Sections",
+	}))
+	require.Contains(t, html, `<details class="r-nav-group" open>`)
+	require.Contains(t, html, `<details class="r-nav-group">`)
+	require.Contains(t, html, `<a href="/billing">Billing</a>`)
+	require.Contains(t, html, `<span aria-current="page">Invoices</span>`)
+	require.Contains(t, html, `<nav class="r-tabbar" aria-label="Sections">`)
 }

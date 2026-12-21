@@ -102,6 +102,15 @@ func missing(component, prop, reason string) templ.Component {
 
 func hasSlot(c templ.Component) bool { return c != nil }
 
+func anyActive(items []NavItem) bool {
+	for _, it := range items {
+		if it.Active {
+			return true
+		}
+	}
+	return false
+}
+
 func headingLevel(l int) int {
 	if l < 1 || l > 4 {
 		return 2

@@ -26,6 +26,7 @@ type Locale struct {
 	MainMenu            string
 	OpenMenu            string
 	CloseMenu           string
+	Breadcrumbs         string
 	ShowPassword        string
 	HidePassword        string
 	Steps               string
@@ -70,6 +71,7 @@ var English = Locale{
 	MainMenu:            "Main menu",
 	OpenMenu:            "Open menu",
 	CloseMenu:           "Close menu",
+	Breadcrumbs:         "Breadcrumbs",
 	ShowPassword:        "Show password",
 	HidePassword:        "Hide password",
 	Steps:               "Steps",
@@ -114,6 +116,7 @@ var Ukrainian = Locale{
 	MainMenu:            "Головне меню",
 	OpenMenu:            "Відкрити меню",
 	CloseMenu:           "Закрити меню",
+	Breadcrumbs:         "Навігаційний ланцюжок",
 	ShowPassword:        "Показати пароль",
 	HidePassword:        "Сховати пароль",
 	Steps:               "Кроки",
