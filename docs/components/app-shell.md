@@ -10,7 +10,8 @@ summary: Document head and the application frame with navigation and top bar.
 - `AppShell` inside `<body>`: skip link, side navigation with sections, a pinned `SidebarFoot`, a top bar (`Topbar` slot), `<main id="main">` for the page, plus `ToastRegion` and `ConfirmHost`. On phones the navigation becomes a modal drawer behind a menu button.
 - `NavItem.Children` turns an item into a collapsible group; it starts open when a child is active.
 - `Crumbs` puts a breadcrumb trail at the start of the top bar; on phones only the current page shows.
-- `TabBar` adds a bottom bar on phones with three to five main destinations, next to the drawer. It needs `TabBarLabel`.
+- `TabBar` puts three to five main destinations in a bottom bar on phones, in place of the drawer: make one of them a page that lists the rest. It needs `TabBarLabel`.
+- `<main>` stacks its children with an even gap, so page sections need no margins of their own.
 - `ThemeSwitch` lets the user choose system, light or dark.
 
 ## Do

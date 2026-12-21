@@ -141,11 +141,14 @@ type AppShellProps struct {
 	NavLabel string
 	// Crumbs is the breadcrumb trail shown at the start of the top bar.
 	Crumbs []Crumb
-	// TabBar holds the few main destinations shown as a bottom bar on
-	// phones, next to the drawer. Children are ignored.
+	// TabBar holds the main destinations shown as a bottom bar on phones,
+	// where it replaces the drawer: include a destination that lists the
+	// rest of Nav. Children are ignored.
 	TabBar []NavItem
 	// TabBarLabel is the accessible name of the tab bar; required with TabBar.
 	TabBarLabel string
+	// Attrs lands on the root element.
+	Attrs templ.Attributes
 }
 
 // AppShell is the application frame: a skip link, the side navigation (a
@@ -154,7 +157,7 @@ type AppShellProps struct {
 // and ConfirmHost.
 templ AppShell(p AppShellProps) {
 	@SkipLink("main")
-	<div class="r-shell">
+	<div class="r-shell" { p.Attrs... }>
 		<aside class="r-sidebar">
 			<div class="r-sidebar-brand">
 				if hasSlot(p.Brand) {
