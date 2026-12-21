@@ -23,6 +23,7 @@ A focused task that should not leave the page: a short form, details over a list
 
 - Requires `Title`, which becomes the accessible name; `Description` is linked too.
 - Native `showModal()`: focus moves inside, the page behind is inert, focus returns to the opener on close.
+- Focus starts on the first field of the body (an input, a select, a combobox or a button with `aria-haspopup`), not on the close button. `autofocus` on an element overrides it.
 - On phones medium and large dialogs become bottom sheets.
 
 ## Example
