@@ -8,12 +8,15 @@ summary: Document head and the application frame with navigation and top bar.
 
 - `Head` inside `<head>`: meta tags, the theme script that runs before first paint, ruta.css, datastar.js (skip with `NoDatastar`) and ruta.js. Mount `ruta.Assets()` at `ruta.AssetPrefix`.
 - `AppShell` inside `<body>`: skip link, side navigation with sections, a pinned `SidebarFoot`, a top bar (`Topbar` slot), `<main id="main">` for the page, plus `ToastRegion` and `ConfirmHost`. On phones the navigation becomes a modal drawer behind a menu button.
+- `NavItem.Children` turns an item into a collapsible group; it starts open when a child is active.
+- `Crumbs` puts a breadcrumb trail at the start of the top bar; on phones only the current page shows.
+- `TabBar` adds a bottom bar on phones with three to five main destinations, next to the drawer. It needs `TabBarLabel`.
 - `ThemeSwitch` lets the user choose system, light or dark.
 
 ## Do
 
 - Mark the current page with `NavItem.Active`; it renders `aria-current="page"`.
-- Group navigation by the user's tasks, with short sections.
+- Group navigation by the user's tasks, with short sections. Keep groups one level deep.
 - Allow the inline theme script in your CSP with `ruta.ThemeInitCSPHash()`.
 
 ## Example

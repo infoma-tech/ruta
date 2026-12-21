@@ -43,8 +43,10 @@ func (vm pageVM) nav() []ruta.NavSection {
 			{Label: vm.tr("Forms", "Форми"), Href: "#forms", Icon: "pencil"},
 			{Label: vm.tr("Pickers", "Вибір"), Href: "#pickers", Icon: "list-filter"},
 			{Label: vm.tr("Overlays", "Шари"), Href: "#overlays", Icon: "copy"},
-			{Label: vm.tr("Navigation", "Навігація"), Href: "#navigation", Icon: "map"},
-			{Label: vm.tr("Tables", "Таблиці"), Href: "#tables", Icon: "receipt"},
+			{Label: vm.tr("Structure", "Структура"), Icon: "map", Children: []ruta.NavItem{
+				{Label: vm.tr("Navigation", "Навігація"), Href: "#navigation"},
+				{Label: vm.tr("Tables", "Таблиці"), Href: "#tables"},
+			}},
 		}},
 	}
 }
@@ -61,6 +63,13 @@ templ page(vm pageVM) {
 				Nav:         vm.nav(),
 				SidebarFoot: sidebarFoot(vm),
 				Topbar:      topbar(vm),
+				Crumbs:      []ruta.Crumb{{Label: "ruta", Href: "/"}, {Label: vm.tr("Showcase", "Вітрина")}},
+				TabBar: []ruta.NavItem{
+					{Label: vm.tr("Actions", "Дії"), Href: "#actions", Icon: "sparkles", Active: true},
+					{Label: vm.tr("Forms", "Форми"), Href: "#forms", Icon: "pencil"},
+					{Label: vm.tr("Tables", "Таблиці"), Href: "#tables", Icon: "receipt"},
+				},
+				TabBarLabel: vm.tr("Sections", "Розділи"),
 			}) {
 				@ruta.PageHead(ruta.PageHeadProps{
 					Title:    vm.tr("Showcase", "Вітрина"),
