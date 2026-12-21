@@ -110,6 +110,7 @@ type NavItem struct {
 	Badge string
 	// Children make the item a collapsible group of links; Href is then
 	// unused. The group starts open when the item or a child is Active.
+	// Children render without icons.
 	Children []NavItem
 }
 
@@ -240,7 +241,7 @@ templ navGroup(it NavItem) {
 		<ul>
 			for _, c := range it.Children {
 				<li>
-					@navLink(c)
+					@navLink(c.child())
 				</li>
 			}
 		</ul>

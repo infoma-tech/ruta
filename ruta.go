@@ -102,6 +102,12 @@ func missing(component, prop, reason string) templ.Component {
 
 func hasSlot(c templ.Component) bool { return c != nil }
 
+// child is a group entry: the group's indent marks it, so it carries no icon.
+func (n NavItem) child() NavItem {
+	n.Icon = ""
+	return n
+}
+
 func anyActive(items []NavItem) bool {
 	for _, it := range items {
 		if it.Active {
