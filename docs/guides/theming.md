@@ -33,3 +33,12 @@ The default is the system font stack. To use your own, add `@font-face` rules an
 ## Overriding
 
 ruta's CSS lives in `@layer ruta.*`. Any unlayered CSS of yours wins without `!important` or extra specificity. Prefer changing tokens over overriding component rules.
+
+That cuts both ways: an unlayered reset such as `* { padding: 0 }` or `a { color: inherit }` also beats every ruta component and strips their spacing and colors. Put element-wide defaults of an existing stylesheet into ruta's base layer, so they sit under the components:
+
+```css
+@layer ruta.base {
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	a { color: inherit; text-decoration: none; }
+}
+```

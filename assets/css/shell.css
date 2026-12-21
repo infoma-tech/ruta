@@ -72,10 +72,11 @@
 			padding-bottom: env(safe-area-inset-bottom); background: var(--r-surface); border-top: 1px solid var(--r-border);
 		}
 		.r-tabbar-item {
-			display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .125rem; min-height: 3.5rem;
+			display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .125rem; min-width: 0; min-height: 3.5rem;
 			color: var(--r-fg-muted); font-size: var(--r-text-xs); font-weight: var(--r-weight-medium); text-decoration: none;
 		}
 		.r-tabbar-item > .r-icon { font-size: 1.25rem; }
+		.r-tabbar-item > span { max-width: 100%; padding-inline: .125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 		.r-tabbar-item[aria-current] { color: var(--r-brand-text); }
 		.r-shell:has(.r-tabbar) .r-burger { display: none; }
 		.r-shell:has(.r-tabbar) .r-main { padding-bottom: calc(3.5rem + var(--r-space-4) + env(safe-area-inset-bottom)); }
