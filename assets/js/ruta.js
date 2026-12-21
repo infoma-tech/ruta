@@ -16,5 +16,6 @@ import * as tags from './tags.js';
 import * as daterange from './daterange.js';
 import * as hint from './hint.js';
 import * as command from './command.js';
+import * as nav from './nav.js';
 
-for (const m of [polyfills, theme, dialog, confirm, toast, table, filter, reveal, menu, combobox, tags, daterange, hint, command]) m.init();
+for (const m of [polyfills, theme, dialog, confirm, toast, table, filter, reveal, menu, combobox, tags, daterange, hint, command, nav]) m.init();
