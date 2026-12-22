@@ -453,6 +453,8 @@ type RadioOption struct {
 	Leading templ.Component
 	// Trailing goes at the end of the option: an amount, a count.
 	Trailing templ.Component
+	// Detail goes under the label and description: a result bar.
+	Detail templ.Component
 	Disabled bool
 	// Attrs go on the option's <input>.
 	Attrs templ.Attributes
@@ -524,6 +526,9 @@ templ RadioGroup(p RadioGroupProps) {
 							<span class="r-check-label">{ o.Label }</span>
 							if o.Description != "" {
 								<span class="r-check-desc">{ o.Description }</span>
+							}
+							if o.Detail != nil {
+								@o.Detail
 							}
 						</span>
 						if o.Trailing != nil {
