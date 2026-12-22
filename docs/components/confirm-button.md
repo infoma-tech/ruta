@@ -45,7 +45,7 @@ A form and a switch:
 	…
 </form>
 
-@ruta.Switch(ruta.SwitchProps{
+@ruta.Switch(ruta.CheckProps{
 	Name: "active", Label: "Active", Checked: true,
 	Attrs: ruta.Confirm{Question: "Deactivate this user?", ConfirmLabel: "Deactivate", Tone: ruta.Danger}.OffAttrs(),
 })
