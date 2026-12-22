@@ -111,7 +111,7 @@
 
 	.r-check { display: flex; gap: var(--r-space-3); align-items: flex-start; cursor: pointer; }
 	.r-check-switch { justify-content: space-between; flex-direction: row-reverse; }
-	.r-check-text { display: flex; flex-direction: column; gap: .125rem; flex: 1; }
+	.r-check-text { display: flex; flex-direction: column; gap: .125rem; flex: 1; min-width: 0; }
 	.r-check-label { font-weight: var(--r-weight-medium); }
 	.r-check-desc { color: var(--r-fg-muted); font-size: var(--r-text-sm); }
 	.r-checkbox { width: 1.125rem; height: 1.125rem; margin-top: .125rem; accent-color: var(--r-brand); flex: none; }
