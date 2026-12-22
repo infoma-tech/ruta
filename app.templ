@@ -91,6 +91,8 @@ templ StatGroup() {
 
 // Notification is one item of NotificationsMenu.
 type Notification struct {
+	// ID identifies the notification for OpenAction.
+	ID      string
 	Title   string
 	Message string
 	// Time is already formatted ("5 min ago", "Dec 12, 14:05").
@@ -112,6 +114,10 @@ type NotificationsMenuProps struct {
 	// TriggerAttrs go on the bell button, for example a Datastar @get that
 	// loads the list when the panel opens.
 	TriggerAttrs templ.Attributes
+	// OpenAction, when set, opens a notification with a POST to this URL
+	// (fields id and href) instead of a plain link, so the server can mark
+	// it read and redirect to href.
+	OpenAction string
 }
 
 func (p NotificationsMenuProps) id() string { return or(p.ID, "ruta-notifications") }
@@ -140,7 +146,7 @@ templ NotificationsMenu(p NotificationsMenuProps) {
 				</div>
 			}
 		</header>
-		@NotificationList(p.id(), p.Items)
+		@NotificationList(p)
 	</div>
 }
 
@@ -149,15 +155,24 @@ templ NotificationCount(panelID string, n int) {
 	<span id={ panelID + "-count" } class="r-bell-count" hidden?={ n == 0 } aria-hidden="true">{ countLabel(n) }</span>
 }
 
-// NotificationList renders the list with id panelID+"-list".
-templ NotificationList(panelID string, items []Notification) {
-	<ul id={ panelID + "-list" } class="r-notifications-list">
-		if len(items) == 0 {
+// NotificationList renders the list of p.Items with id ID+"-list": patch it
+// over SSE with the same props as the menu.
+templ NotificationList(p NotificationsMenuProps) {
+	<ul id={ p.id() + "-list" } class="r-notifications-list">
+		if len(p.Items) == 0 {
 			<li class="r-empty r-empty-compact">{ LocaleFrom(ctx).NoNotifications }</li>
 		}
-		for _, it := range items {
+		for _, it := range p.Items {
 			<li>
-				if it.Href != "" {
+				if p.OpenAction != "" {
+					<form method="post" action={ templ.SafeURL(p.OpenAction) }>
+						<input type="hidden" name="id" value={ it.ID }/>
+						<input type="hidden" name="href" value={ it.Href }/>
+						<button type="submit" class={ cls("r-notification", when(it.Unread, "r-notification-unread")) }>
+							@notificationBody(it)
+						</button>
+					</form>
+				} else if it.Href != "" {
 					<a class={ cls("r-notification", when(it.Unread, "r-notification-unread")) } href={ templ.SafeURL(it.Href) }>
 						@notificationBody(it)
 					</a>
