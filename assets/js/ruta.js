@@ -9,6 +9,7 @@ import * as confirm from './confirm.js';
 import * as toast from './toast.js';
 import * as emoji from './emoji.js';
 import * as phone from './phone.js';
+import * as pin from './pin.js';
 import * as table from './table.js';
 import * as filter from './filter.js';
 import * as reveal from './reveal.js';
@@ -20,4 +21,4 @@ import * as hint from './hint.js';
 import * as command from './command.js';
 import * as nav from './nav.js';
 
-for (const m of [polyfills, theme, dialog, confirm, toast, table, filter, reveal, menu, combobox, tags, emoji, phone, daterange, hint, command, nav]) m.init();
+for (const m of [polyfills, theme, dialog, confirm, toast, table, filter, reveal, menu, combobox, tags, emoji, phone, pin, daterange, hint, command, nav]) m.init();

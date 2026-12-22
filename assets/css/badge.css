@@ -1,4 +1,4 @@
-/* ruta/badge.css — Badge */
+/* ruta/badge.css — Badge, MapPin */
 @layer ruta.components {
 	/* ── Badge ── */
 	.r-badge {
@@ -21,4 +21,23 @@
 		border-radius: var(--r-radius-pill); background: var(--r-surface-2); color: var(--r-fg-muted);
 		font-size: var(--r-text-xs); font-weight: var(--r-weight-medium); font-variant-numeric: tabular-nums;
 	}
+
+	/* ── MapPin ── a teardrop: a square turned −45° with one sharp corner.
+	   Its colors are fixed, not theme tokens: it sits on map tiles. */
+	.r-map-pin {
+		--r-pin: #16a34a;
+		display: inline-grid; place-items: center; flex: none;
+		inline-size: 1.875rem; block-size: 1.875rem;
+		border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+		background: var(--r-pin); border: 2px solid #fff;
+		box-shadow: 0 1px 4px rgb(0 0 0 / .5);
+	}
+	.r-map-pin-icon { transform: rotate(45deg); font-size: .9375rem; line-height: 1; }
+	.r-map-pin.r-tone-danger { border-color: #dc2626; box-shadow: 0 0 0 2px #dc2626, 0 1px 4px rgb(0 0 0 / .5); }
+	.r-map-pin-pulse { animation: r-map-pin-pulse 1.6s ease-out infinite; }
+	@keyframes r-map-pin-pulse {
+		from { box-shadow: 0 0 0 0 rgb(220 38 38 / .65), 0 1px 4px rgb(0 0 0 / .5); }
+		to { box-shadow: 0 0 0 12px rgb(220 38 38 / 0), 0 1px 4px rgb(0 0 0 / .5); }
+	}
+	@media (prefers-reduced-motion: reduce) { .r-map-pin-pulse { animation: none; } }
 }
