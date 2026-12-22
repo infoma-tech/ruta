@@ -44,6 +44,7 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 			FieldProps: ruta.FieldProps{Name: "q", Label: "Account"}, SearchURL: "/accounts",
 		}),
 		"TagsInput":     ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"PhoneInput":    ruta.PhoneInput(ruta.PhoneInputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Phone"}}),
 		"EmojiInput":    ruta.EmojiInput(ruta.EmojiInputProps{InputProps: ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Icon"}}}),
 		"DateRange":     ruta.DateRange(ruta.DateRangeProps{Label: "Period", FromName: "from"}),
 		"Hint":          ruta.Hint(ruta.HintProps{Title: "How it works"}),

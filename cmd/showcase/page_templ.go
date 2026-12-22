@@ -2926,6 +2926,13 @@ func pickers(vm pageVM) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
+					templ_7745c5c3_Err = ruta.PhoneInput(ruta.PhoneInputProps{
+						FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Required: true},
+						Format:     ruta.PhoneUkraine,
+					}).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
 					templ_7745c5c3_Err = ruta.EmojiInput(ruta.EmojiInputProps{
 						InputProps: ruta.InputProps{FieldProps: ruta.FieldProps{Name: "icon", Label: vm.tr("Category icon", "Іконка категорії")}, Value: "📦"},
 						Choices:    []string{"📦", "🔧", "🧹", "💡", "🚪", "🪑", "🖥️", "🚲", "🌳", "🔑", "🧯", "🛠️"},
