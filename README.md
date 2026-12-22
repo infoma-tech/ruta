@@ -119,7 +119,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 ## Tools
 
 - **`ruta docs`** prints the usage pages above in your language, for people and coding agents.
-- **`ruta lint`** finds raw markup in your templates that a ruta component replaces (`<dialog>`, `<select>`, `<input>`, `<table>`, `confirm()`) and inline styles.
+- **`ruta lint`** finds raw markup in your templates that a ruta component replaces (`<dialog>`, `<select>`, `<input>`, `<table>`, `confirm()`) and inline styles. A baseline lets an existing app adopt it in CI at once and fail only on new findings.
 - **`showcase`** ([live demo](https://ruta.infoma.tech)) serves every component with its variants, in both themes and both locales; `make screenshots` turns it into the images in this README.
 - **Package `ds`** builds Datastar v1 attributes (`ds.On`, `ds.Bind`, `ds.Signals`, …) as typed `templ.Attributes`.
 

@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -10,6 +11,8 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -40,6 +43,8 @@ type finding struct {
 func runLint(args []string, out io.Writer) error {
 	fl := flag.NewFlagSet("lint", flag.ContinueOnError)
 	maxStyle := fl.Int("max-style", 0, "allowed number of inline style= attributes (ratchet it down over time)")
+	baselinePath := fl.String("baseline", "", "file of known findings, counted per file and rule; only new ones fail")
+	writeBaseline := fl.Bool("write-baseline", false, "record the current findings in --baseline and exit")
 	if err := fl.Parse(reorder(args)); err != nil {
 		return err
 	}
@@ -62,6 +67,22 @@ func runLint(args []string, out io.Writer) error {
 		if err != nil {
 			return fmt.Errorf("lint %s: %w", dir, err)
 		}
+	}
+	if *baselinePath != "" {
+		if *writeBaseline {
+			return writeBaselineFile(*baselinePath, found)
+		}
+		known, err := readBaseline(*baselinePath)
+		if err != nil {
+			return err
+		}
+		var fixed int
+		found, fixed = subtractBaseline(found, known)
+		if fixed > 0 {
+			fmt.Fprintf(out, "%d known findings are gone: run with --write-baseline to lock that in\n", fixed)
+		}
+	} else if *writeBaseline {
+		return errors.New("--write-baseline needs --baseline")
 	}
 	pr := &printer{w: out}
 	for _, f := range found {
@@ -106,4 +127,78 @@ func lintFile(path string) (found, styles []finding, err error) {
 		return nil, nil, fmt.Errorf("read %s: %w", path, err)
 	}
 	return found, styles, nil
+}
+
+// A baseline counts findings per file and rule, not per line, so editing
+// above a known finding does not turn it into a new one. Lines are
+// "count<TAB>file<TAB>rule", sorted.
+type baselineKey struct{ file, msg string }
+
+func readBaseline(path string) (map[baselineKey]int, error) {
+	src, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return map[baselineKey]int{}, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("read baseline: %w", err)
+	}
+	known := map[baselineKey]int{}
+	for n, line := range strings.Split(strings.TrimSpace(string(src)), "\n") {
+		if line == "" {
+			continue
+		}
+		parts := strings.SplitN(line, "\t", 3)
+		if len(parts) != 3 {
+			return nil, fmt.Errorf("baseline %s:%d: want count, file and rule separated by tabs", path, n+1)
+		}
+		c, err := strconv.Atoi(parts[0])
+		if err != nil {
+			return nil, fmt.Errorf("baseline %s:%d: count: %w", path, n+1, err)
+		}
+		known[baselineKey{filepath.ToSlash(parts[1]), parts[2]}] += c
+	}
+	return known, nil
+}
+
+func writeBaselineFile(path string, found []finding) error {
+	counts := map[baselineKey]int{}
+	for _, f := range found {
+		counts[baselineKey{filepath.ToSlash(f.file), f.msg}]++
+	}
+	lines := make([]string, 0, len(counts))
+	for k, c := range counts {
+		lines = append(lines, fmt.Sprintf("%d\t%s\t%s", c, k.file, k.msg))
+	}
+	slices.SortFunc(lines, func(a, b string) int {
+		return strings.Compare(a[strings.IndexByte(a, '\t'):], b[strings.IndexByte(b, '\t'):])
+	})
+	body := strings.Join(lines, "\n")
+	if body != "" {
+		body += "\n"
+	}
+	if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+		return fmt.Errorf("write baseline: %w", err)
+	}
+	return nil
+}
+
+// subtractBaseline drops as many findings per file and rule as the baseline
+// knows, and reports how many known ones no longer occur.
+func subtractBaseline(found []finding, known map[baselineKey]int) (fresh []finding, fixed int) {
+	left := map[baselineKey]int{}
+	for k, c := range known {
+		left[k] = c
+	}
+	for _, f := range found {
+		k := baselineKey{filepath.ToSlash(f.file), f.msg}
+		if left[k] > 0 {
+			left[k]--
+			continue
+		}
+		fresh = append(fresh, f)
+	}
+	for _, c := range left {
+		fixed += c
+	}
+	return fresh, fixed
 }
