@@ -32,10 +32,10 @@
 			:scope, tbody, tr, td, th { display: block; }
 			tr { padding: var(--r-space-3) var(--r-table-cell-px); border-bottom: 1px solid var(--r-border); }
 			td, tbody th {
-				display: grid; grid-template-columns: 40% 1fr; gap: var(--r-space-3);
+				display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: var(--r-space-3);
 				padding: var(--r-space-1) 0; border: 0; text-align: start;
 			}
-			td::before, tbody th::before { content: attr(data-label); color: var(--r-fg-muted); font-size: var(--r-text-sm); }
+			td::before, tbody th::before { content: attr(data-label); color: var(--r-fg-muted); font-size: var(--r-text-sm); font-weight: var(--r-weight-regular); overflow-wrap: anywhere; }
 			:is(td, th)[data-label=""] { grid-template-columns: 1fr; }
 			:is(td, th)[data-label=""]::before { display: none; }
 			/* A label with nothing after it is noise on a card. */
