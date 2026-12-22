@@ -23,7 +23,7 @@ Secondary actions of a row or a page, especially destructive ones: "⋯" next to
 @ruta.Menu(ruta.MenuProps{ID: "row-" + t.ID, Label: "Actions for tariff " + t.Name}) {
 	@ruta.MenuItem(ruta.MenuItemProps{Href: t.EditURL, Icon: "pencil"}) { Edit }
 	@ruta.MenuSeparator()
-	@ruta.MenuItem(ruta.MenuItemProps{Icon: "trash", Tone: ruta.Danger, Type: "submit",
+	@ruta.MenuItem(ruta.MenuItemProps{Icon: "trash", Tone: ruta.Danger, Type: ruta.ButtonSubmit,
 		Attrs: templ.Attributes{"form": "delete-" + t.ID}}) { Delete }
 }
 ```

@@ -427,7 +427,7 @@ func ConfirmButton(p ConfirmButtonProps) templ.Component {
 			templ_7745c5c3_Err = Button(ButtonProps{
 				Variant:  p.Variant,
 				Size:     p.Size,
-				Type:     or(p.Type, "submit"),
+				Type:     or(p.Type, ButtonSubmit),
 				Icon:     p.Icon,
 				Block:    p.Block,
 				Disabled: p.Disabled,
@@ -679,7 +679,7 @@ type MenuItemProps struct {
 	Icon string
 	// Tone Danger marks a destructive action.
 	Tone  Tone
-	Type  string
+	Type  ButtonType
 	Attrs templ.Attributes
 }
 
@@ -784,9 +784,9 @@ func MenuItem(p MenuItemProps) templ.Component {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var30 string
-				templ_7745c5c3_Var30, templ_7745c5c3_Err = templruntime.NewAttributeExpression(or(p.Type, "button")).Resolve(ctx)
+				templ_7745c5c3_Var30, templ_7745c5c3_Err = templruntime.NewAttributeExpression(p.Type.attr()).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `overlay.templ`, Line: 236, Col: 37}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `overlay.templ`, Line: 236, Col: 30}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var30)
 				if templ_7745c5c3_Err != nil {

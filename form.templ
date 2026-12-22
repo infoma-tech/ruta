@@ -56,12 +56,9 @@ templ fieldShell(f FieldProps) {
 // InputProps configures Input.
 type InputProps struct {
 	FieldProps
-	// Type is text (default), email, tel, number, password, search, date,
-	// datetime-local, time or url. Set Autocomplete and Inputmode with it so
-	// phones show the right keyboard and browsers can fill the field. A
-	// search field shows a search icon and turns off autocomplete and
-	// spellcheck unless Autocomplete is set.
-	Type         string
+	// Type defaults to InputText. An InputSearch field shows a search icon
+	// and turns off autocomplete and spellcheck unless Autocomplete is set.
+	Type         InputType
 	Value        string
 	Placeholder  string
 	Autocomplete string
@@ -90,7 +87,7 @@ templ Input(p InputProps) {
 						@Icon("eye")
 					</button>
 				</div>
-			} else if p.Type == "search" {
+			} else if p.Type == InputSearch {
 				<div class="r-search">
 					<span class="r-search-icon">
 						@Icon("search")
@@ -109,7 +106,7 @@ templ input(p InputProps) {
 		class="r-input"
 		id={ p.id() }
 		name={ p.Name }
-		type={ or(p.Type, "text") }
+		type={ string(or(p.Type, "text")) }
 		if p.Bind != "" {
 			data-bind={ p.Bind }
 		} else {
@@ -122,7 +119,7 @@ templ input(p InputProps) {
 			autocomplete={ p.Autocomplete }
 		}
 		else
-		if p.Type == "search" {
+		if p.Type == InputSearch {
 			autocomplete="off"
 			spellcheck="false"
 		}

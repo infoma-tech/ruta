@@ -222,7 +222,7 @@ func TestFilterBarDefaultsToLocaleLabels(t *testing.T) {
 }
 
 func TestSearchInputHasIconAndNoAutocomplete(t *testing.T) {
-	html := render(t, context.Background(), ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Search", LabelHidden: true}, Type: "search"}))
+	html := render(t, context.Background(), ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Search", LabelHidden: true}, Type: ruta.InputSearch}))
 	require.Contains(t, html, `class="r-search"`)
 	require.Contains(t, html, `autocomplete="off"`)
 	require.Contains(t, html, `spellcheck="false"`)

@@ -1619,7 +1619,7 @@ func forms(vm pageVM) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Hint: vm.tr("Used to sign in.", "Для входу в кабінет.")}, Type: "tel", Autocomplete: "tel", Inputmode: "tel"}).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Hint: vm.tr("Used to sign in.", "Для входу в кабінет.")}, Type: ruta.InputTel, Autocomplete: "tel", Inputmode: "tel"}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -1627,15 +1627,15 @@ func forms(vm pageVM) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "price", Label: vm.tr("Price", "Ціна"), Error: vm.tr("Enter a price above zero.", "Вкажіть ціну, більшу за нуль.")}, Type: "number", Step: "0.01", Inputmode: "decimal", Value: "0"}).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "price", Label: vm.tr("Price", "Ціна"), Error: vm.tr("Enter a price above zero.", "Вкажіть ціну, більшу за нуль.")}, Type: ruta.InputNumber, Step: "0.01", Inputmode: "decimal", Value: "0"}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "from", Label: vm.tr("Valid from", "Діє з")}, Type: "date"}).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "from", Label: vm.tr("Valid from", "Діє з")}, Type: ruta.InputDate}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "password", Label: vm.tr("Password", "Пароль")}, Type: "password", Autocomplete: "new-password", Reveal: true}).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "password", Label: vm.tr("Password", "Пароль")}, Type: ruta.InputPassword, Autocomplete: "new-password", Reveal: true}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -1713,7 +1713,7 @@ func forms(vm pageVM) templ.Component {
 							}
 							return nil
 						})
-						templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: "submit"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var94), templ_7745c5c3_Buffer)
+						templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: ruta.ButtonSubmit}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var94), templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -2269,7 +2269,7 @@ func dialogFooter(vm pageVM) templ.Component {
 				}
 				return nil
 			})
-			templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: "submit", Attrs: templ.Attributes{"form": "tariff-form"}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var125), templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: ruta.ButtonSubmit, Attrs: templ.Attributes{"form": "tariff-form"}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var125), templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -2388,7 +2388,7 @@ func tables(vm pageVM) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: vm.tr("Search", "Пошук"), LabelHidden: true}, Type: "search", Value: vm.Search, Placeholder: vm.tr("Account or resident", "Рахунок або мешканець")}).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: vm.tr("Search", "Пошук"), LabelHidden: true}, Type: ruta.InputSearch, Value: vm.Search, Placeholder: vm.tr("Account or resident", "Рахунок або мешканець")}).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

@@ -22,7 +22,7 @@ summary: Сітка полів зручної для читання ширини
 		…поля…
 		@ruta.FormActions(ruta.FormActionsProps{}) {
 			@ruta.Button(ruta.ButtonProps{Href: "/tariffs"}) { Скасувати }
-			@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: "submit"}) { Зберегти }
+			@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: ruta.ButtonSubmit}) { Зберегти }
 		}
 	}
 </form>

@@ -134,7 +134,7 @@ templ ConfirmButton(p ConfirmButtonProps) {
 		@Button(ButtonProps{
 			Variant:  p.Variant,
 			Size:     p.Size,
-			Type:     or(p.Type, "submit"),
+			Type:     or(p.Type, ButtonSubmit),
 			Icon:     p.Icon,
 			Block:    p.Block,
 			Disabled: p.Disabled,
@@ -219,7 +219,7 @@ type MenuItemProps struct {
 	Icon string
 	// Tone Danger marks a destructive action.
 	Tone  Tone
-	Type  string
+	Type  ButtonType
 	Attrs templ.Attributes
 }
 
@@ -233,7 +233,7 @@ templ MenuItem(p MenuItemProps) {
 			{ children... }
 		</a>
 	} else {
-		<button type={ or(p.Type, "button") } class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) } { p.Attrs... }>
+		<button type={ p.Type.attr() } class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) } { p.Attrs... }>
 			if p.Icon != "" {
 				@Icon(p.Icon)
 			}

@@ -22,7 +22,7 @@ summary: Type-to-filter combobox, tag input and a paired date range with native 
 
 - Don't filter a `Combobox` with a Datastar request the URL does not reflect, unless the list is a view of the same filters.
 - Don't put free-form text into `TagsInput` when the value must come from a fixed list; use a `Combobox` or a select.
-- Don't use `DateRange` for a single date; a native `Input` with `Type: "date"` is simpler.
+- Don't use `DateRange` for a single date; a native `Input` with `Type: ruta.InputDate` is simpler.
 
 ## Accessibility
 

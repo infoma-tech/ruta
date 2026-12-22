@@ -17,7 +17,7 @@ Variants, from strongest to quietest: `Primary`, `Secondary` (default), `Ghost`,
 
 - Keep one `Primary` per screen. Everything else is `Secondary` or `Ghost`.
 - Write the verb and, when useful, the object: "Issue invoices", "Add tariff".
-- Set `Type: "submit"` on the button that sends a form. The default is `"button"`, so other buttons never submit by accident.
+- Set `Type: ruta.ButtonSubmit` on the button that sends a form. The default, `ButtonDefault`, renders `type="button"`, so other buttons never submit by accident.
 - Use `Busy` with a Datastar indicator signal for actions that take time.
 
 ## Don't
@@ -35,7 +35,7 @@ Variants, from strongest to quietest: `Primary`, `Secondary` (default), `Ghost`,
 ## Example
 
 ```templ
-@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: "submit", Icon: "check"}) {
+@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: ruta.ButtonSubmit, Icon: "check"}) {
 	Save changes
 }
 @ruta.Button(ruta.ButtonProps{Href: "/tariffs/new", Icon: "plus"}) {
@@ -47,6 +47,6 @@ Variants, from strongest to quietest: `Primary`, `Secondary` (default), `Ghost`,
 	Save
 }
 @ruta.ToggleButton(ruta.ToggleButtonProps{Label: "Follow ticket", Pressed: t.Following,
-	Icon: "eye", IconOff: "eye-off", Type: "submit", Name: "following", Value: strconv.FormatBool(!t.Following),
+	Icon: "eye", IconOff: "eye-off", Type: ruta.ButtonSubmit, Name: "following", Value: strconv.FormatBool(!t.Following),
 	Hint: "Get notified about comments and status changes"})
 ```

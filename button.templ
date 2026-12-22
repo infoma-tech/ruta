@@ -21,9 +21,9 @@ const (
 type ButtonProps struct {
 	Variant Variant
 	Size    Size
-	// Type is the button type. Empty means "button", so a button never
+	// Type defaults to ButtonDefault (type="button"), so a button never
 	// submits a form by accident.
-	Type string
+	Type ButtonType
 	// Href renders an <a> styled as a button: navigation, not an action.
 	Href string
 	// Icon goes before the label, IconEnd after it.
@@ -55,7 +55,7 @@ templ Button(p ButtonProps) {
 		</a>
 	} else {
 		<button
-			type={ or(p.Type, "button") }
+			type={ p.Type.attr() }
 			class={ buttonClass(p.Variant, p.Size, p.Block) }
 			disabled?={ p.Disabled }
 			if p.Name != "" {
@@ -97,7 +97,7 @@ type IconButtonProps struct {
 	// Variant defaults to Ghost.
 	Variant Variant
 	Size    Size
-	Type    string
+	Type    ButtonType
 	Href    string
 	Attrs   templ.Attributes
 }
@@ -112,7 +112,7 @@ templ IconButton(p IconButtonProps) {
 			@Icon(p.Icon)
 		</a>
 	} else {
-		<button type={ or(p.Type, "button") } class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), "r-btn-icon") } aria-label={ p.Label } title={ p.Label } { p.Attrs... }>
+		<button type={ p.Type.attr() } class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), "r-btn-icon") } aria-label={ p.Label } title={ p.Label } { p.Attrs... }>
 			@Icon(p.Icon)
 		</button>
 	}
@@ -131,7 +131,7 @@ type ToggleButtonProps struct {
 	// does. Empty means Label.
 	Hint  string
 	Size  Size
-	Type  string
+	Type  ButtonType
 	Name  string
 	Value string
 	Attrs templ.Attributes
@@ -145,7 +145,7 @@ templ ToggleButton(p ToggleButtonProps) {
 		@missing("ToggleButton", "Label", "a button without text needs an accessible name")
 	} else {
 		<button
-			type={ or(p.Type, "button") }
+			type={ p.Type.attr() }
 			class={ cls(buttonClass(Ghost, p.Size, false), "r-btn-icon", "r-btn-toggle") }
 			aria-pressed={ strconv.FormatBool(p.Pressed) }
 			aria-label={ p.Label }
