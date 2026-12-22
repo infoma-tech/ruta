@@ -52,5 +52,8 @@
 	.r-daterange { border: 0; padding: 0; min-inline-size: 0; }
 	.r-daterange-row { display: flex; align-items: center; gap: var(--r-space-2); }
 	.r-daterange-end { flex: 1; min-width: 0; }
+	/* Room for a full date and the picker icon; on a phone both ends share the row. */
+	.r-daterange-end .r-input { min-inline-size: 9.5rem; }
+	@media (max-width: 30rem) { .r-daterange-end .r-input { min-inline-size: 0; } }
 	.r-daterange-sep { color: var(--r-fg-muted); }
 }
