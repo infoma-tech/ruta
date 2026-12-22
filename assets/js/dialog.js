@@ -1,8 +1,8 @@
 // @ts-check
 // dialog.js — route dialogs open on render and navigate to CloseHref on
-// close (same-origin targets only). Every dialog starts focus on its first
+// close (same-origin targets only, through the cancelable ruta:navigate). Every dialog starts focus on its first
 // field: showModal alone would focus the close button in the header.
-import { onElement, sameOriginURL } from './dom.js';
+import { navigate, onElement, sameOriginURL } from './dom.js';
 
 const FIELD = [
   'input:not([type=hidden]):not(:disabled)',
@@ -30,7 +30,7 @@ export function init() {
     if (!(d instanceof HTMLDialogElement)) return;
     d.addEventListener('close', () => {
       const url = sameOriginURL(d.dataset.rutaCloseHref ?? '');
-      if (url) location.assign(url);
+      if (url) navigate(url);
     });
     if (!d.open) d.showModal();
   });
