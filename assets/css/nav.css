@@ -23,6 +23,7 @@
 	.r-filter-bar > .r-field { flex: 0 1 14rem; }
 	.r-filter-bar > .r-field:has(input[type=search]) { flex: 1 1 18rem; max-width: 28rem; }
 	.r-filter-bar > .r-check { align-self: center; }
+	.r-filter-bar > .r-daterange { flex: 0 0 auto; }
 	.r-filter-summary { margin-inline-start: auto; align-self: center; color: var(--r-fg-muted); font-size: var(--r-text-sm); }
 
 	.r-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--r-space-3); padding: var(--r-space-3) 0; }
