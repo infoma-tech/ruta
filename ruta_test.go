@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"regexp"
+	"strings"
 	"testing"
 
 	"github.com/a-h/templ"
@@ -203,4 +204,19 @@ func TestAppShellNavGroupsCrumbsAndTabBar(t *testing.T) {
 	require.Contains(t, html, `<a href="/billing">Billing</a>`)
 	require.Contains(t, html, `<span aria-current="page">Invoices</span>`)
 	require.Contains(t, html, `<nav class="r-tabbar" aria-label="Sections">`)
+}
+
+func TestCheckboxUncheckedValueComesFirst(t *testing.T) {
+	html := render(t, context.Background(), ruta.Checkbox(ruta.CheckProps{Name: "debt", Label: "In debt", Value: "1", UncheckedValue: "0"}))
+	hidden := strings.Index(html, `type="hidden" name="debt" value="0"`)
+	box := strings.Index(html, `type="checkbox"`)
+	require.NotEqual(t, -1, hidden)
+	require.Less(t, hidden, box)
+}
+
+func TestFilterBarDefaultsToLocaleLabels(t *testing.T) {
+	ctx := ruta.WithLocale(context.Background(), ruta.Ukrainian)
+	html := render(t, ctx, ruta.FilterBar(ruta.FilterBarProps{Action: "/tickets", ResetHref: "/tickets"}))
+	require.Contains(t, html, `aria-label="Фільтри"`)
+	require.Contains(t, html, `Скинути`)
 }

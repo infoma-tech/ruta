@@ -9,7 +9,7 @@ summary: Labelled fields with hint and error, wired for accessibility.
 - `Input` for one line: text, email, tel, number, password (`Reveal` adds a show-password toggle), search, date and time.
 - `TextArea` for several lines; it grows with its content.
 - `Select` to pick one of a few known options. With `Placeholder` and `Required` the form cannot be sent without a choice.
-- `Checkbox` for yes/no that is saved with the form; `Switch` for on/off settings.
+- `Checkbox` for yes/no that is saved with the form; `Switch` for on/off settings. `UncheckedValue` submits a value while unchecked too.
 
 Every field takes `Name`, `Label`, `Hint`, `Error`, `Required`, `Disabled` (`FieldProps`). `ID` defaults to `Name`. `Bind` ties the value to a Datastar signal instead of `Value`.
 

@@ -39,6 +39,8 @@ type Locale struct {
 	ThemeLight          string
 	ThemeDark           string
 	Search              string
+	Filters             string
+	Reset               string
 	NoResults           string
 	Remove              string
 	From                string
@@ -84,6 +86,8 @@ var English = Locale{
 	ThemeLight:          "Light",
 	ThemeDark:           "Dark",
 	Search:              "Search",
+	Filters:             "Filters",
+	Reset:               "Reset",
 	NoResults:           "Nothing found",
 	Remove:              "Remove",
 	From:                "From",
@@ -129,6 +133,8 @@ var Ukrainian = Locale{
 	ThemeLight:          "Світла",
 	ThemeDark:           "Темна",
 	Search:              "Пошук",
+	Filters:             "Фільтри",
+	Reset:               "Скинути",
 	NoResults:           "Нічого не знайдено",
 	Remove:              "Прибрати",
 	From:                "З",

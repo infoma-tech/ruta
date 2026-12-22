@@ -239,8 +239,13 @@ type CheckProps struct {
 	Description string
 	Checked     bool
 	Disabled    bool
-	Bind        string
-	Attrs       templ.Attributes
+	// UncheckedValue, when set, is submitted under Name while the box is
+	// unchecked, so the server can tell "turned off" from "not sent" (a
+	// filter that is on by default). While checked both values are sent;
+	// read the last one.
+	UncheckedValue string
+	Bind           string
+	Attrs          templ.Attributes
 }
 
 func (c CheckProps) id() string { return or(c.ID, c.Name) }
@@ -262,6 +267,9 @@ templ check(p CheckProps, kind, value string) {
 		@missing("Checkbox", "Label", "a checkbox without a label has no accessible name")
 	} else {
 		<label class={ "r-check", "r-check-" + kind }>
+			if p.UncheckedValue != "" {
+				<input type="hidden" name={ p.Name } value={ p.UncheckedValue } disabled?={ p.Disabled }/>
+			}
 			<input
 				type="checkbox"
 				class={ "r-" + kind }
