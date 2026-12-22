@@ -25,7 +25,7 @@ function setup(root) {
   const national = (raw) => {
     let d = onlyDigits(raw);
     if (d.length > size && d.startsWith(cc)) d = d.slice(cc.length);
-    if (trunk && d.length > size && d.startsWith(trunk)) d = d.slice(trunk.length);
+    if (trunk && d.startsWith(trunk)) d = d.slice(trunk.length);
     return d.slice(0, size);
   };
 
@@ -68,6 +68,17 @@ function setup(root) {
     }
     check();
   };
+
+  // A value set from script (a Datastar signal, autofill) is grouped too.
+  const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  if (native?.get && native.set) {
+    const { get, set } = native;
+    Object.defineProperty(input, 'value', {
+      configurable: true,
+      get() { return get.call(this); },
+      set(v) { set.call(this, format(national(String(v ?? '')))); check(); },
+    });
+  }
 
   input.addEventListener('input', reformat);
   input.addEventListener('blur', () => { touched = input.value !== ''; check(); });

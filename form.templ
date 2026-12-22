@@ -109,6 +109,9 @@ type PhoneInputProps struct {
 	Format PhoneFormat
 	// Value is the number in any form ("+380501234567", "050 123 45 67").
 	Value string
+	// Bind ties the field to a Datastar signal instead of Value; a number
+	// the signal sets is grouped the same way.
+	Bind string
 	// Autocomplete defaults to AutocompleteTelNational; use
 	// AutocompleteUsername when the phone is the login.
 	Autocomplete Autocomplete
@@ -149,7 +152,11 @@ templ PhoneInput(p PhoneInputProps) {
 					inputmode="tel"
 					autocomplete={ string(or(p.Autocomplete, AutocompleteTelNational)) }
 					spellcheck="false"
-					value={ p.Format.Format(p.Value) }
+					if p.Bind != "" {
+						data-bind={ p.Bind }
+					} else {
+						value={ p.Format.Format(p.Value) }
+					}
 					placeholder={ or(p.Format.Example, p.Format.Mask) }
 					required?={ p.Required }
 					disabled?={ p.Disabled }
