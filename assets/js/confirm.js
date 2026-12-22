@@ -1,7 +1,8 @@
 // @ts-check
 // confirm.js — ask in the shared #ruta-confirm dialog before an action:
 // a ConfirmButton click, a form submit (Confirm.FormAttrs) or turning a switch
-// off (Confirm.OffAttrs). Text goes in with textContent only.
+// off (Confirm.OffAttrs) — or from script, with the ruta:confirm event.
+// Text goes in with textContent only.
 import { targetOf } from './dom.js';
 
 /** @returns {{ host: HTMLDialogElement, question: Element, ok: HTMLButtonElement, cancel: HTMLButtonElement } | null} */
@@ -62,7 +63,18 @@ const question = (d, key) => ({
   tone: d[key + 'Tone'],
 });
 
+/** Event a script dispatches on document to ask; detail.answer gets the result. */
+export const CONFIRM_EVENT = 'ruta:confirm';
+
 export function init() {
+  document.addEventListener(CONFIRM_EVENT, (e) => {
+    if (!(e instanceof CustomEvent)) return;
+    /** @type {{ question?: string, label?: string, cancel?: string, tone?: string, answer?: (confirmed: boolean) => void }} */
+    const d = e.detail ?? {};
+    const answer = typeof d.answer === 'function' ? d.answer : () => {};
+    if (!ask(d, answer)) answer(window.confirm(d.question ?? ''));
+  });
+
   document.addEventListener('click', (e) => {
     const btn = targetOf(e)?.closest('[data-ruta-confirm]');
     if (!(btn instanceof HTMLButtonElement) || btn.dataset.rutaConfirmed) return;

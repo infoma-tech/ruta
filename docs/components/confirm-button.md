@@ -10,6 +10,15 @@ Destructive or hard-to-undo actions: delete, revoke, disable. It is a submit but
 
 A whole form can ask too, whichever button or key submits it: spread `ruta.Confirm{...}.FormAttrs()` on the `<form>`. A `Switch` or `Checkbox` that turns something off can ask first with `Confirm.OffAttrs()` in its `Attrs`; on Cancel it stays on.
 
+A script asks the same way with an event; `answer` gets `true` or `false`:
+
+```js
+document.dispatchEvent(new CustomEvent('ruta:confirm', { detail: {
+  question: 'Leave without saving?', label: 'Leave', tone: 'danger',
+  answer: (ok) => { if (ok) location.assign(next); },
+} }));
+```
+
 ## Do
 
 - Ask a question that names the action and the object: "Revoke token CI deploy?".

@@ -10,6 +10,15 @@ summary: Відправляє форму лише після того, як ко
 
 Запитати може й уся форма, хоч яка кнопка чи клавіша її надсилає: `ruta.Confirm{...}.FormAttrs()` на `<form>`. `Switch` чи `Checkbox`, що щось вимикає, питає спершу з `Confirm.OffAttrs()` в `Attrs`; на «Скасувати» лишається увімкненим.
 
+Скрипт питає так само, подією; `answer` отримує `true` або `false`:
+
+```js
+document.dispatchEvent(new CustomEvent('ruta:confirm', { detail: {
+  question: 'Піти без збереження?', label: 'Піти', tone: 'danger',
+  answer: (ok) => { if (ok) location.assign(next); },
+} }));
+```
+
 ## Так
 
 - Ставте питання, що називає дію й обʼєкт: «Відкликати токен CI deploy?».
