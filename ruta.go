@@ -298,3 +298,37 @@ func confirmTone(v Variant) string {
 	}
 	return ""
 }
+
+// Confirm is a question asked in the shared confirmation dialog before an
+// action: a form submit (FormAttrs) or turning a Switch or Checkbox off
+// (OffAttrs). For a single button use ConfirmButton. The page needs a
+// ConfirmHost; AppShell renders one.
+type Confirm struct {
+	// Question names the action and its object. Required.
+	Question string
+	// ConfirmLabel repeats the verb of the question ("Delete"). Required.
+	ConfirmLabel string
+	// CancelLabel defaults to the locale's Cancel.
+	CancelLabel string
+	// Tone Danger paints the confirm button as destructive.
+	Tone Tone
+}
+
+// FormAttrs are spread on a <form>: it asks before it submits, whichever
+// button or key sends it.
+func (c Confirm) FormAttrs() templ.Attributes { return c.attrs("data-ruta-confirm") }
+
+// OffAttrs go in the Attrs of a Switch or Checkbox: turning it off asks
+// first; on Cancel it stays on.
+func (c Confirm) OffAttrs() templ.Attributes { return c.attrs("data-ruta-confirm-off") }
+
+func (c Confirm) attrs(key string) templ.Attributes {
+	a := templ.Attributes{key: c.Question, key + "-label": c.ConfirmLabel}
+	if c.CancelLabel != "" {
+		a[key+"-cancel"] = c.CancelLabel
+	}
+	if c.Tone == Danger {
+		a[key+"-tone"] = "danger"
+	}
+	return a
+}
