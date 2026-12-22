@@ -23,6 +23,9 @@ func TestPhoneFormatNormalizesWhateverWasTyped(t *testing.T) {
 	require.Equal(t, "50 123 45 67", f.Format("+380501234567"))
 	require.Equal(t, "50 12", f.Format("5012"))
 	require.Equal(t, "5", f.Format("05"), "a leading trunk 0 is dropped while typing")
+	got, ok := f.Normalize("+380012345678")
+	require.True(t, ok, "after the country code a 0 is a digit, not a trunk prefix")
+	require.Equal(t, "+380012345678", got)
 	require.Equal(t, 9, f.Digits())
 }
 
