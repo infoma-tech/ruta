@@ -2986,6 +2986,10 @@ func pickers(vm pageVM) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
+					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "color", Label: vm.tr("Color", "Колір")}, Type: ruta.InputColor, Value: "#2563eb"}).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
 					templ_7745c5c3_Err = ruta.PhoneInput(ruta.PhoneInputProps{
 						FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Required: true},
 						Format:     ruta.PhoneUkraine,

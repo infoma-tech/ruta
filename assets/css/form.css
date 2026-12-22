@@ -53,6 +53,13 @@
 		position: absolute; inset-block: 0; inset-inline-start: var(--r-space-3);
 		display: grid; place-items: center; color: var(--r-fg-muted); pointer-events: none;
 	}
+	/* Color: a swatch the size of a control, not a stretched text field. */
+	.r-input[type=color] {
+		inline-size: calc(var(--r-control-h) * 1.75); padding: 3px; cursor: pointer;
+	}
+	.r-input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+	.r-input[type=color]::-webkit-color-swatch { border: 0; border-radius: calc(var(--r-input-radius, var(--r-radius-md)) - 3px); }
+	.r-input[type=color]::-moz-color-swatch { border: 0; border-radius: calc(var(--r-input-radius, var(--r-radius-md)) - 3px); }
 	.r-phone {
 		display: flex; align-items: stretch;
 		border: 1px solid var(--r-border-strong); border-radius: var(--r-input-radius, var(--r-radius-md));

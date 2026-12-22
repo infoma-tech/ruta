@@ -65,6 +65,9 @@ const (
 	InputDateTimeLocal InputType = "datetime-local"
 	InputTime          InputType = "time"
 	InputURL           InputType = "url"
+	// InputColor is a native color picker shown as a swatch; Value is a
+	// hex color ("#2563eb").
+	InputColor InputType = "color"
 )
 
 // ButtonType is the type of a button element. The zero value is
