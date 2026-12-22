@@ -111,7 +111,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 | --- | --- |
 | [Dialog](docs/components/dialog.md) | Modal window on the native `<dialog>`, opened by a signal, a button or a route. |
 | [Menu](docs/components/menu.md) | Dropdown of actions on the native popover, anchored to its trigger. |
-| [Toast, ToastRegion](docs/components/toast.md) | Short message about the result of an action, rendered by the server or pushed over SSE. |
+| [Toast, ToastRegion](docs/components/toast.md) | Short message about the result of an action, rendered by the server, pushed over SSE or shown from script (`ruta:toast`). |
 | [Callout](docs/components/callout.md) | Message in the flow of the page: explanation, warning or error about a section. |
 | [EmptyState](docs/components/empty-state.md) | What an empty list or section shows, and the first step out of it. |
 

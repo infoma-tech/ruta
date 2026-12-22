@@ -224,3 +224,11 @@ func TestSearchInputHasIconAndNoAutocomplete(t *testing.T) {
 	require.Contains(t, html, `autocomplete="off"`)
 	require.Contains(t, html, `spellcheck="false"`)
 }
+
+func TestToastRegionHoldsTemplatesForScriptToasts(t *testing.T) {
+	html := render(t, context.Background(), ruta.ToastRegion())
+	for _, tone := range []string{"success", "info", "warning", "danger"} {
+		require.Contains(t, html, `<template data-ruta-toast-template="`+tone+`">`)
+	}
+	require.Equal(t, 1, strings.Count(html, `role="alert"`), "only the danger template is an alert")
+}
