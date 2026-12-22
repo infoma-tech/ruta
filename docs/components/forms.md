@@ -1,7 +1,7 @@
 ---
 title: Form fields
 category: Forms
-covers: Input, PhoneInput, TextArea, Select, RadioGroup, Checkbox, Switch
+covers: Input, PhoneInput, TextArea, Select, RadioGroup, Checkbox, CheckboxGroup, Switch
 summary: Labelled fields with hint and error, wired for accessibility.
 ---
 ## Use
@@ -11,6 +11,7 @@ summary: Labelled fields with hint and error, wired for accessibility.
 - `TextArea` for several lines; it grows with its content.
 - `Select` to pick one of a few known options. With `Placeholder` and `Required` the form cannot be sent without a choice.
 - `RadioGroup` picks one of a few options that are all worth seeing at once. `RadioList` (default) stacks them with optional descriptions; `RadioSegmented` joins two to four short options into one control (theme: system, light, dark); `RadioTiles` lays them out as equal tiles, two per row on a phone. `Leading` puts a swatch or an icon before an option's label. `Bind` ties the choice to a Datastar signal.
+- `CheckboxGroup` names a set of related checkboxes (events to send, permissions) with one legend; put `Checkbox` components inside.
 - `Checkbox` for yes/no that is saved with the form; `Switch` for on/off settings. `UncheckedValue` submits a value while unchecked too.
 
 Every field takes `Name`, `Label`, `Hint`, `Error`, `Required`, `Disabled` (`FieldProps`). `ID` defaults to `Name`. `Bind` ties the value to a Datastar signal instead of `Value`.

@@ -127,10 +127,10 @@
 	.r-switch:checked::before { translate: 1rem; }
 	.r-switch:disabled, .r-checkbox:disabled { opacity: .5; cursor: not-allowed; }
 
-	/* ── RadioGroup ── */
-	.r-radio-group { border: 0; margin: 0; padding: 0; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--r-space-2); }
-	.r-radio-group > legend { padding: 0; margin-block-end: var(--r-space-2); }
-	.r-radio-options { display: flex; flex-direction: column; gap: var(--r-space-3); }
+	/* ── RadioGroup, CheckboxGroup ── */
+	.r-choice-group { border: 0; margin: 0; padding: 0; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--r-space-2); }
+	.r-choice-group > legend { padding: 0; margin-block-end: var(--r-space-2); }
+	.r-choice-options { display: flex; flex-direction: column; gap: var(--r-space-3); }
 	.r-radio-option { display: flex; gap: var(--r-space-3); align-items: flex-start; cursor: pointer; }
 	.r-radio { width: 1.125rem; height: 1.125rem; margin: .125rem 0 0; accent-color: var(--r-brand); flex: none; }
 	.r-radio:disabled { opacity: .5; cursor: not-allowed; }
@@ -144,7 +144,7 @@
 	:is(.r-radio-segmented, .r-radio-tiles) .r-radio-option:has(.r-radio:focus-visible) { outline: 2px solid var(--r-focus); outline-offset: 2px; }
 	:is(.r-radio-segmented, .r-radio-tiles) .r-radio-option:has(.r-radio:disabled) { opacity: .5; cursor: not-allowed; }
 
-	.r-radio-segmented .r-radio-options {
+	.r-radio-segmented .r-choice-options {
 		flex-direction: row; gap: 2px; padding: 2px; inline-size: fit-content; max-inline-size: 100%;
 		border-radius: var(--r-radius-md); background: var(--r-surface-2); border: 1px solid var(--r-border);
 	}
@@ -156,8 +156,8 @@
 	.r-radio-segmented .r-radio-option:hover { color: var(--r-fg); }
 	.r-radio-segmented .r-radio-option:has(.r-radio:checked) { background: var(--r-surface); color: var(--r-fg); box-shadow: 0 1px 2px light-dark(rgb(24 33 43 / .12), rgb(0 0 0 / .5)); }
 
-	.r-radio-tiles .r-radio-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: var(--r-space-2); }
-	@media (max-width: 30rem) { .r-radio-tiles .r-radio-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	.r-radio-tiles .r-choice-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr)); gap: var(--r-space-2); }
+	@media (max-width: 30rem) { .r-radio-tiles .r-choice-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	.r-radio-tiles .r-radio-option {
 		flex-direction: column; gap: var(--r-space-1); min-block-size: 2.75rem; padding: var(--r-space-2) var(--r-space-3);
 		border: 1px solid var(--r-border-strong); border-radius: var(--r-radius-md); background: var(--r-surface);

@@ -1,7 +1,7 @@
 ---
 title: Поля форми
 category: Forms
-covers: Input, PhoneInput, TextArea, Select, RadioGroup, Checkbox, Switch
+covers: Input, PhoneInput, TextArea, Select, RadioGroup, Checkbox, CheckboxGroup, Switch
 summary: Поля з підписом, підказкою й помилкою, підготовані для доступності.
 ---
 ## Коли
@@ -11,6 +11,7 @@ summary: Поля з підписом, підказкою й помилкою, �
 - `TextArea` — кілька рядків; поле росте разом із текстом.
 - `Select` — вибір одного з кількох відомих варіантів. З `Placeholder` і `Required` форму не відправити без вибору.
 - `RadioGroup` — вибір одного з кількох варіантів, які варто бачити всі одразу. `RadioList` (за замовчуванням) — стовпчик, можна з поясненнями; `RadioSegmented` — два-чотири короткі варіанти в одному контролі (тема: як у системі, світла, темна); `RadioTiles` — рівні плитки, на телефоні по дві в рядку. `Leading` ставить зразок кольору чи іконку перед підписом варіанта. `Bind` пов’язує вибір із сигналом Datastar.
+- `CheckboxGroup` — набір пов’язаних чекбоксів (події для надсилання, дозволи) під однією назвою; всередину кладіть `Checkbox`.
 - `Checkbox` — так/ні, що зберігається з формою; `Switch` — увімкнення налаштувань. `UncheckedValue` надсилає значення й тоді, коли прапорець знято.
 
 Усі поля мають `Name`, `Label`, `Hint`, `Error`, `Required`, `Disabled` (`FieldProps`). `ID` типово дорівнює `Name`. `Bind` звʼязує значення із сигналом Datastar замість `Value`.
