@@ -10,7 +10,7 @@
 
 ruta gives each interface pattern one component, with accessibility enforced in code, tokens for every visual decision, and a small runtime that leans on the platform: native `<dialog>`, `popover`, invoker commands, `light-dark()`.
 
-[Getting started](docs/guides/getting-started.md) · [Components](#components) · [Screenshots](#screenshots) · [API reference](https://pkg.go.dev/github.com/infoma-tech/ruta) · [Releases](https://github.com/infoma-tech/ruta/releases)
+**[Live demo](https://ruta.infoma.tech)** · [Getting started](docs/guides/getting-started.md) · [Components](#components) · [Screenshots](#screenshots) · [API reference](https://pkg.go.dev/github.com/infoma-tech/ruta) · [Releases](https://github.com/infoma-tech/ruta/releases)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
@@ -48,7 +48,7 @@ ruta gives each interface pattern one component, with accessibility enforced in 
 
 ## Screenshots
 
-Every screenshot comes from the showcase (`make screenshots`) and follows your GitHub theme.
+Every screenshot comes from the showcase (`make screenshots`) and follows your GitHub theme. Try the components yourself in the [live demo](https://ruta.infoma.tech): switch theme, brand and language in the top bar.
 
 | Forms | Pickers |
 | --- | --- |
@@ -119,7 +119,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 
 - **`ruta docs`** prints the usage pages above in your language, for people and coding agents.
 - **`ruta lint`** finds raw markup in your templates that a ruta component replaces (`<dialog>`, `<select>`, `<input>`, `<table>`, `confirm()`) and inline styles.
-- **`showcase`** serves every component with its variants, in both themes and both locales; `make screenshots` turns it into the images in this README.
+- **`showcase`** ([live demo](https://ruta.infoma.tech)) serves every component with its variants, in both themes and both locales; `make screenshots` turns it into the images in this README.
 - **Package `ds`** builds Datastar v1 attributes (`ds.On`, `ds.Bind`, `ds.Signals`, …) as typed `templ.Attributes`.
 
 ## Guides
