@@ -12,8 +12,8 @@ type PhoneFormat struct {
 	// inserted as typed ("00 000 00 00").
 	Mask string
 	// Trunk is the national prefix people type out of habit ("0" in
-	// "050…"); a national number never starts with it, so a leading Trunk
-	// is always dropped.
+	// "050…"); in a number written without the country code a leading
+	// Trunk is dropped, even while it is being typed.
 	Trunk string
 	// Example is a sample number shown as the placeholder ("50 123 45 67");
 	// defaults to Mask.
@@ -38,10 +38,10 @@ func (f PhoneFormat) national(raw string) string {
 	d := onlyDigits(raw)
 	n := f.Digits()
 	if cc := onlyDigits(f.Prefix); len(d) > n && strings.HasPrefix(d, cc) {
-		d = d[len(cc):]
+		return d[len(cc):]
 	}
 	if f.Trunk != "" && strings.HasPrefix(d, f.Trunk) {
-		d = d[len(f.Trunk):]
+		return d[len(f.Trunk):]
 	}
 	return d
 }
