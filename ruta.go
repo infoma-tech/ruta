@@ -65,6 +65,8 @@ const (
 	InputDateTimeLocal InputType = "datetime-local"
 	InputTime          InputType = "time"
 	InputURL           InputType = "url"
+	// InputMonth picks a year and month ("2026-12"): billing periods.
+	InputMonth InputType = "month"
 	// InputColor is a native color picker shown as a swatch; Value is a
 	// hex color ("#2563eb").
 	InputColor InputType = "color"

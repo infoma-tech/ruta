@@ -1,7 +1,7 @@
 ---
 title: Form fields
 category: Forms
-covers: Input, PhoneInput, TextArea, Select, RadioGroup, Checkbox, CheckboxGroup, Switch
+covers: Input, PhoneInput, CopyField, FileInput, TextArea, Select, RadioGroup, Checkbox, CheckboxGroup, Switch
 summary: Labelled fields with hint and error, wired for accessibility.
 ---
 ## Use
@@ -21,6 +21,8 @@ Every field takes `Name`, `Label`, `Hint`, `Error`, `Required`, `Disabled` (`Fie
 - Set `Autocomplete` and `Inputmode` for phone, email, one-time codes and addresses, so phones show the right keyboard and browsers can fill the field.
 - Put format rules in `Hint`, not in the placeholder: a placeholder disappears as soon as the user types.
 - Return server validation messages in `Error`.
+- Show a token, URL or secret the user must take away in a `CopyField`: one button copies it, and it falls back to selecting the text.
+- Pick files with `FileInput`; in a message composer use `Variant: ruta.FileButton`, a quiet button with a paperclip.
 - In a table row whose column header says what a `Switch` toggles, set `LabelHidden`: the label stays for screen readers.
 
 ## Don't

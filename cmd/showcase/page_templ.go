@@ -3028,6 +3028,20 @@ func pickers(vm pageVM) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
+					templ_7745c5c3_Err = ruta.CopyField(ruta.CopyFieldProps{
+						FieldProps: ruta.FieldProps{ID: "api-token", Label: vm.tr("API token", "Токен API"), Hint: vm.tr("Shown once. Store it in your secrets manager.", "Показується один раз. Збережіть його в менеджері секретів.")},
+						Value:      "rt_live_7f3a9c2e41b8d6",
+					}).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					templ_7745c5c3_Err = ruta.FileInput(ruta.FileInputProps{
+						FieldProps: ruta.FieldProps{Name: "statement", Label: vm.tr("Bank statement", "Банківська виписка"), Hint: "CSV"},
+						Accept:     ".csv,text/csv",
+					}).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
 					templ_7745c5c3_Err = ruta.DateRange(ruta.DateRangeProps{
 						Label:     vm.tr("Period", "Період"),
 						FromName:  "from",

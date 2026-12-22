@@ -29,6 +29,8 @@ type Locale struct {
 	Breadcrumbs         string
 	ShowPassword        string
 	HidePassword        string
+	// Copy, Copied and CopyFailed label the CopyField button and its result.
+	Copy, Copied, CopyFailed string
 	PickEmoji           string
 	// PhoneIncomplete asks for the rest of a phone number:
 	// "Enter all 9 digits after +380".
@@ -80,6 +82,9 @@ var English = Locale{
 	Breadcrumbs:         "Breadcrumbs",
 	ShowPassword:        "Show password",
 	HidePassword:        "Hide password",
+	Copy:                "Copy",
+	Copied:              "Copied",
+	CopyFailed:          "Copy failed — select and copy by hand",
 	PickEmoji:           "Choose an emoji",
 	PhoneIncomplete: func(digits int, prefix string) string {
 		return "Enter all " + strconv.Itoa(digits) + " digits after " + prefix
@@ -131,6 +136,9 @@ var Ukrainian = Locale{
 	Breadcrumbs:         "Навігаційний ланцюжок",
 	ShowPassword:        "Показати пароль",
 	HidePassword:        "Сховати пароль",
+	Copy:                "Скопіювати",
+	Copied:              "Скопійовано",
+	CopyFailed:          "Не вдалося — виділіть і скопіюйте вручну",
 	PickEmoji:           "Обрати емоджі",
 	PhoneIncomplete: func(digits int, prefix string) string {
 		return "Введіть усі " + strconv.Itoa(digits) + " " + ukPlural(digits, "цифру", "цифри", "цифр") + " після " + prefix

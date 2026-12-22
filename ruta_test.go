@@ -48,6 +48,8 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 		"RadioGroup":    ruta.RadioGroup(ruta.RadioGroupProps{Name: "q", Options: []ruta.RadioOption{{Value: "a", Label: "A"}}}),
 		"PhoneInput":    ruta.PhoneInput(ruta.PhoneInputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Phone"}}),
 		"EmojiInput":    ruta.EmojiInput(ruta.EmojiInputProps{InputProps: ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Icon"}}}),
+		"CopyField":     ruta.CopyField(ruta.CopyFieldProps{FieldProps: ruta.FieldProps{Label: "Token"}, Value: "abc"}),
+		"FileInput":     ruta.FileInput(ruta.FileInputProps{FieldProps: ruta.FieldProps{Name: "f"}}),
 		"DateRange":     ruta.DateRange(ruta.DateRangeProps{Label: "Period", FromName: "from"}),
 		"Hint":          ruta.Hint(ruta.HintProps{Title: "How it works"}),
 		"SectionLayout": ruta.SectionLayout(ruta.SectionLayoutProps{}),

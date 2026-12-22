@@ -450,7 +450,9 @@ type RadioOption struct {
 	Label       string
 	Description string
 	// Leading goes before the label: a color swatch, an icon.
-	Leading  templ.Component
+	Leading templ.Component
+	// Trailing goes at the end of the option: an amount, a count.
+	Trailing templ.Component
 	Disabled bool
 	// Attrs go on the option's <input>.
 	Attrs templ.Attributes
@@ -524,6 +526,11 @@ templ RadioGroup(p RadioGroupProps) {
 								<span class="r-check-desc">{ o.Description }</span>
 							}
 						</span>
+						if o.Trailing != nil {
+							<span class="r-radio-trailing">
+								@o.Trailing
+							</span>
+						}
 					</label>
 				}
 			</div>
@@ -593,4 +600,107 @@ templ FormGrid() {
 	<div class="r-form-grid">
 		{ children... }
 	</div>
+}
+
+// CopyFieldProps configures CopyField.
+type CopyFieldProps struct {
+	// FieldProps: Label and ID (or Name) are required.
+	FieldProps
+	// Value is the text to copy: a token, a URL, a secret.
+	Value string
+	// Attrs go on the read-only <input>.
+	Attrs templ.Attributes
+}
+
+// CopyField shows a read-only value with a button that copies it. The
+// button says Copied for a moment; if the clipboard is blocked it selects
+// the text and says how to copy by hand.
+templ CopyField(p CopyFieldProps) {
+	if p.Label == "" || p.id() == "" {
+		@missing("CopyField", "Label and ID", "the copy button needs the field it copies, and the field a name")
+	} else {
+		@fieldShell(p.FieldProps) {
+			<div class="r-copy">
+				<input
+					class="r-input r-copy-input"
+					id={ p.id() }
+					type="text"
+					value={ p.Value }
+					readonly
+					spellcheck="false"
+					if p.describedBy() != "" {
+						aria-describedby={ p.describedBy() }
+					}
+					{ p.Attrs... }
+				/>
+				<button type="button" class="r-btn" data-ruta-copy={ p.id() } data-label-copied={ LocaleFrom(ctx).Copied } data-label-failed={ LocaleFrom(ctx).CopyFailed }>
+					@Icon(IconCopy)
+					<span>{ LocaleFrom(ctx).Copy }</span>
+				</button>
+			</div>
+		}
+	}
+}
+
+// FileVariant is the look of a FileInput. The zero value is FileField.
+type FileVariant string
+
+// File input looks.
+const (
+	// FileField is a labelled field with the browser's file picker.
+	FileField FileVariant = ""
+	// FileButton is a quiet button with a paperclip that opens the picker,
+	// for a composer row; Label is its text.
+	FileButton FileVariant = "button"
+)
+
+// FileInputProps configures FileInput.
+type FileInputProps struct {
+	FieldProps
+	// Accept lists types the picker offers (".csv,text/csv", "image/*").
+	Accept   string
+	Multiple bool
+	Variant  FileVariant
+	// Attrs go on the <input type="file">.
+	Attrs templ.Attributes
+}
+
+// FileInput picks files to upload.
+templ FileInput(p FileInputProps) {
+	if p.Label == "" {
+		@missing("FileInput", "Label", "a file picker without a label has no accessible name")
+	} else if p.Variant == FileButton {
+		<label class="r-btn r-btn-ghost r-file-btn">
+			@Icon(IconPaperclip)
+			<span>{ p.Label }</span>
+			@fileInput(p, "r-sr-only")
+		</label>
+	} else {
+		@fieldShell(p.FieldProps) {
+			@fileInput(p, "r-file")
+		}
+	}
+}
+
+templ fileInput(p FileInputProps, class string) {
+	<input
+		type="file"
+		class={ class }
+		if p.id() != "" {
+			id={ p.id() }
+		}
+		if p.Name != "" {
+			name={ p.Name }
+		}
+		if p.Accept != "" {
+			accept={ p.Accept }
+		}
+		multiple?={ p.Multiple }
+		required?={ p.Required }
+		disabled?={ p.Disabled }
+		if p.describedBy() != "" {
+			aria-describedby={ p.describedBy() }
+		}
+		{ p.Attrs... }
+	/>
 }

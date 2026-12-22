@@ -1,7 +1,7 @@
 ---
 title: Поля форми
 category: Forms
-covers: Input, PhoneInput, TextArea, Select, RadioGroup, Checkbox, CheckboxGroup, Switch
+covers: Input, PhoneInput, CopyField, FileInput, TextArea, Select, RadioGroup, Checkbox, CheckboxGroup, Switch
 summary: Поля з підписом, підказкою й помилкою, підготовані для доступності.
 ---
 ## Коли
@@ -21,6 +21,8 @@ summary: Поля з підписом, підказкою й помилкою, �
 - Задавайте `Autocomplete` і `Inputmode` для телефону, email, одноразових кодів і адрес: телефон покаже потрібну клавіатуру, а браузер зможе заповнити поле.
 - Правила формату — в `Hint`, а не в placeholder: placeholder зникає, щойно людина почала вводити.
 - Помилки валідації із сервера — в `Error`.
+- Токен, адресу чи секрет, які людина має забрати, показуйте в `CopyField`: одна кнопка копіює, а якщо буфер заблоковано — текст виділяється.
+- Файли вибирайте через `FileInput`; у рядку повідомлення — `Variant: ruta.FileButton`, тиха кнопка зі скріпкою.
 - У рядку таблиці, де заголовок колонки вже каже, що вмикає `Switch`, задайте `LabelHidden`: підпис лишиться для читачів екрана.
 
 ## Ні
