@@ -1,6 +1,8 @@
 package main
 
 import (
+	"net/url"
+
 	"github.com/infoma-tech/ruta"
 	"github.com/infoma-tech/ruta/ds"
 )
@@ -23,11 +25,13 @@ func (vm pageVM) tr(en, uk string) string {
 
 func (vm pageVM) link(key, value string) string {
 	q := map[string]string{"lang": vm.Lang, "brand": vm.Brand, "tab": vm.Tab}
-	q[key] = value
+	if key != "" {
+		q[key] = value
+	}
 	out := "/?"
 	for _, k := range []string{"lang", "brand", "tab"} {
 		if q[k] != "" && q[k] != "en" {
-			out += k + "=" + q[k] + "&"
+			out += k + "=" + url.QueryEscape(q[k]) + "&"
 		}
 	}
 	return out
