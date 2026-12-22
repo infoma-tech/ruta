@@ -136,10 +136,11 @@
 	.r-radio:disabled { opacity: .5; cursor: not-allowed; }
 	.r-radio-leading { display: inline-flex; flex: none; }
 
-	/* Segmented and tiles: the option is the control; the native radio stays
-	   in place (focus, keyboard, form) but is invisible. */
+	/* Segmented and tiles: the option is the control. The native radio stays
+	   (focus, keyboard, form) but is invisible and tiny; a click on the
+	   option reaches it through the label. */
 	:is(.r-radio-segmented, .r-radio-tiles) .r-radio-option { position: relative; align-items: center; justify-content: center; text-align: center; }
-	:is(.r-radio-segmented, .r-radio-tiles) .r-radio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+	:is(.r-radio-segmented, .r-radio-tiles) .r-radio { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 	:is(.r-radio-segmented, .r-radio-tiles) .r-radio-option:has(.r-radio:focus-visible) { outline: 2px solid var(--r-focus); outline-offset: 2px; }
 	:is(.r-radio-segmented, .r-radio-tiles) .r-radio-option:has(.r-radio:disabled) { opacity: .5; cursor: not-allowed; }
 
