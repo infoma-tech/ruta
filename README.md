@@ -4,6 +4,11 @@ A design system for server-rendered Go applications built with [templ](https://t
 
 ruta gives each interface pattern one component, with accessibility enforced in code, tokens for every visual decision, and a small runtime that leans on the platform: native `<dialog>`, `popover`, invoker commands, `light-dark()`. No build step and no Node in your application: `go get` and render.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
+  <img src="docs/images/overview-light.png" alt="The ruta showcase: app shell with side navigation, page heading, buttons and callouts">
+</picture>
+
 ```templ
 @ruta.PageHead(ruta.PageHeadProps{Title: "Tariffs", Actions: addTariff()})
 @ruta.Card(ruta.CardProps{Flush: true}) {
@@ -23,6 +28,18 @@ ruta gives each interface pattern one component, with accessibility enforced in 
 - **Modular, low-specificity CSS.** One file per component group, each in a `@layer ruta.*` cascade layer and using `@scope` where it styles descendants. Your unlayered CSS always wins. Load the bundle or only the modules you need.
 - **Small, safe runtime.** Typed ES modules (checked with `tsc --checkJs --strict`), no globals, no HTML sinks, same-origin navigation only, CSP-friendly. Version-pinned imports, cached as immutable.
 - **Docs for people and agents.** `ruta docs` prints short usage pages in your language; `ruta lint` keeps raw markup out of your templates.
+
+## Screenshots
+
+Every screenshot comes from the showcase (`make screenshots`) and follows your GitHub theme.
+
+| Forms | Pickers |
+| --- | --- |
+| <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/forms-dark.png">   <img src="docs/images/forms-light.png" alt="Form fields with hint, error, password reveal, checkbox and switch"> </picture> | <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/pickers-dark.png">   <img src="docs/images/pickers-light.png" alt="Combobox open with filtered options, and a date range"> </picture> |
+| **Dialog** | **Command palette** |
+| <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dialog-dark.png">   <img src="docs/images/dialog-light.png" alt="Modal dialog with a form"> </picture> | <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/command-palette-dark.png">   <img src="docs/images/command-palette-light.png" alt="Command palette filtering actions"> </picture> |
+| **Tables** | **Feedback** |
+| <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/tables-dark.png">   <img src="docs/images/tables-light.png" alt="Table with filter, statuses, amounts and pagination"> </picture> | <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/feedback-dark.png">   <img src="docs/images/feedback-light.png" alt="Callouts in four tones and an empty state"> </picture> |
 
 ## Components
 
@@ -85,7 +102,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 
 - **`ruta docs`** prints the usage pages above in your language, for people and coding agents.
 - **`ruta lint`** finds raw markup in your templates that a ruta component replaces (`<dialog>`, `<select>`, `<input>`, `<table>`, `confirm()`) and inline styles.
-- **`showcase`** serves every component with its variants, in both themes and both locales.
+- **`showcase`** serves every component with its variants, in both themes and both locales; `make screenshots` turns it into the images in this README.
 - **Package `ds`** builds Datastar v1 attributes (`ds.On`, `ds.Bind`, `ds.Signals`, …) as typed `templ.Attributes`.
 
 ## Guides
