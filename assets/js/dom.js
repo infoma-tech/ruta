@@ -67,6 +67,17 @@ export function sameOriginURL(href) {
   }
 }
 
+/** Cancelable event sent before ruta navigates (detail.url): an app that swaps
+ * pages itself calls preventDefault() and loads the page its own way. */
+export const NAVIGATE_EVENT = 'ruta:navigate';
+
+/** Navigate to a same-origin URL unless a ruta:navigate listener takes over.
+ * @param {URL} url */
+export function navigate(url) {
+  const go = new CustomEvent(NAVIGATE_EVENT, { detail: { url: url.href }, cancelable: true });
+  if (document.dispatchEvent(go)) location.assign(url);
+}
+
 /** localStorage that never throws (private modes, blocked storage). */
 export const store = {
   /** @param {string} key */

@@ -2,12 +2,12 @@
 // command.js — CommandPalette: Ctrl+K / ⌘K toggles it, typing filters,
 // arrows move, Enter runs. A command with data-href navigates (same origin
 // only); any other command is clicked, so its own handlers run.
-import { onElement, sameOriginURL } from './dom.js';
+import { navigate, onElement, sameOriginURL } from './dom.js';
 import { activeOption, fold, moveActive, setActive, visibleOptions } from './listbox.js';
 
 /** Cancelable event before a command navigates: detail is { url }. An app
  * with its own router calls preventDefault() and swaps the page itself. */
-export const NAVIGATE_EVENT = 'ruta:navigate';
+export { NAVIGATE_EVENT } from './dom.js';
 
 const apple = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
@@ -38,8 +38,7 @@ function setup(dialog) {
     dialog.close();
     const url = item.dataset.href ? sameOriginURL(item.dataset.href) : null;
     if (!url) return;
-    const go = new CustomEvent(NAVIGATE_EVENT, { detail: { url: url.href }, cancelable: true });
-    if (document.dispatchEvent(go)) location.assign(url);
+    navigate(url);
   };
 
   input.addEventListener('input', filter);

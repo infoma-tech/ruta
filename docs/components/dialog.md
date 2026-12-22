@@ -14,6 +14,8 @@ A focused task that should not leave the page: a short form, details over a list
 
 `Dismiss` sets light dismiss: `DismissAny` (Esc or click outside, default) for viewing, `DismissRequest` (Esc only) for forms, so a stray click does not lose input. Close buttons use `ruta.CloseDialog(id)`.
 
+Closing a route dialog navigates to `CloseHref` through the cancelable `ruta:navigate` event, so an app that swaps pages itself can load it its own way.
+
 ## Don't
 
 - Don't build modals from a `div` with `data-show`: you lose focus containment, inert background and Esc.
