@@ -5,6 +5,12 @@
 import { onElement, sameOriginURL } from './dom.js';
 import { activeOption, fold, moveActive, setActive, visibleOptions } from './listbox.js';
 
+/** Cancelable event before a command navigates: detail is { url }. An app
+ * with its own router calls preventDefault() and swaps the page itself. */
+export const NAVIGATE_EVENT = 'ruta:navigate';
+
+const apple = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+
 /** @param {HTMLDialogElement} dialog */
 function setup(dialog) {
   const input = dialog.querySelector('.r-command-input');
@@ -31,7 +37,9 @@ function setup(dialog) {
   const run = (item) => {
     dialog.close();
     const url = item.dataset.href ? sameOriginURL(item.dataset.href) : null;
-    if (url) location.assign(url);
+    if (!url) return;
+    const go = new CustomEvent(NAVIGATE_EVENT, { detail: { url: url.href }, cancelable: true });
+    if (document.dispatchEvent(go)) location.assign(url);
   };
 
   input.addEventListener('input', filter);
@@ -58,6 +66,8 @@ function setup(dialog) {
 }
 
 export function init() {
+  // The shortcut is ⌘K on Apple keyboards and Ctrl K elsewhere.
+  if (apple) onElement('[data-ruta-shortcut-ctrl]', (kbd) => { kbd.textContent = (kbd.textContent || '').replace(/^Ctrl\s*/, '⌘'); });
   onElement('dialog[data-ruta-command]', (el) => { if (el instanceof HTMLDialogElement) setup(el); });
   document.addEventListener('keydown', (e) => {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== 'k') return;

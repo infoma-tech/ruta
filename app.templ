@@ -264,7 +264,7 @@ templ CommandTrigger(id string) {
 	<button type="button" class="r-command-trigger" { OpenDialog(or(id, "ruta-command"))... }>
 		@Icon(IconSearch)
 		<span class="r-command-trigger-text">{ LocaleFrom(ctx).Search }…</span>
-		<kbd class="r-kbd">Ctrl K</kbd>
+		<kbd class="r-kbd" data-ruta-shortcut-ctrl>Ctrl K</kbd>
 	</button>
 }
 
