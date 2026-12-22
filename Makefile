@@ -26,3 +26,4 @@ screenshots:
 	/tmp/ruta-showcase -addr localhost:7339 & pid=$$!; trap 'kill $$pid' EXIT; \
 	for i in $$(seq 1 50); do curl -sf localhost:7339 >/dev/null && break; sleep 0.1; done; \
 	SHOWCASE_URL=http://localhost:7339 bun tools/screenshots/shoot.mjs
+	bun tools/screenshots/social.mjs

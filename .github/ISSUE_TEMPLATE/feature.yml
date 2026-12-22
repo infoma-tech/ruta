@@ -1,0 +1,16 @@
+name: Component or feature request
+description: Propose a new component, prop or tool.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need to build?
+      description: Describe the interface pattern and the screen it belongs to.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today?
+      description: Raw markup, another library, a workaround.
