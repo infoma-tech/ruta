@@ -84,7 +84,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 | Component | What it does |
 | --- | --- |
 | [Input, TextArea, Select, Checkbox, Switch](docs/components/forms.md) | Labelled fields with hint and error, wired for accessibility. Password fields can reveal their value; `Select` is a native `<select>` styled with `appearance: base-select` where supported. |
-| [Combobox, TagsInput, DateRange](docs/components/picker.md) | Type-to-filter combobox (local options or server search, bindable to a signal), tag input with suggestions, and a paired date range on native date fields. |
+| [Combobox, TagsInput, DateRange](docs/components/picker.md) | Type-to-filter combobox (local options or server search, bindable to a signal), tag input with suggestions (tokens or comma-safe phrases), and a paired date range on native date fields. |
 | [FormGrid, FormActions](docs/components/form-layout.md) | Field grid with a readable width, and one place for form actions. |
 | [FilterBar](docs/components/filter-bar.md) | Search and filters above a list, with the state in the URL; applies as the user types, keeps focus after the reload and leaves empty fields out of the URL. |
 

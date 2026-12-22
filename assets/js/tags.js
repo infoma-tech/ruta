@@ -1,5 +1,6 @@
 // @ts-check
-// tags.js — TagsInput: add values on Enter, comma, paste and blur; remove
+// tags.js — TagsInput: add values on Enter, comma (unless data-split=lines),
+// paste and blur; remove
 // with the × button or Backspace in the empty field.
 import { onElement } from './dom.js';
 
@@ -28,6 +29,9 @@ function setup(root) {
   if (!list || !(input instanceof HTMLInputElement)) return;
   const name = root.dataset.name || '';
   const removeLabel = root.dataset.removeLabel || 'Remove';
+  // data-split="lines": values are phrases and may contain commas.
+  const lines = root.dataset.split === 'lines';
+  const separators = lines ? /\n/ : /[,;\n]/;
 
   const values = () => [...list.querySelectorAll('input[type=hidden]')].map((i) => i instanceof HTMLInputElement ? i.value : '');
   const changed = () => root.dispatchEvent(new Event('change', { bubbles: true }));
@@ -35,7 +39,7 @@ function setup(root) {
   /** @param {string} text */
   const add = (text) => {
     let added = false;
-    for (const raw of text.split(/[,;\n]/)) {
+    for (const raw of text.split(separators)) {
       const v = raw.trim();
       if (!v || values().includes(v)) continue;
       const li = document.createElement('li');
@@ -66,7 +70,8 @@ function setup(root) {
   };
 
   input.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ',') && !e.isComposing) {
+    const ends = e.key === 'Enter' || (e.key === ',' && !lines);
+    if (ends && !e.isComposing) {
       if (commit() || e.key === ',') e.preventDefault();
     } else if (e.key === 'Backspace' && input.value === '') {
       const last = list.lastElementChild;
@@ -79,7 +84,7 @@ function setup(root) {
   });
   input.addEventListener('paste', (e) => {
     const text = e.clipboardData?.getData('text') || '';
-    if (!/[,;\n]/.test(text)) return;
+    if (!separators.test(text)) return;
     e.preventDefault();
     add(input.value + text);
     input.value = '';

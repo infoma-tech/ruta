@@ -101,7 +101,19 @@ type TagsInputProps struct {
 	Placeholder string
 	// Suggestions offers known values while typing (a native datalist).
 	Suggestions []string
+	// Split says what ends a value: TagSplitPunctuation (the default: Enter,
+	// comma, semicolon, new line) for short tokens, TagSplitLines (Enter and
+	// new line only) for phrases that may contain commas, such as answer options.
+	Split TagSplit
 }
+
+// TagSplit says which keys and characters end a TagsInput value.
+type TagSplit string
+
+const (
+	TagSplitPunctuation TagSplit = ""
+	TagSplitLines       TagSplit = "lines"
+)
 
 // TagsInput collects several short values: tags, e-mails, plate numbers.
 // Enter, a comma or leaving the field adds the typed value; Backspace in the
@@ -112,7 +124,15 @@ templ TagsInput(p TagsInputProps) {
 		@missing("TagsInput", "Label", "a field without a label has no accessible name")
 	} else {
 		@fieldShell(p.FieldProps) {
-			<div class="r-tags" data-ruta-tags data-name={ p.Name } data-remove-label={ LocaleFrom(ctx).Remove }>
+			<div
+				class="r-tags"
+				data-ruta-tags
+				data-name={ p.Name }
+				data-remove-label={ LocaleFrom(ctx).Remove }
+				if p.Split != TagSplitPunctuation {
+					data-split={ string(p.Split) }
+				}
+			>
 				<ul class="r-tags-list" aria-label={ p.Label }>
 					for _, v := range p.Values {
 						<li class="r-tag">

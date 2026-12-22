@@ -243,3 +243,10 @@ func TestNotificationOpenActionPostsIDAndHref(t *testing.T) {
 	require.Contains(t, html, `name="href" value="/payments/1"`)
 	require.Contains(t, html, `id="ruta-notifications-list"`)
 }
+
+func TestTagsInputSplitLinesMarksTheField(t *testing.T) {
+	plain := render(t, context.Background(), ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "tags", Label: "Tags"}}))
+	require.NotContains(t, plain, "data-split")
+	lines := render(t, context.Background(), ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "options", Label: "Options"}, Split: ruta.TagSplitLines}))
+	require.Contains(t, lines, `data-split="lines"`)
+}
