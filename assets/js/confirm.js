@@ -1,6 +1,7 @@
 // @ts-check
-// confirm.js — ConfirmButton: ask in the shared #ruta-confirm dialog, then
-// submit. Text goes in with textContent only.
+// confirm.js — ask in the shared #ruta-confirm dialog before an action:
+// a ConfirmButton click, a form submit (Confirm.FormAttrs) or turning a switch
+// off (Confirm.OffAttrs). Text goes in with textContent only.
 import { targetOf } from './dom.js';
 
 /** @returns {{ host: HTMLDialogElement, question: Element, ok: HTMLButtonElement, cancel: HTMLButtonElement } | null} */
@@ -14,38 +15,102 @@ function parts() {
   return { host, question, ok, cancel };
 }
 
+/** @type {WeakMap<HTMLButtonElement, string>} */
+const defaultCancel = new WeakMap();
+
+/**
+ * Ask the question and call done with the answer. Returns false when the page
+ * has no ConfirmHost, so the caller lets the action through.
+ * @param {{ question?: string, label?: string, cancel?: string, tone?: string }} q
+ * @param {(confirmed: boolean) => void} done
+ */
+function ask(q, done) {
+  const p = parts();
+  if (!p) return false;
+  if (!defaultCancel.has(p.cancel)) defaultCancel.set(p.cancel, p.cancel.textContent ?? '');
+  p.question.textContent = q.question ?? '';
+  p.ok.textContent = q.label ?? '';
+  p.cancel.textContent = q.cancel || defaultCancel.get(p.cancel) || '';
+  const danger = q.tone === 'danger';
+  p.ok.classList.toggle('r-btn-danger', danger);
+  p.ok.classList.toggle('r-btn-primary', !danger);
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  let answered = false;
+  /** @param {boolean} confirmed */
+  const finish = (confirmed) => {
+    if (answered) return;
+    answered = true;
+    controller.abort();
+    if (p.host.open) p.host.close();
+    done(confirmed);
+  };
+  p.ok.addEventListener('click', () => finish(true), { signal });
+  p.cancel.addEventListener('click', () => finish(false), { signal });
+  p.host.addEventListener('close', () => finish(false), { signal });
+  p.host.showModal();
+  p.cancel.focus();
+  return true;
+}
+
+/** @param {DOMStringMap} d @param {string} key */
+const question = (d, key) => ({
+  question: d[key],
+  label: d[key + 'Label'],
+  cancel: d[key + 'Cancel'],
+  tone: d[key + 'Tone'],
+});
+
 export function init() {
   document.addEventListener('click', (e) => {
     const btn = targetOf(e)?.closest('[data-ruta-confirm]');
     if (!(btn instanceof HTMLButtonElement) || btn.dataset.rutaConfirmed) return;
-    const p = parts();
-    if (!p) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    p.question.textContent = btn.dataset.rutaConfirm ?? '';
-    p.ok.textContent = btn.dataset.rutaConfirmLabel ?? '';
-    if (btn.dataset.rutaConfirmCancel) p.cancel.textContent = btn.dataset.rutaConfirmCancel;
-    const danger = btn.dataset.rutaConfirmTone === 'danger';
-    p.ok.classList.toggle('r-btn-danger', danger);
-    p.ok.classList.toggle('r-btn-primary', !danger);
-
-    const controller = new AbortController();
-    /** @param {boolean} confirmed */
-    const finish = (confirmed) => {
-      controller.abort();
-      p.host.close();
+    const asked = ask(question(btn.dataset, 'rutaConfirm'), (confirmed) => {
       if (!confirmed) return;
       btn.dataset.rutaConfirmed = '1';
       if (btn.form && btn.type === 'submit') btn.form.requestSubmit(btn);
       else btn.click();
       delete btn.dataset.rutaConfirmed;
-    };
-    const { signal } = controller;
-    p.ok.addEventListener('click', () => finish(true), { signal });
-    p.cancel.addEventListener('click', () => finish(false), { signal });
-    p.host.addEventListener('close', () => controller.abort(), { signal });
-    p.host.showModal();
-    p.cancel.focus();
+    });
+    if (!asked) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+
+  // A form that asks before it submits, whichever button or key sent it. The
+  // submitter goes along, so its name and value stay part of the form data.
+  document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement) || !form.dataset.rutaConfirm) return;
+    if (form.dataset.rutaConfirmed) { delete form.dataset.rutaConfirmed; return; }
+    const submitter = e instanceof SubmitEvent && e.submitter?.closest('form') === form ? e.submitter : null;
+    if (submitter?.hasAttribute('data-ruta-confirm')) return;
+    const asked = ask(question(form.dataset, 'rutaConfirm'), (confirmed) => {
+      if (!confirmed) return;
+      form.dataset.rutaConfirmed = '1';
+      form.requestSubmit(submitter instanceof HTMLButtonElement || submitter instanceof HTMLInputElement ? submitter : null);
+    });
+    if (!asked) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+
+  // A switch or checkbox that asks before it is turned off. Until the answer
+  // it stays on; on Confirm it turns off and the change event goes out again.
+  document.addEventListener('change', (e) => {
+    const box = e.target;
+    if (!(box instanceof HTMLInputElement) || !box.dataset.rutaConfirmOff || box.checked) return;
+    if (box.dataset.rutaConfirmed) { delete box.dataset.rutaConfirmed; return; }
+    const asked = ask(question(box.dataset, 'rutaConfirmOff'), (confirmed) => {
+      if (!confirmed) return;
+      box.checked = false;
+      box.dataset.rutaConfirmed = '1';
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+      box.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    if (!asked) return;
+    box.checked = true;
+    e.stopImmediatePropagation();
   }, true);
 }

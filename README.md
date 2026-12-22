@@ -77,7 +77,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 | Component | What it does |
 | --- | --- |
 | [Button, IconButton, ToggleButton](docs/components/button.md) | Runs an action; with `Href`, navigates while looking like a button. Icon buttons require a label; toggle buttons expose `aria-pressed`. |
-| [ConfirmButton, ConfirmHost](docs/components/confirm-button.md) | Submits its form only after the user confirms in a dialog that names the action. |
+| [ConfirmButton, ConfirmHost](docs/components/confirm-button.md) | Submits its form only after the user confirms in a dialog that names the action; `Confirm` does the same for a whole form or for turning a switch off. |
 
 ### Forms
 
