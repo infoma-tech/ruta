@@ -11,11 +11,16 @@ function initTable(table) {
   for (const tr of table.querySelectorAll(':scope > * > tr')) {
     tr.setAttribute('role', 'row');
     const inHead = tr.parentElement?.tagName === 'THEAD';
-    [...tr.children].forEach((cell, i) => {
+    // Columns are counted with colspan; a cell that spans several columns
+    // (an empty state, a total) has no single header, so no label.
+    let col = 0;
+    for (const cell of tr.children) {
       const th = cell.tagName === 'TH';
       cell.setAttribute('role', inHead ? 'columnheader' : th ? 'rowheader' : 'cell');
-      if (!inHead && !cell.hasAttribute('data-label')) cell.setAttribute('data-label', labels[i] ?? '');
-    });
+      const span = cell instanceof HTMLTableCellElement ? cell.colSpan : 1;
+      if (!inHead && !cell.hasAttribute('data-label')) cell.setAttribute('data-label', span === 1 ? labels[col] ?? '' : '');
+      col += span;
+    }
   }
 }
 
