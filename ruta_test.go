@@ -147,6 +147,17 @@ func TestComboboxShowsSelectedLabelAndSubmitsValue(t *testing.T) {
 	require.Contains(t, html, `data-value="a2" aria-selected="true"`)
 }
 
+func TestComboboxBoundFollowsSignal(t *testing.T) {
+	html := render(t, context.Background(), ruta.Combobox(ruta.ComboboxProps{
+		FieldProps: ruta.FieldProps{Name: "account", Label: "Account"},
+		Options:    []ruta.Option{{Value: "a1", Label: "Flat 1"}},
+		Bind:       "acc",
+	}))
+	require.Contains(t, html, `data-bind="acc"`)
+	require.Contains(t, html, `ruta-combobox-sync`)
+	require.Contains(t, html, `detail: $acc`)
+}
+
 func TestComboboxServerSearchQuotesURL(t *testing.T) {
 	html := render(t, context.Background(), ruta.Combobox(ruta.ComboboxProps{
 		FieldProps: ruta.FieldProps{Name: "account", Label: "Account"},
