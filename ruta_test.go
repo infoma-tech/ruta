@@ -44,6 +44,7 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 			FieldProps: ruta.FieldProps{Name: "q", Label: "Account"}, SearchURL: "/accounts",
 		}),
 		"TagsInput":     ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"CheckboxGroup": ruta.CheckboxGroup(ruta.CheckboxGroupProps{}),
 		"RadioGroup":    ruta.RadioGroup(ruta.RadioGroupProps{Name: "q", Options: []ruta.RadioOption{{Value: "a", Label: "A"}}}),
 		"PhoneInput":    ruta.PhoneInput(ruta.PhoneInputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Phone"}}),
 		"EmojiInput":    ruta.EmojiInput(ruta.EmojiInputProps{InputProps: ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Icon"}}}),
@@ -268,7 +269,7 @@ func TestEmojiInputOffersChoicesInAPopover(t *testing.T) {
 func TestRadioGroupChecksTheValueOrBinds(t *testing.T) {
 	opts := []ruta.RadioOption{{Value: "a", Label: "A"}, {Value: "b", Label: "B", Description: "Second"}}
 	html := render(t, context.Background(), ruta.RadioGroup(ruta.RadioGroupProps{Legend: "Pick", Name: "p", Options: opts, Value: "b", Variant: ruta.RadioTiles}))
-	require.Contains(t, html, `class="r-radio-group r-radio-tiles"`)
+	require.Contains(t, html, `class="r-choice-group r-radio-tiles"`)
 	require.Contains(t, html, `value="b" checked`)
 	require.NotContains(t, html, `value="a" checked`)
 	require.Contains(t, html, `<span class="r-check-desc">Second</span>`)
