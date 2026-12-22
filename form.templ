@@ -427,6 +427,116 @@ templ check(p CheckProps, kind checkKind, value string) {
 	}
 }
 
+// RadioVariant is how a RadioGroup lays out its options.
+type RadioVariant string
+
+const (
+	// RadioList stacks the options, each with an optional description.
+	RadioList RadioVariant = ""
+	// RadioSegmented joins two to four short options into one control
+	// (theme: system, light, dark).
+	RadioSegmented RadioVariant = "segmented"
+	// RadioTiles lays the options out as equal tiles, two per row on a phone:
+	// large touch targets for a short list of choices.
+	RadioTiles RadioVariant = "tiles"
+)
+
+// RadioOption is one choice of a RadioGroup.
+type RadioOption struct {
+	Value       string
+	Label       string
+	Description string
+	// Leading goes before the label: a color swatch, an icon.
+	Leading  templ.Component
+	Disabled bool
+	// Attrs go on the option's <input>.
+	Attrs templ.Attributes
+}
+
+// RadioGroupProps configures RadioGroup.
+type RadioGroupProps struct {
+	// Legend names the group. Required. LegendHidden keeps it for screen
+	// readers only.
+	Legend       string
+	LegendHidden bool
+	// Name is the submitted field. Required.
+	Name    string
+	Options []RadioOption
+	// Value is the checked option; Bind ties the choice to a Datastar
+	// signal instead.
+	Value    string
+	Bind     string
+	Variant  RadioVariant
+	Required bool
+	Hint     string
+	Error    string
+	// Attrs go on the <fieldset>.
+	Attrs templ.Attributes
+}
+
+// RadioGroup picks one of a few options that are all worth seeing at once.
+// For a long list use Select or Combobox.
+templ RadioGroup(p RadioGroupProps) {
+	if p.Legend == "" || p.Name == "" || len(p.Options) == 0 {
+		@missing("RadioGroup", "Legend, Name and Options", "a radio group needs a name, a field and choices")
+	} else {
+		<fieldset
+			class={ cls("r-radio-group", mod("r-radio-", string(p.Variant)), when(p.Error != "", "r-field-invalid")) }
+			if p.Hint != "" || p.Error != "" {
+				aria-describedby={ FieldProps{Name: p.Name, Hint: p.Hint, Error: p.Error}.describedBy() }
+			}
+			{ p.Attrs... }
+		>
+			<legend class={ cls("r-label", when(p.LegendHidden, "r-sr-only")) }>
+				{ p.Legend }
+				if p.Required {
+					<span class="r-req" aria-hidden="true">*</span>
+				}
+			</legend>
+			<div class="r-radio-options">
+				for _, o := range p.Options {
+					<label class="r-radio-option">
+						<input
+							type="radio"
+							class="r-radio"
+							name={ p.Name }
+							value={ o.Value }
+							if p.Bind != "" {
+								data-bind={ p.Bind }
+							} else {
+								checked?={ o.Value == p.Value }
+							}
+							required?={ p.Required }
+							disabled?={ o.Disabled }
+							{ o.Attrs... }
+						/>
+						if o.Leading != nil {
+							<span class="r-radio-leading" aria-hidden="true">
+								@o.Leading
+							</span>
+						}
+						<span class="r-check-text">
+							<span class="r-check-label">{ o.Label }</span>
+							if o.Description != "" {
+								<span class="r-check-desc">{ o.Description }</span>
+							}
+						</span>
+					</label>
+				}
+			</div>
+			if p.Hint != "" {
+				<p class="r-hint" id={ p.Name + "-hint" }>{ p.Hint }</p>
+			}
+			if p.Error != "" {
+				<p class="r-error" id={ p.Name + "-err" }>
+					@Icon(IconCircleX)
+					{ p.Error }
+				</p>
+			}
+		</fieldset>
+	}
+}
+
 // FormActionsProps configures FormActions.
 type FormActionsProps struct {
 	// Start holds actions on the leading side, such as Delete, kept away from Save.

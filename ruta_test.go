@@ -44,6 +44,7 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 			FieldProps: ruta.FieldProps{Name: "q", Label: "Account"}, SearchURL: "/accounts",
 		}),
 		"TagsInput":     ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"RadioGroup":    ruta.RadioGroup(ruta.RadioGroupProps{Name: "q", Options: []ruta.RadioOption{{Value: "a", Label: "A"}}}),
 		"PhoneInput":    ruta.PhoneInput(ruta.PhoneInputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Phone"}}),
 		"EmojiInput":    ruta.EmojiInput(ruta.EmojiInputProps{InputProps: ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Icon"}}}),
 		"DateRange":     ruta.DateRange(ruta.DateRangeProps{Label: "Period", FromName: "from"}),
@@ -262,4 +263,17 @@ func TestEmojiInputOffersChoicesInAPopover(t *testing.T) {
 	require.Contains(t, html, `id="icon-emoji" class="r-emoji-pop" popover`)
 	require.Contains(t, html, `data-value="🔧"`)
 	require.Contains(t, html, `data-bind="cIcon"`)
+}
+
+func TestRadioGroupChecksTheValueOrBinds(t *testing.T) {
+	opts := []ruta.RadioOption{{Value: "a", Label: "A"}, {Value: "b", Label: "B", Description: "Second"}}
+	html := render(t, context.Background(), ruta.RadioGroup(ruta.RadioGroupProps{Legend: "Pick", Name: "p", Options: opts, Value: "b", Variant: ruta.RadioTiles}))
+	require.Contains(t, html, `class="r-radio-group r-radio-tiles"`)
+	require.Contains(t, html, `value="b" checked`)
+	require.NotContains(t, html, `value="a" checked`)
+	require.Contains(t, html, `<span class="r-check-desc">Second</span>`)
+
+	html = render(t, context.Background(), ruta.RadioGroup(ruta.RadioGroupProps{Legend: "Pick", Name: "p", Options: opts, Value: "b", Bind: "pick"}))
+	require.Contains(t, html, `data-bind="pick"`)
+	require.NotContains(t, html, `checked`)
 }

@@ -1,7 +1,7 @@
 ---
 title: Form fields
 category: Forms
-covers: Input, PhoneInput, TextArea, Select, Checkbox, Switch
+covers: Input, PhoneInput, TextArea, Select, RadioGroup, Checkbox, Switch
 summary: Labelled fields with hint and error, wired for accessibility.
 ---
 ## Use
@@ -10,6 +10,7 @@ summary: Labelled fields with hint and error, wired for accessibility.
 - `PhoneInput` for a phone number: the country prefix (`Format: ruta.PhoneUkraine`) is fixed before the field, and typing groups the digits ("50 123 45 67"). Pasted or autofilled numbers in any form ("+380 50…", "050-…") are reduced to the national digits; an incomplete number shows an error after the person leaves the field and blocks the submit. The form sends the full number ("+380501234567"). Without script it sends the digits as typed, so normalise on the server with `Format.Normalize`. `Bind` ties it to a Datastar signal; a number the signal sets is grouped too. For a login, set `Autocomplete: ruta.AutocompleteUsername` so password managers pair it with the password.
 - `TextArea` for several lines; it grows with its content.
 - `Select` to pick one of a few known options. With `Placeholder` and `Required` the form cannot be sent without a choice.
+- `RadioGroup` picks one of a few options that are all worth seeing at once. `RadioList` (default) stacks them with optional descriptions; `RadioSegmented` joins two to four short options into one control (theme: system, light, dark); `RadioTiles` lays them out as equal tiles, two per row on a phone. `Leading` puts a swatch or an icon before an option's label. `Bind` ties the choice to a Datastar signal.
 - `Checkbox` for yes/no that is saved with the form; `Switch` for on/off settings. `UncheckedValue` submits a value while unchecked too.
 
 Every field takes `Name`, `Label`, `Hint`, `Error`, `Required`, `Disabled` (`FieldProps`). `ID` defaults to `Name`. `Bind` ties the value to a Datastar signal instead of `Value`.
@@ -29,6 +30,7 @@ Every field takes `Name`, `Label`, `Hint`, `Error`, `Required`, `Disabled` (`Fie
 ## Accessibility
 
 - Fields refuse to render without `Label`.
+- `RadioGroup` is a `fieldset` named by its `legend`; options are native radios, so arrow keys move the choice. Segmented and tile options keep the radio in place, invisible, and show its focus ring on the option.
 - `PhoneInput` reads the prefix to screen readers through `aria-describedby`, and its format error is tied to the field and marked `aria-invalid`.
 - `Hint` and `Error` are linked with `aria-describedby`; `Error` sets `aria-invalid`.
 - `Select` is a native select: on browsers with `appearance: base-select` it gets a styled picker, elsewhere the platform list. Keyboard and screen readers work everywhere.

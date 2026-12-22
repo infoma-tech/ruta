@@ -2990,6 +2990,30 @@ func pickers(vm pageVM) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
+					templ_7745c5c3_Err = ruta.RadioGroup(ruta.RadioGroupProps{
+						Legend: vm.tr("Theme", "Тема"), Name: "theme", Value: "system", Variant: ruta.RadioSegmented,
+						Options: []ruta.RadioOption{{Value: "system", Label: vm.tr("System", "Як у системі")}, {Value: "light", Label: vm.tr("Light", "Світла")}, {Value: "dark", Label: vm.tr("Dark", "Темна")}},
+					}).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					templ_7745c5c3_Err = ruta.RadioGroup(ruta.RadioGroupProps{
+						Legend: vm.tr("Who is coming", "Хто прийде"), Name: "visitor", Value: "guest", Variant: ruta.RadioTiles,
+						Options: []ruta.RadioOption{{Value: "guest", Label: vm.tr("Guest", "Гість")}, {Value: "delivery", Label: vm.tr("Delivery", "Доставка")}, {Value: "service", Label: vm.tr("Repair", "Майстер")}, {Value: "other", Label: vm.tr("Other", "Інше")}},
+					}).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					templ_7745c5c3_Err = ruta.RadioGroup(ruta.RadioGroupProps{
+						Legend: vm.tr("Access", "Доступ"), Name: "access", Value: "read",
+						Options: []ruta.RadioOption{
+							{Value: "read", Label: vm.tr("Read only", "Лише читання"), Description: vm.tr("Bills, charges, readings", "Рахунки, нарахування, показання")},
+							{Value: "write", Label: vm.tr("Read and act", "Читання і дії"), Description: vm.tr("Also submit readings and requests", "Ще й подання показань і заявок")},
+						},
+					}).Render(ctx, templ_7745c5c3_Buffer)
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
 					templ_7745c5c3_Err = ruta.PhoneInput(ruta.PhoneInputProps{
 						FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Required: true},
 						Format:     ruta.PhoneUkraine,
