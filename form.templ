@@ -58,7 +58,9 @@ type InputProps struct {
 	FieldProps
 	// Type is text (default), email, tel, number, password, search, date,
 	// datetime-local, time or url. Set Autocomplete and Inputmode with it so
-	// phones show the right keyboard and browsers can fill the field.
+	// phones show the right keyboard and browsers can fill the field. A
+	// search field shows a search icon and turns off autocomplete and
+	// spellcheck unless Autocomplete is set.
 	Type         string
 	Value        string
 	Placeholder  string
@@ -88,6 +90,13 @@ templ Input(p InputProps) {
 						@Icon("eye")
 					</button>
 				</div>
+			} else if p.Type == "search" {
+				<div class="r-search">
+					<span class="r-search-icon">
+						@Icon("search")
+					</span>
+					@input(p)
+				</div>
 			} else {
 				@input(p)
 			}
@@ -111,6 +120,11 @@ templ input(p InputProps) {
 		disabled?={ p.Disabled }
 		if p.Autocomplete != "" {
 			autocomplete={ p.Autocomplete }
+		}
+		else
+		if p.Type == "search" {
+			autocomplete="off"
+			spellcheck="false"
 		}
 		if p.Inputmode != "" {
 			inputmode={ p.Inputmode }

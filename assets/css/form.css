@@ -40,6 +40,12 @@
 		.r-select option:checked { font-weight: var(--r-weight-medium); }
 		.r-select option::checkmark { color: var(--r-brand); }
 	}
+	.r-search { position: relative; }
+	.r-search .r-input { padding-inline-start: calc(var(--r-space-3) + 1.5rem); }
+	.r-search-icon {
+		position: absolute; inset-block: 0; inset-inline-start: var(--r-space-3);
+		display: grid; place-items: center; color: var(--r-fg-muted); pointer-events: none;
+	}
 	.r-reveal { position: relative; }
 	.r-reveal .r-input { padding-inline-end: var(--r-control-h); }
 	.r-reveal-btn {
