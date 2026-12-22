@@ -22,6 +22,7 @@ func TestPhoneFormatNormalizesWhateverWasTyped(t *testing.T) {
 	}
 	require.Equal(t, "50 123 45 67", f.Format("+380501234567"))
 	require.Equal(t, "50 12", f.Format("5012"))
+	require.Equal(t, "5", f.Format("05"), "a leading trunk 0 is dropped while typing")
 	require.Equal(t, 9, f.Digits())
 }
 
@@ -37,4 +38,14 @@ func TestPhoneInputRendersPrefixAndFormattedValue(t *testing.T) {
 	require.Contains(t, html, `autocomplete="tel-national"`)
 	require.Contains(t, html, `data-incomplete="Введіть усі 9 цифр після +380"`)
 	require.Contains(t, html, `aria-describedby="phone-prefix phone-phone-err"`)
+}
+
+func TestPhoneInputBindsToASignal(t *testing.T) {
+	html := render(t, context.Background(), ruta.PhoneInput(ruta.PhoneInputProps{
+		FieldProps: ruta.FieldProps{ID: "e_phone", Name: "phone", Label: "Phone"},
+		Format:     ruta.PhoneUkraine,
+		Bind:       "e_phone",
+	}))
+	require.Contains(t, html, `data-bind="e_phone"`)
+	require.NotContains(t, html, `value=`)
 }
