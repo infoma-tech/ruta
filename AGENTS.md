@@ -40,6 +40,7 @@ ruta is a public design-system library. Never commit internal links, hostnames, 
 - English pages are canonical and short: Use, Do, Don't, Accessibility, Example. Properties stay in godoc.
 - Translations keep `category` and `covers` and translate the rest.
 - Comments and godoc are in English.
+- The README is the front page on GitHub: every component, tool and guide is listed there. A new component, a new prop that adds a capability (server search, signal binding) or a new tool updates its row in the same change.
 
 ## Before you push
 
