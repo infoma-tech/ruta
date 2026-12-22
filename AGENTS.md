@@ -14,6 +14,7 @@ ruta is a public design-system library. Never commit internal links, hostnames, 
 
 ## Component rules
 
+- No magic strings: a prop or parameter with a fixed set of values is a named string type with exported constants (`Tone`, `InputType`, `IconName`, `ds.Event`), the zero value being the default. Free text, URLs and signal names stay `string`.
 - One `Props` struct per component; the zero value renders the default. Content is children; extra slots are `templ.Component` fields; `Attrs templ.Attributes` lands on the root element.
 - If accessibility depends on a prop, render `missing(...)` without it (returns `ErrMissingProp`) and test that in `TestRequiredPropsRefuseToRender`.
 - Text a component renders itself comes from `LocaleFrom(ctx)`. Add the field to `Locale` and to every shipped locale; `TestLocalesAreComplete` checks it.

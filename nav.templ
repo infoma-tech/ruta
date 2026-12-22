@@ -58,12 +58,12 @@ templ Pagination(p PaginationProps) {
 			<span class="r-pagination-info">{ pageRange(LocaleFrom(ctx), p.Page, p.Total, p.PageSize) }</span>
 			<div class="r-actions">
 				if p.PrevHref != "" {
-					@Button(ButtonProps{Href: p.PrevHref, Size: Small, Icon: "chevron-left", Attrs: templ.Attributes{"rel": "prev"}}) {
+					@Button(ButtonProps{Href: p.PrevHref, Size: Small, Icon: IconChevronLeft, Attrs: templ.Attributes{"rel": "prev"}}) {
 						{ LocaleFrom(ctx).Prev }
 					}
 				}
 				if p.NextHref != "" {
-					@Button(ButtonProps{Href: p.NextHref, Size: Small, IconEnd: "chevron-right", Attrs: templ.Attributes{"rel": "next"}}) {
+					@Button(ButtonProps{Href: p.NextHref, Size: Small, IconEnd: IconChevronRight, Attrs: templ.Attributes{"rel": "next"}}) {
 						{ LocaleFrom(ctx).Next }
 					}
 				}
@@ -104,7 +104,7 @@ templ Table(p TableProps) {
 type NavItem struct {
 	Label  string
 	Href   string
-	Icon   string
+	Icon   IconName
 	Active bool
 	// Badge is a count of new items; empty hides it.
 	Badge string
@@ -165,7 +165,7 @@ templ AppShell(p AppShellProps) {
 					@p.Brand
 				}
 				<button type="button" class="r-btn r-btn-ghost r-btn-icon r-sidebar-close" aria-label={ LocaleFrom(ctx).CloseMenu } popovertarget="ruta-nav" popovertargetaction="hide">
-					@Icon("x")
+					@Icon(IconX)
 				</button>
 			</div>
 			@navList(p.Nav, or(p.NavLabel, LocaleFrom(ctx).MainMenu))
@@ -178,7 +178,7 @@ templ AppShell(p AppShellProps) {
 		<div class="r-shell-main">
 			<header class="r-topbar">
 				<button type="button" class="r-btn r-btn-ghost r-btn-icon r-burger" aria-label={ LocaleFrom(ctx).OpenMenu } popovertarget="ruta-nav">
-					@Icon("menu")
+					@Icon(IconMenu)
 				</button>
 				if len(p.Crumbs) > 0 {
 					@crumbs(p.Crumbs)
@@ -235,7 +235,7 @@ templ navGroup(it NavItem) {
 				<span class="r-count">{ it.Badge }</span>
 			}
 			<span class="r-nav-chevron">
-				@Icon("chevron-down")
+				@Icon(IconChevronDown)
 			</span>
 		</summary>
 		<ul>
@@ -310,22 +310,22 @@ type StackProps struct {
 	// Gap is a step of the spacing scale, 1–8; 0 uses the default.
 	Gap int
 	// Align on the cross axis: start, center, end or baseline.
-	Align string
+	Align Align
 	// Justify, for Cluster: start, between or end.
-	Justify string
+	Justify Justify
 	Attrs   templ.Attributes
 }
 
 // Stack lays children out vertically with even gaps.
 templ Stack(p StackProps) {
-	<div class={ cls("r-stack", mod("r-gap-", gap(p.Gap)), mod("r-align-", p.Align)) } { p.Attrs... }>
+	<div class={ cls("r-stack", mod("r-gap-", gap(p.Gap)), mod("r-align-", string(p.Align))) } { p.Attrs... }>
 		{ children... }
 	</div>
 }
 
 // Cluster lays children out in a wrapping row (buttons, badges, filters).
 templ Cluster(p StackProps) {
-	<div class={ cls("r-cluster", mod("r-gap-", gap(p.Gap)), mod("r-align-", p.Align), mod("r-justify-", p.Justify)) } { p.Attrs... }>
+	<div class={ cls("r-cluster", mod("r-gap-", gap(p.Gap)), mod("r-align-", string(p.Align)), mod("r-justify-", string(p.Justify))) } { p.Attrs... }>
 		{ children... }
 	</div>
 }

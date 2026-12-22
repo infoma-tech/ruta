@@ -1,7 +1,7 @@
 // Package ds provides typed helpers for Datastar v1 attributes in templ.
 //
 // Each function returns templ.Attributes that you can spread on an element
-// ({ ds.On("click", "$open=true")... }) or pass in the Attrs of a ruta
+// ({ ds.On(ds.Click, "$open=true")... }) or pass in the Attrs of a ruta
 // component. Merge combines several sets.
 package ds
 
@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/a-h/templ"
 )
@@ -38,12 +39,51 @@ func Signal(name, expr string) templ.Attributes {
 	return templ.Attributes{"data-signals:" + name: expr}
 }
 
-// On runs expr on event. Pass modifiers without the double underscore
-// ("prevent", "debounce.300ms").
-func On(event, expr string, modifiers ...string) templ.Attributes {
-	key := "data-on:" + event
+// Event is a DOM event name for On. Use the constants, or convert a custom
+// event name: ds.Event("my-event").
+type Event string
+
+// Common DOM events.
+const (
+	Click   Event = "click"
+	Input   Event = "input"
+	Change  Event = "change"
+	Submit  Event = "submit"
+	Keydown Event = "keydown"
+	Focus   Event = "focus"
+	Blur    Event = "blur"
+)
+
+// Modifier changes how On listens; see the Datastar data-on reference.
+type Modifier string
+
+// Modifiers without arguments.
+const (
+	Prevent Modifier = "prevent"
+	Stop    Modifier = "stop"
+	Once    Modifier = "once"
+	Passive Modifier = "passive"
+	Capture Modifier = "capture"
+	Outside Modifier = "outside"
+	Window  Modifier = "window"
+)
+
+// Debounce waits until events stop for d before running.
+func Debounce(d time.Duration) Modifier { return Modifier("debounce." + ms(d)) }
+
+// Throttle runs at most once per d.
+func Throttle(d time.Duration) Modifier { return Modifier("throttle." + ms(d)) }
+
+// Delay runs d after the event.
+func Delay(d time.Duration) Modifier { return Modifier("delay." + ms(d)) }
+
+func ms(d time.Duration) string { return strconv.FormatInt(d.Milliseconds(), 10) + "ms" }
+
+// On runs expr on event.
+func On(event Event, expr string, modifiers ...Modifier) templ.Attributes {
+	key := "data-on:" + string(event)
 	for _, m := range modifiers {
-		key += "__" + m
+		key += "__" + string(m)
 	}
 	return templ.Attributes{key: expr}
 }

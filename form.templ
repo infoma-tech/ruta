@@ -46,7 +46,7 @@ templ fieldShell(f FieldProps) {
 		}
 		if f.Error != "" {
 			<p class="r-error" id={ f.id() + "-err" }>
-				@Icon("circle-x")
+				@Icon(IconCircleX)
 				{ f.Error }
 			</p>
 		}
@@ -61,8 +61,8 @@ type InputProps struct {
 	Type         InputType
 	Value        string
 	Placeholder  string
-	Autocomplete string
-	Inputmode    string
+	Autocomplete Autocomplete
+	Inputmode    Inputmode
 	Min, Max     string
 	Step         string
 	// Bind names a Datastar signal to two-way bind instead of Value.
@@ -84,13 +84,13 @@ templ Input(p InputProps) {
 				<div class="r-reveal">
 					@input(p)
 					<button type="button" class="r-reveal-btn" data-ruta-reveal={ p.id() } aria-controls={ p.id() } aria-pressed="false" aria-label={ LocaleFrom(ctx).ShowPassword } data-label-show={ LocaleFrom(ctx).ShowPassword } data-label-hide={ LocaleFrom(ctx).HidePassword }>
-						@Icon("eye")
+						@Icon(IconEye)
 					</button>
 				</div>
 			} else if p.Type == InputSearch {
 				<div class="r-search">
 					<span class="r-search-icon">
-						@Icon("search")
+						@Icon(IconSearch)
 					</span>
 					@input(p)
 				</div>
@@ -116,15 +116,15 @@ templ input(p InputProps) {
 		required?={ p.Required }
 		disabled?={ p.Disabled }
 		if p.Autocomplete != "" {
-			autocomplete={ p.Autocomplete }
+			autocomplete={ string(p.Autocomplete) }
 		}
 		else
 		if p.Type == InputSearch {
-			autocomplete="off"
+			autocomplete={ string(AutocompleteOff) }
 			spellcheck="false"
 		}
 		if p.Inputmode != "" {
-			inputmode={ p.Inputmode }
+			inputmode={ string(p.Inputmode) }
 		}
 		if p.Min != "" {
 			min={ p.Min }
@@ -261,30 +261,37 @@ type CheckProps struct {
 
 func (c CheckProps) id() string { return or(c.ID, c.Name) }
 
+type checkKind string
+
+const (
+	kindCheckbox checkKind = "checkbox"
+	kindSwitch   checkKind = "switch"
+)
+
 // Checkbox renders a checkbox with a label and an optional description.
 templ Checkbox(p CheckProps) {
-	@check(p, "checkbox", or(p.Value, "on"))
+	@check(p, kindCheckbox, or(p.Value, "on"))
 }
 
 // Switch renders an on/off toggle that is submitted with its form. If the
 // change applies at once, without a save button, say so in the label or
 // description.
 templ Switch(p CheckProps) {
-	@check(p, "switch", or(p.Value, "true"))
+	@check(p, kindSwitch, or(p.Value, "true"))
 }
 
-templ check(p CheckProps, kind, value string) {
+templ check(p CheckProps, kind checkKind, value string) {
 	if p.Label == "" {
 		@missing("Checkbox", "Label", "a checkbox without a label has no accessible name")
 	} else {
-		<label class={ "r-check", "r-check-" + kind }>
+		<label class={ "r-check", "r-check-" + string(kind) }>
 			if p.UncheckedValue != "" {
 				<input type="hidden" name={ p.Name } value={ p.UncheckedValue } disabled?={ p.Disabled }/>
 			}
 			<input
 				type="checkbox"
-				class={ "r-" + kind }
-				if kind == "switch" {
+				class={ "r-" + string(kind) }
+				if kind == kindSwitch {
 					role="switch"
 				}
 				if p.id() != "" {

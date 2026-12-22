@@ -21,9 +21,9 @@ summary: Випадний список дій на нативному popover, �
 
 ```templ
 @ruta.Menu(ruta.MenuProps{ID: "row-" + t.ID, Label: "Дії з тарифом " + t.Name}) {
-	@ruta.MenuItem(ruta.MenuItemProps{Href: t.EditURL, Icon: "pencil"}) { Редагувати }
+	@ruta.MenuItem(ruta.MenuItemProps{Href: t.EditURL, Icon: ruta.IconPencil}) { Редагувати }
 	@ruta.MenuSeparator()
-	@ruta.MenuItem(ruta.MenuItemProps{Icon: "trash", Tone: ruta.Danger, Type: ruta.ButtonSubmit,
+	@ruta.MenuItem(ruta.MenuItemProps{Icon: ruta.IconTrash, Tone: ruta.Danger, Type: ruta.ButtonSubmit,
 		Attrs: templ.Attributes{"form": "delete-" + t.ID}}) { Видалити }
 }
 ```

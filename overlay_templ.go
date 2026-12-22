@@ -328,7 +328,7 @@ func Dialog(p DialogProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = Icon("x").Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Icon(IconX).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -496,7 +496,7 @@ type MenuProps struct {
 	// Text is the visible trigger label; empty renders an icon-only trigger.
 	Text string
 	// Icon defaults to more-horizontal for an icon-only trigger.
-	Icon    string
+	Icon    IconName
 	Variant Variant
 	Size    Size
 }
@@ -636,7 +636,7 @@ func Menu(p MenuProps) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = Icon("chevron-down").Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = Icon(IconChevronDown).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -676,7 +676,7 @@ type MenuItemProps struct {
 	// Href makes the item a link; otherwise it is a button (use Type and
 	// Attrs such as form, formaction or data-on:click).
 	Href string
-	Icon string
+	Icon IconName
 	// Tone Danger marks a destructive action.
 	Tone  Tone
 	Type  ButtonType
@@ -999,7 +999,7 @@ func Toast(p ToastProps) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = Icon("x").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = Icon(IconX).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

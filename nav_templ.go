@@ -289,7 +289,7 @@ func Pagination(p PaginationProps) templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = Button(ButtonProps{Href: p.PrevHref, Size: Small, Icon: "chevron-left", Attrs: templ.Attributes{"rel": "prev"}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var13), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = Button(ButtonProps{Href: p.PrevHref, Size: Small, Icon: IconChevronLeft, Attrs: templ.Attributes{"rel": "prev"}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var13), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -318,7 +318,7 @@ func Pagination(p PaginationProps) templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = Button(ButtonProps{Href: p.NextHref, Size: Small, IconEnd: "chevron-right", Attrs: templ.Attributes{"rel": "next"}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var15), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = Button(ButtonProps{Href: p.NextHref, Size: Small, IconEnd: IconChevronRight, Attrs: templ.Attributes{"rel": "next"}}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var15), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -502,7 +502,7 @@ func Table(p TableProps) templ.Component {
 type NavItem struct {
 	Label  string
 	Href   string
-	Icon   string
+	Icon   IconName
 	Active bool
 	// Badge is a count of new items; empty hides it.
 	Badge string
@@ -625,7 +625,7 @@ func AppShell(p AppShellProps) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = Icon("x").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = Icon(IconX).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -668,7 +668,7 @@ func AppShell(p AppShellProps) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = Icon("menu").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = Icon(IconMenu).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -899,7 +899,7 @@ func navGroup(it NavItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = Icon("chevron-down").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = Icon(IconChevronDown).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1247,9 +1247,9 @@ type StackProps struct {
 	// Gap is a step of the spacing scale, 1–8; 0 uses the default.
 	Gap int
 	// Align on the cross axis: start, center, end or baseline.
-	Align string
+	Align Align
 	// Justify, for Cluster: start, between or end.
-	Justify string
+	Justify Justify
 	Attrs   templ.Attributes
 }
 
@@ -1280,7 +1280,7 @@ func Stack(p StackProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var48 = []any{cls("r-stack", mod("r-gap-", gap(p.Gap)), mod("r-align-", p.Align))}
+			var templ_7745c5c3_Var48 = []any{cls("r-stack", mod("r-gap-", gap(p.Gap)), mod("r-align-", string(p.Align)))}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var48...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -1355,7 +1355,7 @@ func Cluster(p StackProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var51 = []any{cls("r-cluster", mod("r-gap-", gap(p.Gap)), mod("r-align-", p.Align), mod("r-justify-", p.Justify))}
+			var templ_7745c5c3_Var51 = []any{cls("r-cluster", mod("r-gap-", gap(p.Gap)), mod("r-align-", string(p.Align)), mod("r-justify-", string(p.Justify)))}
 			templ_7745c5c3_Err = templ.RenderCSSItems(ctx, templ_7745c5c3_ElementWriter, templ_7745c5c3_Var51...)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

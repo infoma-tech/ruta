@@ -38,6 +38,7 @@ ruta gives each interface pattern one component, with accessibility enforced in 
 
 - **50+ components**: app shell, forms and pickers, dialogs, menus, toasts, tables, filter bar, command palette and layout primitives; [the full list is below](#components).
 - **Accessible by construction.** Components refuse to render without the props accessibility depends on (icon button label, dialog title, table caption, confirmation verb) and return `ruta.ErrMissingProp`.
+- **Typed, no magic strings.** Every fixed set of values is a constant: `ruta.InputSearch`, `ruta.ButtonSubmit`, `ruta.IconPlus`, `ruta.AutocompleteTel`, `ds.Click`, `ds.Debounce(300*time.Millisecond)`. Typos fail to compile.
 - **Datastar-native.** Every component takes `Attrs`; package `ds` builds Datastar v1 attributes; dialogs bind to signals.
 - **Localized.** Text the components render comes from a `ruta.Locale` in the request context. English and Ukrainian ship with the library.
 - **Themeable.** Tokens are CSS custom properties written with `light-dark()`. Light and dark themes, two brand schemes (blue, the default, and `smereka`), and your own as a block of overrides.

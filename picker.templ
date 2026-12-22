@@ -63,7 +63,7 @@ templ Combobox(p ComboboxProps) {
 					{ comboboxInputAttrs(p)... }
 				/>
 				<span class="r-combobox-icon">
-					@Icon("chevron-down")
+					@Icon(IconChevronDown)
 				</span>
 				@ComboboxList(ComboboxListProps{ID: p.id(), Label: p.Label, Options: p.Options, Value: p.Value})
 			</div>
@@ -118,7 +118,7 @@ templ TagsInput(p TagsInputProps) {
 						<li class="r-tag">
 							<span>{ v }</span>
 							<button type="button" class="r-tag-x" aria-label={ LocaleFrom(ctx).Remove + " " + v }>
-								@Icon("x")
+								@Icon(IconX)
 							</button>
 							<input type="hidden" name={ p.Name } value={ v }/>
 						</li>
@@ -185,7 +185,7 @@ templ DateRange(p DateRangeProps) {
 			}
 			if p.Error != "" {
 				<p class="r-error" role="alert">
-					@Icon("circle-x")
+					@Icon(IconCircleX)
 					{ p.Error }
 				</p>
 			}

@@ -29,7 +29,7 @@ A focused task that should not leave the page: a short form, details over a list
 ## Example
 
 ```templ
-@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: "plus", Attrs: ruta.OpenDialog("new-tariff")}) { Add tariff }
+@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: ruta.IconPlus, Attrs: ruta.OpenDialog("new-tariff")}) { Add tariff }
 @ruta.Dialog(ruta.DialogProps{ID: "new-tariff", Title: "New tariff", Dismiss: ruta.DismissRequest,
 	Footer: tariffActions("new-tariff")}) {
 	<form id="tariff-form" method="post" action="/tariffs">…</form>

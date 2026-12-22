@@ -97,7 +97,7 @@ templ Dialog(p DialogProps) {
 					}
 				</div>
 				<button type="button" class="r-btn r-btn-ghost r-btn-icon r-btn-sm" aria-label={ LocaleFrom(ctx).Close } title={ LocaleFrom(ctx).Close } { CloseDialog(p.id())... }>
-					@Icon("x")
+					@Icon(IconX)
 				</button>
 			</header>
 			<div class="r-dialog-body">
@@ -176,7 +176,7 @@ type MenuProps struct {
 	// Text is the visible trigger label; empty renders an icon-only trigger.
 	Text string
 	// Icon defaults to more-horizontal for an icon-only trigger.
-	Icon    string
+	Icon    IconName
 	Variant Variant
 	Size    Size
 }
@@ -202,7 +202,7 @@ templ Menu(p MenuProps) {
 					@Icon(p.Icon)
 				}
 				<span class="r-btn-label">{ p.Text }</span>
-				@Icon("chevron-down")
+				@Icon(IconChevronDown)
 			}
 		</button>
 		<div id={ p.ID } class="r-menu" popover>
@@ -216,7 +216,7 @@ type MenuItemProps struct {
 	// Href makes the item a link; otherwise it is a button (use Type and
 	// Attrs such as form, formaction or data-on:click).
 	Href string
-	Icon string
+	Icon IconName
 	// Tone Danger marks a destructive action.
 	Tone  Tone
 	Type  ButtonType
@@ -270,7 +270,7 @@ templ Toast(p ToastProps) {
 		@Icon(calloutIcon(or(p.Tone, Info), ""))
 		<span class="r-toast-msg">{ p.Message }</span>
 		<button type="button" class="r-toast-x" aria-label={ LocaleFrom(ctx).DismissNotification }>
-			@Icon("x")
+			@Icon(IconX)
 		</button>
 	</div>
 }

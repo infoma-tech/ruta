@@ -35,18 +35,18 @@ summary: Виконує дію; з Href — переходить на іншу �
 ## Приклад
 
 ```templ
-@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: ruta.ButtonSubmit, Icon: "check"}) {
+@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: ruta.ButtonSubmit, Icon: ruta.IconCheck}) {
 	Зберегти зміни
 }
-@ruta.Button(ruta.ButtonProps{Href: "/tariffs/new", Icon: "plus"}) {
+@ruta.Button(ruta.ButtonProps{Href: "/tariffs/new", Icon: ruta.IconPlus}) {
 	Додати тариф
 }
-@ruta.IconButton(ruta.IconButtonProps{Icon: "pencil", Label: "Редагувати тариф " + t.Name, Href: t.EditURL})
+@ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconPencil, Label: "Редагувати тариф " + t.Name, Href: t.EditURL})
 @ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Busy: "saving",
-	Attrs: ds.Merge(ds.Indicator("saving"), ds.On("click", ds.Post("/save")))}) {
+	Attrs: ds.Merge(ds.Indicator("saving"), ds.On(ds.Click, ds.Post("/save")))}) {
 	Зберегти
 }
 @ruta.ToggleButton(ruta.ToggleButtonProps{Label: "Стежити за зверненням", Pressed: t.Following,
-	Icon: "eye", IconOff: "eye-off", Type: ruta.ButtonSubmit, Name: "following", Value: strconv.FormatBool(!t.Following),
+	Icon: ruta.IconEye, IconOff: ruta.IconEyeOff, Type: ruta.ButtonSubmit, Name: "following", Value: strconv.FormatBool(!t.Following),
 	Hint: "Сповіщення про коментарі й зміну стану"})
 ```

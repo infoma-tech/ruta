@@ -29,7 +29,7 @@ summary: Модальне вікно на нативному dialog; відкр�
 ## Приклад
 
 ```templ
-@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: "plus", Attrs: ruta.OpenDialog("new-tariff")}) { Додати тариф }
+@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: ruta.IconPlus, Attrs: ruta.OpenDialog("new-tariff")}) { Додати тариф }
 @ruta.Dialog(ruta.DialogProps{ID: "new-tariff", Title: "Новий тариф", Dismiss: ruta.DismissRequest,
 	Footer: tariffActions("new-tariff")}) {
 	<form id="tariff-form" method="post" action="/tariffs">…</form>

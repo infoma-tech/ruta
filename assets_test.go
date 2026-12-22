@@ -32,7 +32,7 @@ func TestBundleContainsEveryModuleOnce(t *testing.T) {
 	require.Equal(t, http.StatusOK, res.StatusCode)
 	require.Equal(t, "public, max-age=31536000, immutable", res.Header.Get("Cache-Control"))
 	for _, m := range ruta.CSSModules {
-		require.Equal(t, 1, strings.Count(body, "/* ruta/"+m+".css"), m)
+		require.Equal(t, 1, strings.Count(body, "/* ruta/"+string(m)+".css"), m)
 	}
 }
 

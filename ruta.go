@@ -78,6 +78,95 @@ const (
 	ButtonReset   ButtonType = "reset"
 )
 
+// Autocomplete is an autocomplete token for Input: it tells browsers and
+// password managers what a field holds.
+type Autocomplete string
+
+// Autocomplete tokens.
+const (
+	AutocompleteDefault         Autocomplete = ""
+	AutocompleteOff             Autocomplete = "off"
+	AutocompleteOn              Autocomplete = "on"
+	AutocompleteName            Autocomplete = "name"
+	AutocompleteGivenName       Autocomplete = "given-name"
+	AutocompleteFamilyName      Autocomplete = "family-name"
+	AutocompleteEmail           Autocomplete = "email"
+	AutocompleteUsername        Autocomplete = "username"
+	AutocompleteCurrentPassword Autocomplete = "current-password"
+	AutocompleteNewPassword     Autocomplete = "new-password"
+	AutocompleteOneTimeCode     Autocomplete = "one-time-code"
+	AutocompleteTel             Autocomplete = "tel"
+	AutocompleteStreetAddress   Autocomplete = "street-address"
+	AutocompletePostalCode      Autocomplete = "postal-code"
+	AutocompleteCountryName     Autocomplete = "country-name"
+	AutocompleteOrganization    Autocomplete = "organization"
+	AutocompleteURL             Autocomplete = "url"
+	AutocompleteBirthday        Autocomplete = "bday"
+)
+
+// Inputmode picks the on-screen keyboard for an Input.
+type Inputmode string
+
+// Input modes.
+const (
+	InputmodeDefault Inputmode = ""
+	InputmodeNone    Inputmode = "none"
+	InputmodeText    Inputmode = "text"
+	InputmodeDecimal Inputmode = "decimal"
+	InputmodeNumeric Inputmode = "numeric"
+	InputmodeTel     Inputmode = "tel"
+	InputmodeSearch  Inputmode = "search"
+	InputmodeEmail   Inputmode = "email"
+	InputmodeURL     Inputmode = "url"
+)
+
+// Align places items on the cross axis of Stack and Cluster. The zero
+// value stretches them.
+type Align string
+
+// Cross-axis alignments.
+const (
+	AlignStretch  Align = ""
+	AlignStart    Align = "start"
+	AlignCenter   Align = "center"
+	AlignEnd      Align = "end"
+	AlignBaseline Align = "baseline"
+)
+
+// Justify places items on the main axis of Cluster. The zero value packs
+// them at the start.
+type Justify string
+
+// Main-axis distributions.
+const (
+	JustifyStart   Justify = ""
+	JustifyBetween Justify = "between"
+	JustifyEnd     Justify = "end"
+)
+
+// CSSModule names a stylesheet module; see CSSModules and HeadProps.CSSModules.
+type CSSModule string
+
+// Stylesheet modules.
+const (
+	CSSTokens    CSSModule = "tokens"
+	CSSReset     CSSModule = "reset"
+	CSSBase      CSSModule = "base"
+	CSSButton    CSSModule = "button"
+	CSSBadge     CSSModule = "badge"
+	CSSFeedback  CSSModule = "feedback"
+	CSSSurface   CSSModule = "surface"
+	CSSForm      CSSModule = "form"
+	CSSPicker    CSSModule = "picker"
+	CSSOverlay   CSSModule = "overlay"
+	CSSNav       CSSModule = "nav"
+	CSSTable     CSSModule = "table"
+	CSSPanels    CSSModule = "panels"
+	CSSShell     CSSModule = "shell"
+	CSSLayout    CSSModule = "layout"
+	CSSUtilities CSSModule = "utilities"
+)
+
 func (t ButtonType) attr() string { return string(or(t, "button")) }
 
 func cls(base string, mods ...string) string {

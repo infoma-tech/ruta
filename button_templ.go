@@ -36,8 +36,8 @@ type ButtonProps struct {
 	// Href renders an <a> styled as a button: navigation, not an action.
 	Href string
 	// Icon goes before the label, IconEnd after it.
-	Icon    string
-	IconEnd string
+	Icon    IconName
+	IconEnd IconName
 	// Block stretches the button to the container width.
 	Block    bool
 	Disabled bool
@@ -316,7 +316,7 @@ func Button(p ButtonProps) templ.Component {
 	})
 }
 
-func buttonInner(icon, iconEnd string) templ.Component {
+func buttonInner(icon, iconEnd IconName) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -364,7 +364,7 @@ func buttonInner(icon, iconEnd string) templ.Component {
 
 // IconButtonProps configures IconButton.
 type IconButtonProps struct {
-	Icon string
+	Icon IconName
 	// Label is the accessible name and tooltip. Required. Name the action and
 	// the object ("Delete tariff Water"), not just the action: a screen reader
 	// lists twenty identical "Delete" buttons otherwise.
@@ -597,8 +597,8 @@ type ToggleButtonProps struct {
 	Label   string
 	Pressed bool
 	// Icon shows while pressed, IconOff while not. IconOff defaults to Icon.
-	Icon    string
-	IconOff string
+	Icon    IconName
+	IconOff IconName
 	// Hint is the tooltip. Say what the current state gives and what a click
 	// does. Empty means Label.
 	Hint  string

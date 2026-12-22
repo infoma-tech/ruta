@@ -9,8 +9,8 @@ summary: Як компоненти ruta працюють із сигналами
 
 ```go
 ds.Signals(map[string]any{"editOpen": false, "name": ""})
-ds.On("click", ds.Set("editOpen", "true"))
-ds.On("input", ds.Get("/search"), "debounce.300ms")
+ds.On(ds.Click, ds.Set("editOpen", "true"))
+ds.On(ds.Input, ds.Get("/search"), ds.Debounce(300*time.Millisecond))
 ds.Bind("name")      // або Bind: "name" у полях
 ds.Show("$count > 0")
 ds.Indicator("saving")

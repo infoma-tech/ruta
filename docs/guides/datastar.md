@@ -9,8 +9,8 @@ Every component has `Attrs templ.Attributes` that land on its root element (for 
 
 ```go
 ds.Signals(map[string]any{"editOpen": false, "name": ""})
-ds.On("click", ds.Set("editOpen", "true"))
-ds.On("input", ds.Get("/search"), "debounce.300ms")
+ds.On(ds.Click, ds.Set("editOpen", "true"))
+ds.On(ds.Input, ds.Get("/search"), ds.Debounce(300*time.Millisecond))
 ds.Bind("name")      // or Bind: "name" on fields
 ds.Show("$count > 0")
 ds.Indicator("saving")

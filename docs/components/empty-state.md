@@ -20,9 +20,9 @@ summary: What an empty list or section shows, and the first step out of it.
 ## Example
 
 ```templ
-@ruta.EmptyState(ruta.EmptyStateProps{Icon: "receipt", Title: "No tariffs yet",
+@ruta.EmptyState(ruta.EmptyStateProps{Icon: ruta.IconReceipt, Title: "No tariffs yet",
 	Description: "Tariffs set the price of each service in invoices."}) {
-	@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Href: "/tariffs/new", Icon: "plus"}) {
+	@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Href: "/tariffs/new", Icon: ruta.IconPlus}) {
 		Add tariff
 	}
 }

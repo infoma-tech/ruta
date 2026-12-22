@@ -16,7 +16,7 @@ type HeadProps struct {
 	// CSSModules links only these stylesheet modules instead of the full
 	// ruta.css bundle ("tokens", "reset" and "base" are always included).
 	// See CSSModules for the names.
-	CSSModules []string
+	CSSModules []CSSModule
 	// NoDatastar skips the bundled datastar.js when the application ships its own.
 	NoDatastar bool
 }
@@ -25,10 +25,10 @@ func (p HeadProps) stylesheets() []string {
 	if len(p.CSSModules) == 0 {
 		return []string{"ruta.css"}
 	}
-	out := []string{"css/tokens.css", "css/reset.css", "css/base.css"}
+	out := []string{CSSTokens.path(), CSSReset.path(), CSSBase.path()}
 	for _, m := range p.CSSModules {
-		if m != "tokens" && m != "reset" && m != "base" {
-			out = append(out, "css/"+m+".css")
+		if m != CSSTokens && m != CSSReset && m != CSSBase {
+			out = append(out, m.path())
 		}
 	}
 	return out
@@ -250,15 +250,15 @@ func ThemeSwitch() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = themeOption("system", "monitor", LocaleFrom(ctx).ThemeSystem).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = themeOption(themeSystem, IconMonitor, LocaleFrom(ctx).ThemeSystem).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = themeOption("light", "sun", LocaleFrom(ctx).ThemeLight).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = themeOption(themeLight, IconSun, LocaleFrom(ctx).ThemeLight).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = themeOption("dark", "moon", LocaleFrom(ctx).ThemeDark).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = themeOption(themeDark, IconMoon, LocaleFrom(ctx).ThemeDark).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -270,7 +270,14 @@ func ThemeSwitch() templ.Component {
 	})
 }
 
-func themeOption(value, icon, label string) templ.Component {
+// Theme preferences; theme.js reads the same values.
+const (
+	themeSystem = "system"
+	themeLight  = "light"
+	themeDark   = "dark"
+)
+
+func themeOption(value string, icon IconName, label string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -294,7 +301,7 @@ func themeOption(value, icon, label string) templ.Component {
 		var templ_7745c5c3_Var13 string
 		templ_7745c5c3_Var13, templ_7745c5c3_Err = templruntime.NewAttributeExpression(value).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `document.templ`, Line: 69, Col: 60}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `document.templ`, Line: 76, Col: 60}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var13)
 		if templ_7745c5c3_Err != nil {
@@ -307,7 +314,7 @@ func themeOption(value, icon, label string) templ.Component {
 		var templ_7745c5c3_Var14 string
 		templ_7745c5c3_Var14, templ_7745c5c3_Err = templruntime.NewAttributeExpression(label).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `document.templ`, Line: 69, Col: 102}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `document.templ`, Line: 76, Col: 102}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 		if templ_7745c5c3_Err != nil {
@@ -320,7 +327,7 @@ func themeOption(value, icon, label string) templ.Component {
 		var templ_7745c5c3_Var15 string
 		templ_7745c5c3_Var15, templ_7745c5c3_Err = templruntime.NewAttributeExpression(label).Resolve(ctx)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `document.templ`, Line: 69, Col: 118}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `document.templ`, Line: 76, Col: 118}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var15)
 		if templ_7745c5c3_Err != nil {

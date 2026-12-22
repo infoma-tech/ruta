@@ -6,7 +6,7 @@ summary: Inline stroke icons by name, sized to the text.
 ---
 ## Use
 
-`@ruta.Icon("calendar")` renders a 1em stroke icon in `currentColor`. Components that take an `Icon` field accept the same names. Run `ruta icons` for the list; unknown names render a circle.
+`@ruta.Icon(ruta.IconCalendar)` renders a 1em stroke icon in `currentColor`. Names are `ruta.IconName` constants (`ruta.IconNames` lists them all, `ruta icons` prints them); components with an `Icon` field take the same type.
 
 ## Do
 

@@ -9,7 +9,7 @@ summary: Вертикальний стос, рядок із переносом �
 Розташовуйте компоненти без вбудованих стилів:
 
 - `Stack` — вертикально, з рівними проміжками.
-- `Cluster` — рядок кнопок, бейджів чи фільтрів із переносом; `Justify: "between"` розсуває групи.
+- `Cluster` — рядок кнопок, бейджів чи фільтрів із переносом; `Justify: ruta.JustifyBetween` розсуває групи.
 - `Grid` — стільки колонок ширини `Min` (`sm`, `md`, `lg`), скільки вміщається.
 
 `Gap` — крок шкали відступів (1–8, по 4px).
@@ -21,7 +21,7 @@ summary: Вертикальний стос, рядок із переносом �
 ## Приклад
 
 ```templ
-@ruta.Cluster(ruta.StackProps{Justify: "between"}) {
+@ruta.Cluster(ruta.StackProps{Justify: ruta.JustifyBetween}) {
 	@ruta.Badge(ruta.BadgeProps{Tone: ruta.Info}) { Нове }
 	@ruta.Button(ruta.ButtonProps{Size: ruta.Small}) { Призначити }
 }

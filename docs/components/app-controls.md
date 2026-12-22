@@ -52,8 +52,8 @@ summary: Small building blocks for the application frame: dismissible hints, KPI
 }
 
 @ruta.CommandPalette(ruta.CommandPaletteProps{Groups: []ruta.CommandGroup{
-	{Title: "Pages", Items: []ruta.Command{{Label: "Residents", Href: "/residents", Icon: "users"}}},
-	{Title: "Actions", Items: []ruta.Command{{Label: "New tariff", Icon: "plus", Attrs: templ.Attributes{"data-on:click": "openTariffForm()"}}}},
+	{Title: "Pages", Items: []ruta.Command{{Label: "Residents", Href: "/residents", Icon: ruta.IconUsers}}},
+	{Title: "Actions", Items: []ruta.Command{{Label: "New tariff", Icon: ruta.IconPlus, Attrs: templ.Attributes{"data-on:click": "openTariffForm()"}}}},
 }})
 
 @ruta.SectionLayout(ruta.SectionLayoutProps{Label: "Settings sections", Items: []ruta.NavItem{

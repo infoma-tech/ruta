@@ -52,8 +52,8 @@ summary: Дрібні будівельні блоки для рамки заст
 }
 
 @ruta.CommandPalette(ruta.CommandPaletteProps{Groups: []ruta.CommandGroup{
-	{Title: "Сторінки", Items: []ruta.Command{{Label: "Мешканці", Href: "/residents", Icon: "users"}}},
-	{Title: "Дії", Items: []ruta.Command{{Label: "Новий тариф", Icon: "plus", Attrs: templ.Attributes{"data-on:click": "openTariffForm()"}}}},
+	{Title: "Сторінки", Items: []ruta.Command{{Label: "Мешканці", Href: "/residents", Icon: ruta.IconUsers}}},
+	{Title: "Дії", Items: []ruta.Command{{Label: "Новий тариф", Icon: ruta.IconPlus, Attrs: templ.Attributes{"data-on:click": "openTariffForm()"}}}},
 }})
 
 @ruta.SectionLayout(ruta.SectionLayoutProps{Label: "Секції налаштувань", Items: []ruta.NavItem{

@@ -37,7 +37,7 @@ summary: Поля з підписом, підказкою й помилкою, �
 ```templ
 @ruta.FormGrid() {
 	@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "phone", Label: "Телефон", Required: true,
-		Hint: "Для входу в кабінет."}, Type: ruta.InputTel, Autocomplete: "tel", Inputmode: "tel"})
+		Hint: "Для входу в кабінет."}, Type: ruta.InputTel, Autocomplete: ruta.AutocompleteTel, Inputmode: ruta.InputmodeTel})
 	@ruta.Select(ruta.SelectProps{FieldProps: ruta.FieldProps{Name: "unit", Label: "Одиниця"},
 		Placeholder: "Оберіть…", Options: units, Value: t.Unit})
 	@ruta.Switch(ruta.CheckProps{Name: "active", Label: "Активний", Description: "Використовується в нових рахунках.", Checked: t.Active})
