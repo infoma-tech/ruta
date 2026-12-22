@@ -1,0 +1,40 @@
+package ruta_test
+
+import (
+	"context"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+
+	"github.com/infoma-tech/ruta"
+)
+
+func TestPhoneFormatNormalizesWhateverWasTyped(t *testing.T) {
+	f := ruta.PhoneUkraine
+	for _, raw := range []string{"+380501234567", "+38 (050) 123-45-67", "050 123 45 67", "501234567", "380501234567"} {
+		got, ok := f.Normalize(raw)
+		require.True(t, ok, raw)
+		require.Equal(t, "+380501234567", got, raw)
+	}
+	for _, raw := range []string{"", "50123", "+3805012345678", "abc"} {
+		_, ok := f.Normalize(raw)
+		require.False(t, ok, raw)
+	}
+	require.Equal(t, "50 123 45 67", f.Format("+380501234567"))
+	require.Equal(t, "50 12", f.Format("5012"))
+	require.Equal(t, 9, f.Digits())
+}
+
+func TestPhoneInputRendersPrefixAndFormattedValue(t *testing.T) {
+	ctx := ruta.WithLocale(context.Background(), ruta.Ukrainian)
+	html := render(t, ctx, ruta.PhoneInput(ruta.PhoneInputProps{
+		FieldProps: ruta.FieldProps{Name: "phone", Label: "Телефон", Required: true},
+		Format:     ruta.PhoneUkraine,
+		Value:      "+380501234567",
+	}))
+	require.Contains(t, html, `+380</span>`)
+	require.Contains(t, html, `value="50 123 45 67"`)
+	require.Contains(t, html, `autocomplete="tel-national"`)
+	require.Contains(t, html, `data-incomplete="Введіть усі 9 цифр після +380"`)
+	require.Contains(t, html, `aria-describedby="phone-prefix phone-phone-err"`)
+}

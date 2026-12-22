@@ -96,6 +96,7 @@ const (
 	AutocompleteNewPassword     Autocomplete = "new-password"
 	AutocompleteOneTimeCode     Autocomplete = "one-time-code"
 	AutocompleteTel             Autocomplete = "tel"
+	AutocompleteTelNational     Autocomplete = "tel-national"
 	AutocompleteStreetAddress   Autocomplete = "street-address"
 	AutocompletePostalCode      Autocomplete = "postal-code"
 	AutocompleteCountryName     Autocomplete = "country-name"

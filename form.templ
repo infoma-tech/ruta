@@ -101,6 +101,73 @@ templ Input(p InputProps) {
 	}
 }
 
+// PhoneInputProps configures PhoneInput.
+type PhoneInputProps struct {
+	FieldProps
+	// Format is the country's prefix and digit grouping, e.g. PhoneUkraine.
+	// Required.
+	Format PhoneFormat
+	// Value is the number in any form ("+380501234567", "050 123 45 67").
+	Value string
+	// Autocomplete defaults to AutocompleteTelNational; use
+	// AutocompleteUsername when the phone is the login.
+	Autocomplete Autocomplete
+	Attrs        templ.Attributes
+}
+
+// PhoneInput is a phone number field with the country prefix fixed before
+// it. Typing groups the digits by the format's mask; pasted or autofilled
+// numbers in any form ("+380 50…", "050-…") are reduced to the national
+// digits. An incomplete number shows an error after the person leaves the
+// field and blocks the submit. The form sends the full number
+// ("+380501234567"); without script it sends the digits as typed, so
+// normalise on the server with PhoneFormat.Normalize.
+templ PhoneInput(p PhoneInputProps) {
+	if p.Label == "" || !p.Format.valid() {
+		@missing("PhoneInput", "Label and Format", "the field needs a name and a country format")
+	} else {
+		@fieldShell(p.FieldProps) {
+			<div
+				class="r-phone"
+				data-ruta-phone
+				data-prefix={ p.Format.Prefix }
+				data-mask={ p.Format.Mask }
+				data-trunk={ p.Format.Trunk }
+				data-incomplete={ LocaleFrom(ctx).PhoneIncomplete(p.Format.Digits(), p.Format.Prefix) }
+			>
+				<span class="r-phone-prefix" id={ p.id() + "-prefix" }>
+					if p.Format.Flag != "" {
+						<span aria-hidden="true">{ p.Format.Flag }</span>
+					}
+					{ p.Format.Prefix }
+				</span>
+				<input
+					class="r-input r-phone-input"
+					id={ p.id() }
+					name={ p.Name }
+					type="tel"
+					inputmode="tel"
+					autocomplete={ string(or(p.Autocomplete, AutocompleteTelNational)) }
+					spellcheck="false"
+					value={ p.Format.Format(p.Value) }
+					placeholder={ or(p.Format.Example, p.Format.Mask) }
+					required?={ p.Required }
+					disabled?={ p.Disabled }
+					aria-describedby={ strings.Join(strings.Fields(p.id()+"-prefix "+p.describedBy()+" "+p.id()+"-phone-err"), " ") }
+					if p.Error != "" {
+						aria-invalid="true"
+					}
+					{ p.Attrs... }
+				/>
+			</div>
+			<p class="r-error" id={ p.id() + "-phone-err" } hidden>
+				@Icon(IconCircleX)
+				<span></span>
+			</p>
+		}
+	}
+}
+
 // EmojiInputProps configures EmojiInput.
 type EmojiInputProps struct {
 	InputProps

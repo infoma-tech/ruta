@@ -30,6 +30,9 @@ type Locale struct {
 	ShowPassword        string
 	HidePassword        string
 	PickEmoji           string
+	// PhoneIncomplete asks for the rest of a phone number:
+	// "Enter all 9 digits after +380".
+	PhoneIncomplete func(digits int, prefix string) string
 	Steps               string
 	Tabs                string
 	Pages               string
@@ -78,6 +81,9 @@ var English = Locale{
 	ShowPassword:        "Show password",
 	HidePassword:        "Hide password",
 	PickEmoji:           "Choose an emoji",
+	PhoneIncomplete: func(digits int, prefix string) string {
+		return "Enter all " + strconv.Itoa(digits) + " digits after " + prefix
+	},
 	Steps:               "Steps",
 	Tabs:                "Tabs",
 	Pages:               "Pages",
@@ -126,6 +132,9 @@ var Ukrainian = Locale{
 	ShowPassword:        "Показати пароль",
 	HidePassword:        "Сховати пароль",
 	PickEmoji:           "Обрати емоджі",
+	PhoneIncomplete: func(digits int, prefix string) string {
+		return "Введіть усі " + strconv.Itoa(digits) + " " + ukPlural(digits, "цифру", "цифри", "цифр") + " після " + prefix
+	},
 	Steps:               "Кроки",
 	Tabs:                "Вкладки",
 	Pages:               "Сторінки",
@@ -199,4 +208,17 @@ func (l Locale) FormatMinor(minor int64) string {
 	}
 	b.WriteString(strconv.FormatInt(frac, 10))
 	return b.String()
+}
+
+// ukPlural picks the Ukrainian noun form for n: one (1, 21…), few (2–4,
+// 22–24…) or many (the rest, including 11–14).
+func ukPlural(n int, one, few, many string) string {
+	switch n10, n100 := n%10, n%100; {
+	case n10 == 1 && n100 != 11:
+		return one
+	case n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14):
+		return few
+	default:
+		return many
+	}
 }
