@@ -15,7 +15,7 @@ ruta gives each interface pattern one component, with accessibility enforced in 
 
 ## Features
 
-- **35+ components**: buttons, fields, dialogs, menus, toasts, tables, tabs, filter bar, app shell and layout primitives.
+- **50+ components**: app shell, forms and pickers, dialogs, menus, toasts, tables, filter bar, command palette and layout primitives; [the full list is below](#components).
 - **Accessible by construction.** Components refuse to render without the props accessibility depends on (icon button label, dialog title, table caption, confirmation verb) and return `ruta.ErrMissingProp`.
 - **Datastar-native.** Every component takes `Attrs`; package `ds` builds Datastar v1 attributes; dialogs bind to signals.
 - **Localized.** Text the components render comes from a `ruta.Locale` in the request context. English and Ukrainian ship with the library.
@@ -23,6 +23,78 @@ ruta gives each interface pattern one component, with accessibility enforced in 
 - **Modular, low-specificity CSS.** One file per component group, each in a `@layer ruta.*` cascade layer and using `@scope` where it styles descendants. Your unlayered CSS always wins. Load the bundle or only the modules you need.
 - **Small, safe runtime.** Typed ES modules (checked with `tsc --checkJs --strict`), no globals, no HTML sinks, same-origin navigation only, CSP-friendly. Version-pinned imports, cached as immutable.
 - **Docs for people and agents.** `ruta docs` prints short usage pages in your language; `ruta lint` keeps raw markup out of your templates.
+
+## Components
+
+Every component has a usage page in English and Ukrainian (`ruta docs <page>`), and the showcase renders all of them live.
+
+### Layout
+
+| Component | What it does |
+| --- | --- |
+| [AppShell, Head, SkipLink, ThemeSwitch](docs/components/app-shell.md) | Document head and the application frame: side navigation that keeps the current page in view, top bar, skip link, light/dark/system switch. |
+| [PageHead, Section](docs/components/page-head.md) | The page heading (h1) and section headings, with actions. |
+| [Card](docs/components/card.md) | Bordered surface for one group of content, with optional title and actions. |
+| [Stack, Cluster, Grid](docs/components/layout.md) | Vertical stack, wrapping row and responsive grid on the spacing scale. |
+| [Hint, Stat, StatGroup, NotificationsMenu, CommandPalette, SectionLayout](docs/components/app-controls.md) | Dismissible hints that remember "Got it", key figures, the notification bell with live count and list, a Ctrl+K / ⌘K command palette, settings-style layout with a section menu. |
+
+### Actions
+
+| Component | What it does |
+| --- | --- |
+| [Button, IconButton, ToggleButton](docs/components/button.md) | Runs an action; with `Href`, navigates while looking like a button. Icon buttons require a label; toggle buttons expose `aria-pressed`. |
+| [ConfirmButton, ConfirmHost](docs/components/confirm-button.md) | Submits its form only after the user confirms in a dialog that names the action. |
+
+### Forms
+
+| Component | What it does |
+| --- | --- |
+| [Input, TextArea, Select, Checkbox, Switch](docs/components/forms.md) | Labelled fields with hint and error, wired for accessibility. Password fields can reveal their value; `Select` is a native `<select>` styled with `appearance: base-select` where supported. |
+| [Combobox, TagsInput, DateRange](docs/components/picker.md) | Type-to-filter combobox (local options or server search, bindable to a signal), tag input with suggestions, and a paired date range on native date fields. |
+| [FormGrid, FormActions](docs/components/form-layout.md) | Field grid with a readable width, and one place for form actions. |
+| [FilterBar](docs/components/filter-bar.md) | Search and filters above a list, with the state in the URL; applies as the user types and keeps focus after the reload. |
+
+### Content
+
+| Component | What it does |
+| --- | --- |
+| [Table](docs/components/table.md) | Data table with a named scroll region and an optional card layout on phones. |
+| [DescriptionList](docs/components/description-list.md) | Label–value pairs for the details of an object. |
+| [Badge](docs/components/badge.md) | Short status of an object, colored by role. |
+| [Money](docs/components/money.md) | An amount with tabular digits and a smaller currency symbol. |
+| [Icon](docs/components/icon.md) | Inline stroke icons by name, sized to the text. |
+
+### Navigation
+
+| Component | What it does |
+| --- | --- |
+| [Tabs, Pagination](docs/components/tabs.md) | Link-based tabs and view switches, and server-side pagination. |
+| [Stepper](docs/components/stepper.md) | Progress through a multi-step form or process. |
+
+### Overlays and feedback
+
+| Component | What it does |
+| --- | --- |
+| [Dialog](docs/components/dialog.md) | Modal window on the native `<dialog>`, opened by a signal, a button or a route. |
+| [Menu](docs/components/menu.md) | Dropdown of actions on the native popover, anchored to its trigger. |
+| [Toast, ToastRegion](docs/components/toast.md) | Short message about the result of an action, rendered by the server or pushed over SSE. |
+| [Callout](docs/components/callout.md) | Message in the flow of the page: explanation, warning or error about a section. |
+| [EmptyState](docs/components/empty-state.md) | What an empty list or section shows, and the first step out of it. |
+
+## Tools
+
+- **`ruta docs`** prints the usage pages above in your language, for people and coding agents.
+- **`ruta lint`** finds raw markup in your templates that a ruta component replaces (`<dialog>`, `<select>`, `<input>`, `<table>`, `confirm()`) and inline styles.
+- **`showcase`** serves every component with its variants, in both themes and both locales.
+- **Package `ds`** builds Datastar v1 attributes (`ds.On`, `ds.Bind`, `ds.Signals`, …) as typed `templ.Attributes`.
+
+## Guides
+
+- [Getting started](docs/guides/getting-started.md): install, serve assets, first page.
+- [Principles](docs/guides/principles.md): the nine rules every component follows.
+- [Theming](docs/guides/theming.md): tokens, light and dark, brand schemes, your own overrides.
+- [Datastar](docs/guides/datastar.md): attributes from package `ds`, common patterns, when not to use signals.
+- [Localization](docs/guides/localization.md): built-in English and Ukrainian, adding a language.
 
 ## Quick start
 
