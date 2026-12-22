@@ -57,4 +57,4 @@ go doc github.com/infoma-tech/ruta.ButtonProps              # properties
 
 ## Keep pages on the system
 
-`ruta lint ./views` fails on raw markup that bypasses components (inline `style=`, `<dialog>`, `<select>`, `<input>`, `<textarea>`). Run it in CI next to `templ generate`.
+`ruta lint ./views` fails on raw markup that bypasses components (inline `style=`, `<dialog>`, `<select>`, `<input>`, `<textarea>`). Run it in CI next to `templ generate`. In an app that already has raw markup, record it once with `ruta lint --baseline .ruta-lint --write-baseline ./views` and run `ruta lint --baseline .ruta-lint ./views` in CI: only new findings fail, and moving code around does not (the baseline counts findings per file and rule). Rewrite the baseline as pages move to components, so it only shrinks.

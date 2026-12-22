@@ -40,3 +40,28 @@ func TestLintFindsRawMarkup(t *testing.T) {
 	require.Error(t, err)
 	require.NotContains(t, out.String(), "inline style")
 }
+
+func TestLintBaselineFailsOnlyOnNewFindings(t *testing.T) {
+	dir := t.TempDir()
+	views := filepath.Join(dir, "views")
+	require.NoError(t, os.Mkdir(views, 0o755))
+	page := filepath.Join(views, "x.templ")
+	base := filepath.Join(dir, "baseline")
+	require.NoError(t, os.WriteFile(page, []byte("templ X() {\n\t<table></table>\n}\n"), 0o600))
+
+	var out bytes.Buffer
+	require.NoError(t, run([]string{"lint", "--baseline", base, "--write-baseline", views}, &out))
+	require.NoError(t, run([]string{"lint", "--baseline", base, views}, &out), "a known finding passes")
+
+	// A line added above moves the known finding; it is still known.
+	require.NoError(t, os.WriteFile(page, []byte("templ X() {\n\t<p></p>\n\t<table></table>\n\t<textarea></textarea>\n}\n"), 0o600))
+	out.Reset()
+	require.Error(t, run([]string{"lint", "--baseline", base, views}, &out))
+	require.Contains(t, out.String(), "x.templ:4: raw <textarea>")
+	require.NotContains(t, out.String(), "<table>")
+
+	require.NoError(t, os.WriteFile(page, []byte("templ X() {}\n"), 0o600))
+	out.Reset()
+	require.NoError(t, run([]string{"lint", "--baseline", base, views}, &out))
+	require.Contains(t, out.String(), "1 known findings are gone")
+}

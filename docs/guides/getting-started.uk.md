@@ -56,4 +56,4 @@ go doc github.com/infoma-tech/ruta.ButtonProps                   # власти�
 
 ## Тримати сторінки в системі
 
-`ruta lint ./views` падає на ручній розмітці, що обходить компоненти (інлайн `style=`, `<dialog>`, `<select>`, `<input>`, `<textarea>`). Запускайте в CI поруч із `templ generate`.
+`ruta lint ./views` падає на ручній розмітці, що обходить компоненти (інлайн `style=`, `<dialog>`, `<select>`, `<input>`, `<textarea>`). Запускайте в CI поруч із `templ generate`. Якщо в застосунку вже є ручна розмітка, зафіксуйте її один раз через `ruta lint --baseline .ruta-lint --write-baseline ./views` і запускайте в CI `ruta lint --baseline .ruta-lint ./views`: падають лише нові порушення, а перенесення коду їх не створює (baseline рахує порушення за файлом і правилом). Перезаписуйте baseline, коли сторінки переходять на компоненти, щоб він лише зменшувався.

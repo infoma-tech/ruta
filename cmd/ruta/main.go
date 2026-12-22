@@ -3,7 +3,7 @@
 //
 //	ruta docs [--lang uk]            list pages
 //	ruta docs <name> [--lang uk]     print one page (component, alias or guide)
-//	ruta lint [--max-style N] <dir>  report raw markup in .templ files
+//	ruta lint [--max-style N] [--baseline F [--write-baseline]] <dir>  report raw markup in .templ files
 //	ruta icons                       list icon names
 package main
 
