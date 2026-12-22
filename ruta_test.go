@@ -232,3 +232,14 @@ func TestToastRegionHoldsTemplatesForScriptToasts(t *testing.T) {
 	}
 	require.Equal(t, 1, strings.Count(html, `role="alert"`), "only the danger template is an alert")
 }
+
+func TestNotificationOpenActionPostsIDAndHref(t *testing.T) {
+	html := render(t, context.Background(), ruta.NotificationList(ruta.NotificationsMenuProps{
+		OpenAction: "/notifications/open",
+		Items:      []ruta.Notification{{ID: "n1", Title: "Paid", Href: "/payments/1", Unread: true}},
+	}))
+	require.Contains(t, html, `<form method="post" action="/notifications/open">`)
+	require.Contains(t, html, `name="id" value="n1"`)
+	require.Contains(t, html, `name="href" value="/payments/1"`)
+	require.Contains(t, html, `id="ruta-notifications-list"`)
+}

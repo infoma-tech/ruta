@@ -8,7 +8,7 @@ summary: Small building blocks for the application frame: dismissible hints, KPI
 
 - `Hint` is an explanation worth reading once: how a page works, what a term means. It starts open; "Got it, hide" collapses it and remembers that in `localStorage`, while the title stays so it can be opened again. Use `Dismissed` when the application tracks dismissal on the server. Not for current state or errors: use `Callout`.
 - `Stat` shows one key figure with its label; `StatGroup` lays several out in one bordered row, two columns on phones. The label says what the number is; use `Hint` for context ("35 accounts", "for December") and `Tone` only for a state (Danger for debt). `Href` makes the whole figure a link to the details behind it.
-- `NotificationsMenu` is the bell in the top bar with an unread count and a popover panel of recent notifications. `NotificationCount` and `NotificationList` render the two parts a server patches live (SSE). `Actions` renders in the panel header (for example "Mark all as read").
+- `NotificationsMenu` is the bell in the top bar with an unread count and a popover panel of recent notifications. `NotificationCount` and `NotificationList` render the two parts a server patches live (SSE). `Actions` renders in the panel header (for example "Mark all as read"). Patch the list with `NotificationList` and the same props as the menu. With `OpenAction`, opening a notification POSTs its `id` and `href` to that URL, so the server marks it read and redirects; without it, items are plain links.
 - `CommandPalette` is a search dialog over pages and actions, opened with Ctrl+K or ⌘K anywhere, or with `CommandTrigger` in the top bar. Typing filters, arrow keys move, Enter runs. A command with `Href` navigates; without it, `Attrs` (such as `data-on:click`) run the action. Before navigating, the palette dispatches the cancelable `ruta:navigate` event (`detail.url`): an app that swaps pages itself calls `preventDefault()` and loads the page its own way. `CommandTrigger` shows ⌘K on Apple devices and Ctrl K elsewhere.
 - `SectionLayout` splits a section with several subpages (settings, a profile) into a side navigation and the content. On narrow screens the navigation becomes a scrolling row above the content.
 
@@ -29,7 +29,7 @@ summary: Small building blocks for the application frame: dismissible hints, KPI
 
 - `Hint` uses `details`/`summary`, so it is keyboard-operable and announces expansion; the hide control is a real button.
 - `Stat` is text, not a colour-only signal: the label and hint carry the meaning, `Tone` adds a semantic tone.
-- `NotificationsMenu` uses a button whose `aria-label` includes the unread count and a popover list; `NotificationList` items are links when they have `Href`.
+- `NotificationsMenu` uses a button whose `aria-label` includes the unread count and a popover list; `NotificationList` items are links when they have `Href`, or submit buttons with `OpenAction`.
 - `CommandPalette` is a native `dialog` with a combobox input, `role="listbox"`/`option`, arrow keys and Esc; `CommandTrigger` has a visible label and a keyboard hint.
 - `SectionLayout` uses a `nav` with an accessible label and `aria-current="page"` for the active item.
 
