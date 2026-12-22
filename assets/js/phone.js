@@ -24,9 +24,10 @@ function setup(root) {
   /** National digits of whatever was typed, pasted or autofilled. @param {string} raw */
   const national = (raw) => {
     let d = onlyDigits(raw);
-    // After the country code a 0 is a digit; only a national number drops the trunk.
+    // After the country code a 0 is a digit, and a complete national number
+    // (as shown for "+3800…") keeps it; otherwise a leading trunk is dropped.
     if (d.length > size && d.startsWith(cc)) d = d.slice(cc.length);
-    else if (trunk && d.startsWith(trunk)) d = d.slice(trunk.length);
+    else if (trunk && d.length !== size && d.startsWith(trunk)) d = d.slice(trunk.length);
     return d.slice(0, size);
   };
 
