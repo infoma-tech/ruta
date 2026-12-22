@@ -509,6 +509,7 @@ templ pickers(vm pageVM) {
 					Placeholder: vm.tr("Add a tag", "Додати тег"),
 					Suggestions: []string{"billing", "urgent", "contract"},
 				})
+				@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "color", Label: vm.tr("Color", "Колір")}, Type: ruta.InputColor, Value: "#2563eb"})
 				@ruta.PhoneInput(ruta.PhoneInputProps{
 					FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Required: true},
 					Format:     ruta.PhoneUkraine,

@@ -6,7 +6,7 @@ summary: Labelled fields with hint and error, wired for accessibility.
 ---
 ## Use
 
-- `Input` for one line: text, email, tel, number, password (`Reveal` adds a show-password toggle), search (with a search icon, no autocomplete), date and time.
+- `Input` for one line: text, email, tel, number, password (`Reveal` adds a show-password toggle), search (with a search icon, no autocomplete), date and time, and color (`InputColor`: the native picker shown as a swatch).
 - `PhoneInput` for a phone number: the country prefix (`Format: ruta.PhoneUkraine`) is fixed before the field, and typing groups the digits ("50 123 45 67"). Pasted or autofilled numbers in any form ("+380 50…", "050-…") are reduced to the national digits; an incomplete number shows an error after the person leaves the field and blocks the submit. The form sends the full number ("+380501234567"). Without script it sends the digits as typed, so normalise on the server with `Format.Normalize`. `Bind` ties it to a Datastar signal; a number the signal sets is grouped too. For a login, set `Autocomplete: ruta.AutocompleteUsername` so password managers pair it with the password.
 - `TextArea` for several lines; it grows with its content.
 - `Select` to pick one of a few known options. With `Placeholder` and `Required` the form cannot be sent without a choice.
