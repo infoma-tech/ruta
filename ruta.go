@@ -49,6 +49,37 @@ const (
 	Large  Size = "lg"
 )
 
+// InputType is the type of an Input. The zero value is InputText.
+type InputType string
+
+// Input types. Pair them with Autocomplete and Inputmode so phones show the
+// right keyboard and browsers can fill the field.
+const (
+	InputText          InputType = ""
+	InputEmail         InputType = "email"
+	InputTel           InputType = "tel"
+	InputNumber        InputType = "number"
+	InputPassword      InputType = "password"
+	InputSearch        InputType = "search"
+	InputDate          InputType = "date"
+	InputDateTimeLocal InputType = "datetime-local"
+	InputTime          InputType = "time"
+	InputURL           InputType = "url"
+)
+
+// ButtonType is the type of a button element. The zero value is
+// ButtonDefault: a plain button that never submits a form by accident.
+type ButtonType string
+
+// Button types.
+const (
+	ButtonDefault ButtonType = ""
+	ButtonSubmit  ButtonType = "submit"
+	ButtonReset   ButtonType = "reset"
+)
+
+func (t ButtonType) attr() string { return string(or(t, "button")) }
+
 func cls(base string, mods ...string) string {
 	var b strings.Builder
 	b.WriteString(base)

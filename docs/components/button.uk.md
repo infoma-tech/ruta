@@ -17,7 +17,7 @@ summary: Виконує дію; з Href — переходить на іншу �
 
 - Одна `Primary` на екран, решта — `Secondary` або `Ghost`.
 - Пишіть дієслово і, де треба, обʼєкт: «Виставити рахунки», «Додати тариф».
-- `Type: "submit"` — лише на кнопці, що відправляє форму. Типово `"button"`, тож інші кнопки форму випадково не відправлять.
+- `Type: ruta.ButtonSubmit` — лише на кнопці, що відправляє форму. Типово `ButtonDefault` (`type="button"`), тож інші кнопки форму випадково не відправлять.
 - `Busy` із сигналом-індикатором Datastar — для дій, що тривають.
 
 ## Ні
@@ -35,7 +35,7 @@ summary: Виконує дію; з Href — переходить на іншу �
 ## Приклад
 
 ```templ
-@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: "submit", Icon: "check"}) {
+@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: ruta.ButtonSubmit, Icon: "check"}) {
 	Зберегти зміни
 }
 @ruta.Button(ruta.ButtonProps{Href: "/tariffs/new", Icon: "plus"}) {
@@ -47,6 +47,6 @@ summary: Виконує дію; з Href — переходить на іншу �
 	Зберегти
 }
 @ruta.ToggleButton(ruta.ToggleButtonProps{Label: "Стежити за зверненням", Pressed: t.Following,
-	Icon: "eye", IconOff: "eye-off", Type: "submit", Name: "following", Value: strconv.FormatBool(!t.Following),
+	Icon: "eye", IconOff: "eye-off", Type: ruta.ButtonSubmit, Name: "following", Value: strconv.FormatBool(!t.Following),
 	Hint: "Сповіщення про коментарі й зміну стану"})
 ```

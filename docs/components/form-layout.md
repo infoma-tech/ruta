@@ -22,7 +22,7 @@ summary: Field grid with a readable width, and one place for form actions.
 		…fields…
 		@ruta.FormActions(ruta.FormActionsProps{}) {
 			@ruta.Button(ruta.ButtonProps{Href: "/tariffs"}) { Cancel }
-			@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: "submit"}) { Save }
+			@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: ruta.ButtonSubmit}) { Save }
 		}
 	}
 </form>

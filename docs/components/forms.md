@@ -37,7 +37,7 @@ Every field takes `Name`, `Label`, `Hint`, `Error`, `Required`, `Disabled` (`Fie
 ```templ
 @ruta.FormGrid() {
 	@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "phone", Label: "Phone", Required: true,
-		Hint: "Used to sign in."}, Type: "tel", Autocomplete: "tel", Inputmode: "tel"})
+		Hint: "Used to sign in."}, Type: ruta.InputTel, Autocomplete: "tel", Inputmode: "tel"})
 	@ruta.Select(ruta.SelectProps{FieldProps: ruta.FieldProps{Name: "unit", Label: "Unit"},
 		Placeholder: "Choose…", Options: units, Value: t.Unit})
 	@ruta.Switch(ruta.CheckProps{Name: "active", Label: "Active", Description: "Used for new invoices.", Checked: t.Active})
