@@ -40,7 +40,7 @@ ruta is a public design-system library. Never commit internal links, hostnames, 
 - English pages are canonical and short: Use, Do, Don't, Accessibility, Example. Properties stay in godoc.
 - Translations keep `category` and `covers` and translate the rest.
 - Comments and godoc are in English.
-- The README is the front page on GitHub: every component, tool and guide is listed there. A new component, a new prop that adds a capability (server search, signal binding) or a new tool updates its row in the same change. A visible change to a component reruns `make screenshots` (images in `docs/images`, light and dark).
+- The README is the front page on GitHub: every component, tool and guide is listed there. A new component, a new prop that adds a capability (server search, signal binding) or a new tool updates its row in the same change. A visible change to a component reruns `make screenshots` (images in `docs/images`, light and dark, plus `social-preview.png`, which is uploaded by hand in GitHub Settings → Social preview). Keep the badges at the top working and the CONTRIBUTING checklist in step with these rules.
 
 ## Before you push
 

@@ -1,0 +1,30 @@
+name: Bug report
+description: A component renders or behaves incorrectly.
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: Combobox
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Include the props you passed or a short templ snippet.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ruta version
+      placeholder: v0.3.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Firefox 147, macOS

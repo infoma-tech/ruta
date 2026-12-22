@@ -1,8 +1,16 @@
 # ruta
 
-A design system for server-rendered Go applications built with [templ](https://templ.guide) and [Datastar](https://data-star.dev).
+[![Tests](https://img.shields.io/github/actions/workflow/status/infoma-tech/ruta/ci.yml?branch=main&label=tests&logo=github)](https://github.com/infoma-tech/ruta/actions/workflows/ci.yml?query=branch%3Amain)
+[![Go Reference](https://pkg.go.dev/badge/github.com/infoma-tech/ruta.svg)](https://pkg.go.dev/github.com/infoma-tech/ruta)
+[![Release](https://img.shields.io/github/v/release/infoma-tech/ruta?sort=semver)](https://github.com/infoma-tech/ruta/releases)
+[![Go version](https://img.shields.io/github/go-mod/go-version/infoma-tech/ruta)](go.mod)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-ruta gives each interface pattern one component, with accessibility enforced in code, tokens for every visual decision, and a small runtime that leans on the platform: native `<dialog>`, `popover`, invoker commands, `light-dark()`. No build step and no Node in your application: `go get` and render.
+**Accessible UI components for server-rendered Go apps, built with [templ](https://templ.guide) and [Datastar](https://data-star.dev). No Node, no build step: `go get` and render.**
+
+ruta gives each interface pattern one component, with accessibility enforced in code, tokens for every visual decision, and a small runtime that leans on the platform: native `<dialog>`, `popover`, invoker commands, `light-dark()`.
+
+[Getting started](docs/guides/getting-started.md) · [Components](#components) · [Screenshots](#screenshots) · [API reference](https://pkg.go.dev/github.com/infoma-tech/ruta) · [Releases](https://github.com/infoma-tech/ruta/releases)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
@@ -17,6 +25,14 @@ ruta gives each interface pattern one component, with accessibility enforced in 
 	}
 }
 ```
+
+## Why ruta
+
+- **You write Go, not a frontend toolchain.** CSS and JS ship inside the module and are served by `ruta.Assets()`. There is no Tailwind, bundler or `node_modules` in your project.
+- **Mistakes fail in tests, not in production.** A dialog without a title or an icon button without a label returns an error instead of rendering inaccessible markup, and `ruta lint` flags raw `<dialog>`, `<select>` or `<table>` that should be a component.
+- **Interactive without a SPA.** Dialogs, comboboxes, toasts and filters work with plain HTML forms and get richer with Datastar signals and server-sent events.
+- **Your styles win.** Everything sits in cascade layers, so one unlayered rule in your stylesheet overrides ruta without `!important`.
+- **Ready for agents.** `ruta docs` gives coding agents the same short usage pages people read, and `AGENTS.md` lists the conventions.
 
 ## Features
 
@@ -155,12 +171,10 @@ Datastar evaluates expressions with `Function`, so pages that use it need `'unsa
 
 ## Contributing
 
-```sh
-make check   # templ generate, vet, tests, JS type check, lint
-```
-
-See [AGENTS.md](AGENTS.md) for the conventions every change follows.
+Bug reports, ideas and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; it explains how to run the checks and what every change includes.
 
 ## License
 
 MIT. Datastar (`assets/datastar.js`) is MIT-licensed by its authors; the icons follow Lucide (ISC).
+
+If ruta saves you time, a ⭐ helps other Go developers find it.
