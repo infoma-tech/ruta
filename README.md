@@ -95,6 +95,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 | [Table](docs/components/table.md) | Data table with a named scroll region and an optional card layout on phones. |
 | [DescriptionList](docs/components/description-list.md) | Label–value pairs for the details of an object. |
 | [Badge](docs/components/badge.md) | Short status of an object, colored by role. |
+| [MapPin](docs/components/map-pin.md) | A map marker in a category color with an emoji (out-of-order ring, alarm pulse), with markup a map library can reuse so lists match the map. |
 | [Money](docs/components/money.md) | An amount with tabular digits and a smaller currency symbol. |
 | [Icon](docs/components/icon.md) | Inline stroke icons by name, sized to the text. |
 

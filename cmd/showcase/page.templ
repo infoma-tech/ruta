@@ -266,6 +266,16 @@ templ content(vm pageVM) {
 					}
 				}
 			}
+			@ruta.Card(ruta.CardProps{Title: vm.tr("Map pins", "Мітки на мапі")}) {
+				@ruta.Cluster(ruta.StackProps{}) {
+					@ruta.MapPin(ruta.MapPinProps{Icon: "🔧", Color: "#2563eb"})
+					@ruta.MapPin(ruta.MapPinProps{Icon: "💡", Color: "#d97706"})
+					@ruta.MapPin(ruta.MapPinProps{Icon: "🌳", Color: "#16a34a"})
+					@ruta.MapPin(ruta.MapPinProps{Icon: "🧯", Color: "#64748b", Tone: ruta.Danger, Label: vm.tr("Fire extinguisher, out of order", "Вогнегасник, несправний")})
+					@ruta.MapPin(ruta.MapPinProps{Icon: "🌡️", Color: "#dc2626", Pulse: true, Label: vm.tr("Sensor out of range", "Датчик поза межами")})
+					@ruta.MapPin(ruta.MapPinProps{})
+				}
+			}
 			@ruta.Card(ruta.CardProps{Title: vm.tr("Amounts", "Суми")}) {
 				@ruta.DescriptionList(ruta.DescriptionListProps{Inline: true, Items: []ruta.DescItem{
 					{Label: vm.tr("Charged", "Нараховано"), Content: ruta.Money(ruta.MoneyProps{Value: ruta.LocaleFrom(ctx).FormatMinor(206841), Currency: "₴"})},

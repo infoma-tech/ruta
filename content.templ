@@ -1,5 +1,15 @@
 package ruta
 
+import (
+	"regexp"
+	"strings"
+)
+
+// DefaultMapPinIcon is the glyph of a MapPin without an Icon.
+const DefaultMapPinIcon = "📍"
+
+var hexColor = regexp.MustCompile(`^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$`)
+
 // BadgeProps configures Badge.
 type BadgeProps struct {
 	// Tone is the role of the status. Two different meanings in the same
@@ -17,6 +27,50 @@ type BadgeProps struct {
 templ Badge(p BadgeProps) {
 	<span class={ cls("r-badge", mod("r-tone-", string(p.Tone)), when(p.Dot, "r-badge-dot")) } { p.Attrs... }>
 		{ children... }
+	</span>
+}
+
+// MapPinProps configures MapPin.
+type MapPinProps struct {
+	// Icon is a short glyph inside the pin, usually an emoji; defaults to 📍.
+	Icon string
+	// Color fills the pin: a hex color ("#16a34a"). Anything else keeps the
+	// default green.
+	Color string
+	// Tone Danger rings the pin in red (out of order); others are ignored.
+	Tone Tone
+	// Pulse draws attention with a pulsing ring (an alarm); it stops when
+	// the person asked for reduced motion.
+	Pulse bool
+	// Label names the pin for screen readers. Without it the pin is
+	// decorative: give the name next to it, as text.
+	Label string
+	// Attrs go on the pin, IconAttrs on its glyph (a Datastar data-text for
+	// a live preview).
+	Attrs     templ.Attributes
+	IconAttrs templ.Attributes
+}
+
+// MapPin is a map marker: a teardrop in a category color with an emoji.
+// Use it in lists and previews so they match the markers on the map. A map
+// library that builds markers in script uses the same markup: a span
+// .r-map-pin (with --r-pin for the color, .r-tone-danger, .r-map-pin-pulse)
+// holding a span .r-map-pin-icon.
+templ MapPin(p MapPinProps) {
+	<span
+		class={ cls("r-map-pin", when(p.Tone == Danger, "r-tone-danger"), when(p.Pulse, "r-map-pin-pulse")) }
+		if hexColor.MatchString(p.Color) {
+			data-ruta-pin-color={ p.Color }
+		}
+		if p.Label != "" {
+			role="img"
+			aria-label={ p.Label }
+		} else {
+			aria-hidden="true"
+		}
+		{ p.Attrs... }
+	>
+		<span class="r-map-pin-icon" { p.IconAttrs... }>{ or(strings.TrimSpace(p.Icon), DefaultMapPinIcon) }</span>
 	</span>
 }
 
