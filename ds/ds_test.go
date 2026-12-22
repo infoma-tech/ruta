@@ -2,6 +2,7 @@ package ds_test
 
 import (
 	"testing"
+	"time"
 
 	"github.com/a-h/templ"
 	"github.com/stretchr/testify/require"
@@ -11,7 +12,7 @@ import (
 
 func TestOnWithModifiers(t *testing.T) {
 	require.Equal(t, templ.Attributes{"data-on:input__debounce.300ms": "@get('/q')"},
-		ds.On("input", ds.Get("/q"), "debounce.300ms"))
+		ds.On(ds.Input, ds.Get("/q"), ds.Debounce(300*time.Millisecond)))
 }
 
 func TestActionURLIsQuoted(t *testing.T) {

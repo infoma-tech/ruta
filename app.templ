@@ -21,10 +21,10 @@ templ Hint(p HintProps) {
 	} else {
 		<details class="r-hint-box" data-ruta-hint={ p.Key } open?={ !p.Dismissed }>
 			<summary class="r-hint-summary">
-				@Icon("circle-help")
+				@Icon(IconCircleHelp)
 				<span>{ p.Title }</span>
 				<span class="r-hint-chevron">
-					@Icon("chevron-down")
+					@Icon(IconChevronDown)
 				</span>
 			</summary>
 			<div class="r-hint-body">
@@ -128,7 +128,7 @@ templ NotificationsMenu(p NotificationsMenuProps) {
 		title={ LocaleFrom(ctx).Notifications }
 		{ p.TriggerAttrs... }
 	>
-		@Icon("bell")
+		@Icon(IconBell)
 		@NotificationCount(p.id(), p.Unread)
 	</button>
 	<div id={ p.id() } class="r-menu r-notifications" popover>
@@ -187,7 +187,7 @@ type Command struct {
 	// Href is where the command goes. Without it, choosing the command
 	// clicks it, so Attrs (data-on:click, form) run the action.
 	Href string
-	Icon string
+	Icon IconName
 	// Keywords are extra words that find the command (synonyms, English).
 	Keywords string
 	Attrs    templ.Attributes
@@ -214,7 +214,7 @@ func (p CommandPaletteProps) id() string { return or(p.ID, "ruta-command") }
 templ CommandPalette(p CommandPaletteProps) {
 	<dialog id={ p.id() } class="r-dialog r-command" closedby="any" aria-label={ LocaleFrom(ctx).Search } data-ruta-command>
 		<div class="r-command-search">
-			@Icon("search")
+			@Icon(IconSearch)
 			<input
 				class="r-command-input"
 				type="text"
@@ -262,7 +262,7 @@ templ CommandPalette(p CommandPaletteProps) {
 // CommandPalette with the given ID ("" for the default).
 templ CommandTrigger(id string) {
 	<button type="button" class="r-command-trigger" { OpenDialog(or(id, "ruta-command"))... }>
-		@Icon("search")
+		@Icon(IconSearch)
 		<span class="r-command-trigger-text">{ LocaleFrom(ctx).Search }…</span>
 		<kbd class="r-kbd">Ctrl K</kbd>
 	</button>

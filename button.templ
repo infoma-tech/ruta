@@ -27,8 +27,8 @@ type ButtonProps struct {
 	// Href renders an <a> styled as a button: navigation, not an action.
 	Href string
 	// Icon goes before the label, IconEnd after it.
-	Icon    string
-	IconEnd string
+	Icon    IconName
+	IconEnd IconName
 	// Block stretches the button to the container width.
 	Block    bool
 	Disabled bool
@@ -75,7 +75,7 @@ templ Button(p ButtonProps) {
 	}
 }
 
-templ buttonInner(icon, iconEnd string) {
+templ buttonInner(icon, iconEnd IconName) {
 	if icon != "" {
 		@Icon(icon)
 	}
@@ -89,7 +89,7 @@ templ buttonInner(icon, iconEnd string) {
 
 // IconButtonProps configures IconButton.
 type IconButtonProps struct {
-	Icon string
+	Icon IconName
 	// Label is the accessible name and tooltip. Required. Name the action and
 	// the object ("Delete tariff Water"), not just the action: a screen reader
 	// lists twenty identical "Delete" buttons otherwise.
@@ -125,8 +125,8 @@ type ToggleButtonProps struct {
 	Label   string
 	Pressed bool
 	// Icon shows while pressed, IconOff while not. IconOff defaults to Icon.
-	Icon    string
-	IconOff string
+	Icon    IconName
+	IconOff IconName
 	// Hint is the tooltip. Say what the current state gives and what a click
 	// does. Empty means Label.
 	Hint  string

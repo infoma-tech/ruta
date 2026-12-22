@@ -45,14 +45,14 @@ func (vm pageVM) link(key, value string) string {
 func (vm pageVM) nav() []ruta.NavSection {
 	return []ruta.NavSection{
 		{Title: vm.tr("Components", "Компоненти"), Items: []ruta.NavItem{
-			{Label: vm.tr("Actions", "Дії"), Href: "#actions", Icon: "sparkles", Active: true},
-			{Label: vm.tr("Feedback", "Зворотний звʼязок"), Href: "#feedback", Icon: "bell", Badge: "3"},
-			{Label: vm.tr("Content", "Вміст"), Href: "#content", Icon: "file-text"},
-			{Label: vm.tr("App controls", "Керування"), Href: "#app-controls", Icon: "command"},
-			{Label: vm.tr("Forms", "Форми"), Href: "#forms", Icon: "pencil"},
-			{Label: vm.tr("Pickers", "Вибір"), Href: "#pickers", Icon: "list-filter"},
-			{Label: vm.tr("Overlays", "Шари"), Href: "#overlays", Icon: "copy"},
-			{Label: vm.tr("Structure", "Структура"), Icon: "map", Children: []ruta.NavItem{
+			{Label: vm.tr("Actions", "Дії"), Href: "#actions", Icon: ruta.IconSparkles, Active: true},
+			{Label: vm.tr("Feedback", "Зворотний звʼязок"), Href: "#feedback", Icon: ruta.IconBell, Badge: "3"},
+			{Label: vm.tr("Content", "Вміст"), Href: "#content", Icon: ruta.IconFileText},
+			{Label: vm.tr("App controls", "Керування"), Href: "#app-controls", Icon: ruta.IconSettings},
+			{Label: vm.tr("Forms", "Форми"), Href: "#forms", Icon: ruta.IconPencil},
+			{Label: vm.tr("Pickers", "Вибір"), Href: "#pickers", Icon: ruta.IconSearch},
+			{Label: vm.tr("Overlays", "Шари"), Href: "#overlays", Icon: ruta.IconCopy},
+			{Label: vm.tr("Structure", "Структура"), Icon: ruta.IconMap, Children: []ruta.NavItem{
 				{Label: vm.tr("Navigation", "Навігація"), Href: "#navigation"},
 				{Label: vm.tr("Tables", "Таблиці"), Href: "#tables"},
 			}},
@@ -194,9 +194,9 @@ func page(vm pageVM) templ.Component {
 			Topbar:      topbar(vm),
 			Crumbs:      []ruta.Crumb{{Label: "ruta", Href: "/"}, {Label: vm.tr("Showcase", "Вітрина")}},
 			TabBar: []ruta.NavItem{
-				{Label: vm.tr("Actions", "Дії"), Href: "#actions", Icon: "sparkles", Active: true},
-				{Label: vm.tr("Forms", "Форми"), Href: "#forms", Icon: "pencil"},
-				{Label: vm.tr("Tables", "Таблиці"), Href: "#tables", Icon: "receipt"},
+				{Label: vm.tr("Actions", "Дії"), Href: "#actions", Icon: ruta.IconSparkles, Active: true},
+				{Label: vm.tr("Forms", "Форми"), Href: "#forms", Icon: ruta.IconPencil},
+				{Label: vm.tr("Tables", "Таблиці"), Href: "#tables", Icon: ruta.IconReceipt},
 			},
 			TabBarLabel: vm.tr("Sections", "Розділи"),
 		}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var4), templ_7745c5c3_Buffer)
@@ -271,7 +271,7 @@ func sidebarFoot(vm pageVM) templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Href: "https://github.com/infoma-tech/ruta", Variant: ruta.Ghost, Block: true, Icon: "globe"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var7), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Href: "https://github.com/infoma-tech/ruta", Variant: ruta.Ghost, Block: true, Icon: ruta.IconGlobe}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var7), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -492,7 +492,7 @@ func headActions(vm pageVM) templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Icon: "download"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var18), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Icon: ruta.IconDownload}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var18), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -519,7 +519,7 @@ func headActions(vm pageVM) templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: "plus", Attrs: ruta.OpenDialog("new-tariff")}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var20), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: ruta.IconPlus, Attrs: ruta.OpenDialog("new-tariff")}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var20), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -696,7 +696,7 @@ func actions(vm pageVM) templ.Component {
 							}
 							return nil
 						})
-						templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Destructive, Icon: "trash"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var33), templ_7745c5c3_Buffer)
+						templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Destructive, Icon: ruta.IconTrash}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var33), templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -849,24 +849,24 @@ func actions(vm pageVM) templ.Component {
 							}
 							return nil
 						})
-						templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Size: ruta.Large, Variant: ruta.Primary, IconEnd: "chevron-right"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var44), templ_7745c5c3_Buffer)
+						templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Size: ruta.Large, Variant: ruta.Primary, IconEnd: ruta.IconChevronRight}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var44), templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = ruta.IconButton(ruta.IconButtonProps{Icon: "pencil", Label: vm.tr("Edit tariff Water", "Редагувати тариф «Вода»")}).Render(ctx, templ_7745c5c3_Buffer)
+						templ_7745c5c3_Err = ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconPencil, Label: vm.tr("Edit tariff Water", "Редагувати тариф «Вода»")}).Render(ctx, templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = ruta.IconButton(ruta.IconButtonProps{Icon: "copy", Label: vm.tr("Copy", "Копіювати"), Variant: ruta.Secondary}).Render(ctx, templ_7745c5c3_Buffer)
+						templ_7745c5c3_Err = ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconCopy, Label: vm.tr("Copy", "Копіювати"), Variant: ruta.Secondary}).Render(ctx, templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Follow ticket", "Стежити за зверненням"), Pressed: true, Icon: "eye", IconOff: "eye-off",
+						templ_7745c5c3_Err = ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Follow ticket", "Стежити за зверненням"), Pressed: true, Icon: ruta.IconEye, IconOff: ruta.IconEyeOff,
 							Hint: vm.tr("You get notified about comments and status changes. Click to stop following", "Ви отримуєте сповіщення про коментарі й зміну стану. Натисніть, щоб не стежити")}).Render(ctx, templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Follow ticket", "Стежити за зверненням"), Icon: "eye", IconOff: "eye-off",
+						templ_7745c5c3_Err = ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Follow ticket", "Стежити за зверненням"), Icon: ruta.IconEye, IconOff: ruta.IconEyeOff,
 							Hint: vm.tr("Follow: get notified about comments and status changes", "Стежити: отримувати сповіщення про коментарі й зміну стану")}).Render(ctx, templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
@@ -920,7 +920,7 @@ func actions(vm pageVM) templ.Component {
 							}
 							return nil
 						})
-						templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Busy: "busy", Attrs: ds.On("click", "$busy=true; setTimeout(() => $busy=false, 1500)")}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var46), templ_7745c5c3_Buffer)
+						templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Busy: "busy", Attrs: ds.On(ds.Click, "$busy=true; setTimeout(() => $busy=false, 1500)")}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var46), templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -1140,13 +1140,13 @@ func feedback(vm pageVM) templ.Component {
 						}
 						return nil
 					})
-					templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: "plus", Attrs: ruta.OpenDialog("new-tariff")}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var60), templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: ruta.IconPlus, Attrs: ruta.OpenDialog("new-tariff")}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var60), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = ruta.EmptyState(ruta.EmptyStateProps{Icon: "receipt", Title: vm.tr("No tariffs yet", "Тарифів ще немає"), Description: vm.tr("Tariffs set the price of each service in invoices.", "Тарифи задають ціну кожної послуги в рахунках.")}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var59), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ruta.EmptyState(ruta.EmptyStateProps{Icon: ruta.IconReceipt, Title: vm.tr("No tariffs yet", "Тарифів ще немає"), Description: vm.tr("Tariffs set the price of each service in invoices.", "Тарифи задають ціну кожної послуги в рахунках.")}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var59), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1619,7 +1619,7 @@ func forms(vm pageVM) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Hint: vm.tr("Used to sign in.", "Для входу в кабінет.")}, Type: ruta.InputTel, Autocomplete: "tel", Inputmode: "tel"}).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Hint: vm.tr("Used to sign in.", "Для входу в кабінет.")}, Type: ruta.InputTel, Autocomplete: ruta.AutocompleteTel, Inputmode: ruta.InputmodeTel}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -1627,7 +1627,7 @@ func forms(vm pageVM) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "price", Label: vm.tr("Price", "Ціна"), Error: vm.tr("Enter a price above zero.", "Вкажіть ціну, більшу за нуль.")}, Type: ruta.InputNumber, Step: "0.01", Inputmode: "decimal", Value: "0"}).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "price", Label: vm.tr("Price", "Ціна"), Error: vm.tr("Enter a price above zero.", "Вкажіть ціну, більшу за нуль.")}, Type: ruta.InputNumber, Step: "0.01", Inputmode: ruta.InputmodeDecimal, Value: "0"}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -1635,7 +1635,7 @@ func forms(vm pageVM) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "password", Label: vm.tr("Password", "Пароль")}, Type: ruta.InputPassword, Autocomplete: "new-password", Reveal: true}).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "password", Label: vm.tr("Password", "Пароль")}, Type: ruta.InputPassword, Autocomplete: ruta.AutocompleteNewPassword, Reveal: true}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -1790,7 +1790,7 @@ func deleteTariff(vm pageVM) templ.Component {
 			return nil
 		})
 		templ_7745c5c3_Err = ruta.ConfirmButton(ruta.ConfirmButtonProps{
-			ButtonProps:  ruta.ButtonProps{Variant: ruta.DangerQuiet, Icon: "trash", Attrs: templ.Attributes{"formnovalidate": true}},
+			ButtonProps:  ruta.ButtonProps{Variant: ruta.DangerQuiet, Icon: ruta.IconTrash, Attrs: templ.Attributes{"formnovalidate": true}},
 			Question:     vm.tr("Delete tariff Water? Issued invoices keep it.", "Видалити тариф «Вода»? У виставлених рахунках він залишиться."),
 			ConfirmLabel: vm.tr("Delete", "Видалити"),
 		}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var97), templ_7745c5c3_Buffer)
@@ -1918,7 +1918,7 @@ func overlays(vm pageVM) templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Attrs: ds.On("click", ds.Set("editOpen", "true"))}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var104), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ruta.Button(ruta.ButtonProps{Attrs: ds.On(ds.Click, ds.Set("editOpen", "true"))}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var104), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1957,7 +1957,7 @@ func overlays(vm pageVM) templ.Component {
 						}
 						return nil
 					})
-					templ_7745c5c3_Err = ruta.MenuItem(ruta.MenuItemProps{Href: "#", Icon: "pencil"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var107), templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.MenuItem(ruta.MenuItemProps{Href: "#", Icon: ruta.IconPencil}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var107), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -1984,7 +1984,7 @@ func overlays(vm pageVM) templ.Component {
 						}
 						return nil
 					})
-					templ_7745c5c3_Err = ruta.MenuItem(ruta.MenuItemProps{Icon: "copy"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var109), templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.MenuItem(ruta.MenuItemProps{Icon: ruta.IconCopy}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var109), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -2015,7 +2015,7 @@ func overlays(vm pageVM) templ.Component {
 						}
 						return nil
 					})
-					templ_7745c5c3_Err = ruta.MenuItem(ruta.MenuItemProps{Icon: "trash", Tone: ruta.Danger}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var111), templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.MenuItem(ruta.MenuItemProps{Icon: ruta.IconTrash, Tone: ruta.Danger}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var111), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -2060,7 +2060,7 @@ func overlays(vm pageVM) templ.Component {
 						}
 						return nil
 					})
-					templ_7745c5c3_Err = ruta.MenuItem(ruta.MenuItemProps{Icon: "download"}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var114), templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = ruta.MenuItem(ruta.MenuItemProps{Icon: ruta.IconDownload}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var114), templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -2568,7 +2568,7 @@ func tables(vm pageVM) templ.Component {
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
-						templ_7745c5c3_Err = ruta.IconButton(ruta.IconButtonProps{Icon: "chevron-right", Label: vm.tr("Open account ", "Відкрити рахунок ") + a.Number, Href: "#tables", Size: ruta.Small}).Render(ctx, templ_7745c5c3_Buffer)
+						templ_7745c5c3_Err = ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconChevronRight, Label: vm.tr("Open account ", "Відкрити рахунок ") + a.Number, Href: "#tables", Size: ruta.Small}).Render(ctx, templ_7745c5c3_Buffer)
 						if templ_7745c5c3_Err != nil {
 							return templ_7745c5c3_Err
 						}
@@ -2749,10 +2749,10 @@ func appControls(vm pageVM) templ.Component {
 					}
 					templ_7745c5c3_Err = ruta.CommandPalette(ruta.CommandPaletteProps{Groups: []ruta.CommandGroup{
 						{Title: vm.tr("Pages", "Сторінки"), Items: []ruta.Command{
-							{Label: vm.tr("Residents", "Мешканці"), Href: "#app-controls", Icon: "users"},
+							{Label: vm.tr("Residents", "Мешканці"), Href: "#app-controls", Icon: ruta.IconUsers},
 						}},
 						{Title: vm.tr("Actions", "Дії"), Items: []ruta.Command{
-							{Label: vm.tr("New tariff", "Новий тариф"), Icon: "plus"},
+							{Label: vm.tr("New tariff", "Новий тариф"), Icon: ruta.IconPlus},
 						}},
 					}}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {

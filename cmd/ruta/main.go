@@ -36,7 +36,9 @@ func run(args []string, out io.Writer) error {
 		return runLint(args[1:], out)
 	case "icons":
 		pr := &printer{w: out}
-		pr.f("%s\n", strings.Join(ruta.IconNames, "\n"))
+		for _, n := range ruta.IconNames {
+			pr.f("%s\n", n)
+		}
 		return pr.err
 	default:
 		return fmt.Errorf("unknown command %q: want docs, lint or icons", args[0])

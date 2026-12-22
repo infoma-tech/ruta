@@ -29,8 +29,8 @@ func renderErr(c templ.Component) error {
 
 func TestRequiredPropsRefuseToRender(t *testing.T) {
 	cases := map[string]templ.Component{
-		"IconButton":    ruta.IconButton(ruta.IconButtonProps{Icon: "trash"}),
-		"ToggleButton":  ruta.ToggleButton(ruta.ToggleButtonProps{Icon: "eye"}),
+		"IconButton":    ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconTrash}),
+		"ToggleButton":  ruta.ToggleButton(ruta.ToggleButtonProps{Icon: ruta.IconEye}),
 		"Input":         ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
 		"TextArea":      ruta.TextArea(ruta.TextAreaProps{FieldProps: ruta.FieldProps{Name: "q"}}),
 		"Select":        ruta.Select(ruta.SelectProps{FieldProps: ruta.FieldProps{Name: "q"}}),
@@ -47,7 +47,7 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 		"DateRange":     ruta.DateRange(ruta.DateRangeProps{Label: "Period", FromName: "from"}),
 		"Hint":          ruta.Hint(ruta.HintProps{Title: "How it works"}),
 		"SectionLayout": ruta.SectionLayout(ruta.SectionLayoutProps{}),
-		"AppShell":      ruta.AppShell(ruta.AppShellProps{TabBar: []ruta.NavItem{{Label: "Home", Href: "/", Icon: "home"}}}),
+		"AppShell":      ruta.AppShell(ruta.AppShellProps{TabBar: []ruta.NavItem{{Label: "Home", Href: "/", Icon: ruta.IconHome}}}),
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -120,7 +120,7 @@ func TestFormatMinor(t *testing.T) {
 }
 
 func TestIconNamesAllRender(t *testing.T) {
-	fallback := render(t, context.Background(), ruta.Icon("no-such-icon"))
+	fallback := render(t, context.Background(), ruta.Icon(ruta.IconName("no-such-icon")))
 	for _, n := range ruta.IconNames {
 		require.NotEqual(t, fallback, render(t, context.Background(), ruta.Icon(n)), n)
 	}
@@ -129,11 +129,8 @@ func TestIconNamesAllRender(t *testing.T) {
 func TestIconNamesMatchSource(t *testing.T) {
 	src, err := os.ReadFile("icons.templ")
 	require.NoError(t, err)
-	var names []string
-	for _, m := range regexp.MustCompile(`case "([a-z-]+)"`).FindAllStringSubmatch(string(src), -1) {
-		names = append(names, m[1])
-	}
-	require.Equal(t, names, ruta.IconNames, "update icon_names.go")
+	cases := regexp.MustCompile(`case Icon\w+:`).FindAllString(string(src), -1)
+	require.Len(t, ruta.IconNames, len(cases), "every icon in icons.templ belongs in IconNames")
 }
 
 func TestComboboxShowsSelectedLabelAndSubmitsValue(t *testing.T) {
@@ -192,11 +189,11 @@ func TestHintDismissedRendersClosed(t *testing.T) {
 func TestAppShellNavGroupsCrumbsAndTabBar(t *testing.T) {
 	html := render(t, context.Background(), ruta.AppShell(ruta.AppShellProps{
 		Nav: []ruta.NavSection{{Items: []ruta.NavItem{
-			{Label: "Billing", Icon: "receipt", Children: []ruta.NavItem{{Label: "Invoices", Href: "/invoices", Active: true}}},
-			{Label: "Settings", Icon: "settings", Children: []ruta.NavItem{{Label: "Profile", Href: "/profile"}}},
+			{Label: "Billing", Icon: ruta.IconReceipt, Children: []ruta.NavItem{{Label: "Invoices", Href: "/invoices", Active: true}}},
+			{Label: "Settings", Icon: ruta.IconSettings, Children: []ruta.NavItem{{Label: "Profile", Href: "/profile"}}},
 		}}},
 		Crumbs:      []ruta.Crumb{{Label: "Billing", Href: "/billing"}, {Label: "Invoices"}},
-		TabBar:      []ruta.NavItem{{Label: "Home", Href: "/", Icon: "home"}},
+		TabBar:      []ruta.NavItem{{Label: "Home", Href: "/", Icon: ruta.IconHome}},
 		TabBarLabel: "Sections",
 	}))
 	require.Contains(t, html, `<details class="r-nav-group" open>`)

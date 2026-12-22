@@ -20,9 +20,9 @@ summary: Що показує порожній список чи розділ і 
 ## Приклад
 
 ```templ
-@ruta.EmptyState(ruta.EmptyStateProps{Icon: "receipt", Title: "Тарифів ще немає",
+@ruta.EmptyState(ruta.EmptyStateProps{Icon: ruta.IconReceipt, Title: "Тарифів ще немає",
 	Description: "Тарифи задають ціну кожної послуги в рахунках."}) {
-	@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Href: "/tariffs/new", Icon: "plus"}) {
+	@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Href: "/tariffs/new", Icon: ruta.IconPlus}) {
 		Додати тариф
 	}
 }

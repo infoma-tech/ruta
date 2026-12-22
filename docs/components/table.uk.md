@@ -34,7 +34,7 @@ summary: Таблиця даних з названою областю прокр
 				<th scope="row">{ a.Number }</th>
 				<td>{ a.Resident }</td>
 				<td class="r-num">@ruta.Money(ruta.MoneyProps{Value: a.Debt, Currency: "₴", Tone: a.DebtTone})</td>
-				<td class="r-cell-actions">@ruta.IconButton(ruta.IconButtonProps{Icon: "chevron-right", Label: "Відкрити рахунок " + a.Number, Href: a.URL})</td>
+				<td class="r-cell-actions">@ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconChevronRight, Label: "Відкрити рахунок " + a.Number, Href: a.URL})</td>
 			</tr>
 		}
 	</tbody>

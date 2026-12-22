@@ -19,13 +19,15 @@ import (
 //go:embed assets
 var assetsFS embed.FS
 
+func (m CSSModule) path() string { return "css/" + string(m) + ".css" }
+
 // CSSModules lists the stylesheet modules in bundle order. Each module
 // declares its own cascade layer, so a page may also link any subset of them
 // (always including "tokens") in any order: see HeadProps.CSSModules.
-var CSSModules = []string{
-	"tokens", "reset", "base",
-	"button", "badge", "feedback", "surface", "form", "picker", "overlay", "nav", "table", "panels", "shell", "layout",
-	"utilities",
+var CSSModules = []CSSModule{
+	CSSTokens, CSSReset, CSSBase,
+	CSSButton, CSSBadge, CSSFeedback, CSSSurface, CSSForm, CSSPicker, CSSOverlay, CSSNav, CSSTable, CSSPanels, CSSShell, CSSLayout,
+	CSSUtilities,
 }
 
 type asset struct {
@@ -60,7 +62,7 @@ func buildAssets() map[string]asset {
 
 	var bundle bytes.Buffer
 	for _, m := range CSSModules {
-		bundle.Write(raw["css/"+m+".css"])
+		bundle.Write(raw[m.path()])
 		bundle.WriteByte('\n')
 	}
 	add("ruta.css", bundle.Bytes())

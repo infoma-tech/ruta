@@ -102,26 +102,26 @@ type CalloutProps struct {
 	// Tone defaults to Info.
 	Tone  Tone
 	Title string
-	// Icon overrides the tone's icon; "-" hides it.
-	Icon string
+	// Icon overrides the tone's icon; IconNone hides it.
+	Icon IconName
 	// Actions renders on the trailing side.
 	Actions templ.Component
 	Attrs   templ.Attributes
 }
 
-func calloutIcon(t Tone, icon string) string {
+func calloutIcon(t Tone, icon IconName) IconName {
 	if icon != "" {
 		return icon
 	}
 	switch t {
 	case Success:
-		return "circle-check"
+		return IconCircleCheck
 	case Warning:
-		return "alert-triangle"
+		return IconAlertTriangle
 	case Danger:
-		return "circle-x"
+		return IconCircleX
 	default:
-		return "info"
+		return IconInfo
 	}
 }
 
@@ -195,7 +195,7 @@ func Callout(p CalloutProps) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		if calloutIcon(p.Tone, p.Icon) != "-" {
+		if calloutIcon(p.Tone, p.Icon) != IconNone {
 			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<span class=\"r-callout-icon\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
@@ -724,7 +724,7 @@ func PageHead(p PageHeadProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = Icon("arrow-left").Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = Icon(IconArrowLeft).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -923,7 +923,7 @@ func Section(p SectionProps) templ.Component {
 
 // EmptyStateProps configures EmptyState.
 type EmptyStateProps struct {
-	Icon  string
+	Icon  IconName
 	Title string
 	// Description says what will appear here and how to start.
 	Description string
@@ -1319,7 +1319,7 @@ func Stepper(p StepperProps) templ.Component {
 				return templ_7745c5c3_Err
 			}
 			if i < p.Current {
-				templ_7745c5c3_Err = Icon("check").Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = Icon(IconCheck).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

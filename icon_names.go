@@ -1,4 +1,73 @@
 package ruta
 
+// IconName names an icon that Icon can draw. Use the Icon* constants.
+type IconName string
+
+// Icon names, in source order.
+const (
+	IconDashboard      IconName = "dashboard"
+	IconUsers          IconName = "users"
+	IconBuilding       IconName = "building"
+	IconFileText       IconName = "file-text"
+	IconPhone          IconName = "phone"
+	IconCreditCard     IconName = "credit-card"
+	IconGauge          IconName = "gauge"
+	IconMessageSquare  IconName = "message-square"
+	IconPackage        IconName = "package"
+	IconShield         IconName = "shield"
+	IconMap            IconName = "map"
+	IconCalendar       IconName = "calendar"
+	IconVote           IconName = "vote"
+	IconMapPin         IconName = "map-pin"
+	IconUserCog        IconName = "user-cog"
+	IconGlobe          IconName = "globe"
+	IconScroll         IconName = "scroll"
+	IconSettings       IconName = "settings"
+	IconUser           IconName = "user"
+	IconHome           IconName = "home"
+	IconTicket         IconName = "ticket"
+	IconKey            IconName = "key"
+	IconLogout         IconName = "logout"
+	IconSun            IconName = "sun"
+	IconSparkles       IconName = "sparkles"
+	IconBellOff        IconName = "bell-off"
+	IconBell           IconName = "bell"
+	IconAlertTriangle  IconName = "alert-triangle"
+	IconCircleHelp     IconName = "circle-help"
+	IconChevronDown    IconName = "chevron-down"
+	IconChevronRight   IconName = "chevron-right"
+	IconChevronLeft    IconName = "chevron-left"
+	IconReceipt        IconName = "receipt"
+	IconEye            IconName = "eye"
+	IconEyeOff         IconName = "eye-off"
+	IconMoon           IconName = "moon"
+	IconMonitor        IconName = "monitor"
+	IconSearch         IconName = "search"
+	IconPlus           IconName = "plus"
+	IconPencil         IconName = "pencil"
+	IconTrash          IconName = "trash"
+	IconMenu           IconName = "menu"
+	IconX              IconName = "x"
+	IconBan            IconName = "ban"
+	IconCheck          IconName = "check"
+	IconCpu            IconName = "cpu"
+	IconCopy           IconName = "copy"
+	IconDownload       IconName = "download"
+	IconPaperclip      IconName = "paperclip"
+	IconSend           IconName = "send"
+	IconWallet         IconName = "wallet"
+	IconGift           IconName = "gift"
+	IconHistory        IconName = "history"
+	IconInfo           IconName = "info"
+	IconCircleCheck    IconName = "circle-check"
+	IconCircleX        IconName = "circle-x"
+	IconMoreHorizontal IconName = "more-horizontal"
+	IconArrowLeft      IconName = "arrow-left"
+	IconInbox          IconName = "inbox"
+)
+
+// IconNone hides an icon where a component shows one by default (Callout).
+const IconNone IconName = "-"
+
 // IconNames lists every name Icon knows, in source order.
-var IconNames = []string{"dashboard", "users", "building", "file-text", "phone", "credit-card", "gauge", "message-square", "package", "shield", "map", "calendar", "vote", "map-pin", "user-cog", "globe", "scroll", "settings", "user", "home", "ticket", "key", "logout", "sun", "sparkles", "bell-off", "bell", "alert-triangle", "circle-help", "chevron-down", "chevron-right", "chevron-left", "receipt", "eye", "eye-off", "moon", "monitor", "search", "plus", "pencil", "trash", "menu", "x", "ban", "check", "cpu", "copy", "download", "paperclip", "send", "wallet", "gift", "history", "info", "circle-check", "circle-x", "more-horizontal", "arrow-left", "inbox"}
+var IconNames = []IconName{IconDashboard, IconUsers, IconBuilding, IconFileText, IconPhone, IconCreditCard, IconGauge, IconMessageSquare, IconPackage, IconShield, IconMap, IconCalendar, IconVote, IconMapPin, IconUserCog, IconGlobe, IconScroll, IconSettings, IconUser, IconHome, IconTicket, IconKey, IconLogout, IconSun, IconSparkles, IconBellOff, IconBell, IconAlertTriangle, IconCircleHelp, IconChevronDown, IconChevronRight, IconChevronLeft, IconReceipt, IconEye, IconEyeOff, IconMoon, IconMonitor, IconSearch, IconPlus, IconPencil, IconTrash, IconMenu, IconX, IconBan, IconCheck, IconCpu, IconCopy, IconDownload, IconPaperclip, IconSend, IconWallet, IconGift, IconHistory, IconInfo, IconCircleCheck, IconCircleX, IconMoreHorizontal, IconArrowLeft, IconInbox}

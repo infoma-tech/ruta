@@ -25,26 +25,26 @@ type CalloutProps struct {
 	// Tone defaults to Info.
 	Tone  Tone
 	Title string
-	// Icon overrides the tone's icon; "-" hides it.
-	Icon string
+	// Icon overrides the tone's icon; IconNone hides it.
+	Icon IconName
 	// Actions renders on the trailing side.
 	Actions templ.Component
 	Attrs   templ.Attributes
 }
 
-func calloutIcon(t Tone, icon string) string {
+func calloutIcon(t Tone, icon IconName) IconName {
 	if icon != "" {
 		return icon
 	}
 	switch t {
 	case Success:
-		return "circle-check"
+		return IconCircleCheck
 	case Warning:
-		return "alert-triangle"
+		return IconAlertTriangle
 	case Danger:
-		return "circle-x"
+		return IconCircleX
 	default:
-		return "info"
+		return IconInfo
 	}
 }
 
@@ -58,7 +58,7 @@ templ Callout(p CalloutProps) {
 		}
 		{ p.Attrs... }
 	>
-		if calloutIcon(p.Tone, p.Icon) != "-" {
+		if calloutIcon(p.Tone, p.Icon) != IconNone {
 			<span class="r-callout-icon">
 				@Icon(calloutIcon(p.Tone, p.Icon))
 			</span>
@@ -151,7 +151,7 @@ templ PageHead(p PageHeadProps) {
 		<div class="r-page-head-text">
 			if p.BackHref != "" {
 				<a class="r-back" href={ templ.SafeURL(p.BackHref) }>
-					@Icon("arrow-left")
+					@Icon(IconArrowLeft)
 					{ or(p.BackLabel, LocaleFrom(ctx).Back) }
 				</a>
 			}
@@ -201,7 +201,7 @@ templ Section(p SectionProps) {
 
 // EmptyStateProps configures EmptyState.
 type EmptyStateProps struct {
-	Icon  string
+	Icon  IconName
 	Title string
 	// Description says what will appear here and how to start.
 	Description string
@@ -290,7 +290,7 @@ templ Stepper(p StepperProps) {
 			>
 				<span class="r-step-mark">
 					if i < p.Current {
-						@Icon("check")
+						@Icon(IconCheck)
 					} else {
 						{ stepNum(i) }
 					}
