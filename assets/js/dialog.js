@@ -15,7 +15,11 @@ const FIELD = [
 /** @param {HTMLDialogElement} d */
 function focusFirstField(d) {
   if (d.querySelector('[autofocus]')) return;
-  const field = d.querySelector(`.r-dialog-body :is(${FIELD})`);
+  // toggle arrives a task after showModal: if a field already has focus,
+  // the user is typing there; moving focus would blur it mid-entry.
+  const body = d.querySelector('.r-dialog-body');
+  if (body && body.contains(document.activeElement)) return;
+  const field = body?.querySelector(FIELD);
   if (field instanceof HTMLElement) field.focus();
 }
 
