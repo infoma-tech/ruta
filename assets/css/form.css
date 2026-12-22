@@ -66,7 +66,7 @@
 		border: 1px solid var(--r-border); border-radius: var(--r-radius-md);
 		background: var(--r-surface); color: var(--r-fg); box-shadow: var(--r-shadow-layer);
 	}
-	.r-emoji-pop:popover-open { display: grid; grid-template-columns: repeat(8, 2.25rem); gap: var(--r-space-1); }
+	.r-emoji-pop:popover-open { display: grid; grid-template-columns: repeat(8, 2.25rem); gap: var(--r-space-1); max-block-size: min(16rem, 50dvh); overflow-y: auto; }
 	.r-emoji-opt {
 		inline-size: 2.25rem; block-size: 2.25rem; display: grid; place-items: center;
 		border: 0; border-radius: var(--r-radius-sm); background: none; font-size: 1.25rem; cursor: pointer;
