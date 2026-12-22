@@ -356,8 +356,11 @@ type CheckProps struct {
 	Name string
 	ID   string
 	// Value defaults to "on" for Checkbox and "true" for Switch.
-	Value       string
-	Label       string
+	Value string
+	Label string
+	// LabelHidden keeps the label for screen readers only: a switch in a
+	// table row whose column header already says what it toggles.
+	LabelHidden bool
 	Description string
 	Checked     bool
 	Disabled    bool
@@ -418,7 +421,7 @@ templ check(p CheckProps, kind checkKind, value string) {
 				{ p.Attrs... }
 			/>
 			<span class="r-check-text">
-				<span class="r-check-label">{ p.Label }</span>
+				<span class={ "r-check-label", templ.KV("r-sr-only", p.LabelHidden) }>{ p.Label }</span>
 				if p.Description != "" {
 					<span class="r-check-desc">{ p.Description }</span>
 				}

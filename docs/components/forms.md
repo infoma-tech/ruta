@@ -21,6 +21,7 @@ Every field takes `Name`, `Label`, `Hint`, `Error`, `Required`, `Disabled` (`Fie
 - Set `Autocomplete` and `Inputmode` for phone, email, one-time codes and addresses, so phones show the right keyboard and browsers can fill the field.
 - Put format rules in `Hint`, not in the placeholder: a placeholder disappears as soon as the user types.
 - Return server validation messages in `Error`.
+- In a table row whose column header says what a `Switch` toggles, set `LabelHidden`: the label stays for screen readers.
 
 ## Don't
 
