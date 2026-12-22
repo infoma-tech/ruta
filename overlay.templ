@@ -275,8 +275,18 @@ templ Toast(p ToastProps) {
 	</div>
 }
 
+// toastTones are the tones a toast can take; ToastRegion renders a template
+// for each, which ruta.js clones for toasts requested from script.
+var toastTones = []Tone{Success, Info, Warning, Danger}
+
 // ToastRegion is the persistent live region for toasts. Render it once,
-// outside any content that gets swapped.
+// outside any content that gets swapped. It also holds the templates that
+// script toasts (the ruta:toast event) are built from.
 templ ToastRegion() {
 	<section id="ruta-toasts" class="r-toasts" aria-live="polite" aria-label={ LocaleFrom(ctx).Notifications }></section>
+	for _, tone := range toastTones {
+		<template data-ruta-toast-template={ string(tone) }>
+			@Toast(ToastProps{Tone: tone})
+		</template>
+	}
 }
