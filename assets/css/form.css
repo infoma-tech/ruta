@@ -23,8 +23,14 @@
 		background: var(--r-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23778' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .625rem center / 1rem; }
 	@supports (appearance: base-select) {
 		.r-select, .r-select::picker(select) { appearance: base-select; }
-		.r-select { background-image: none; display: flex; align-items: center; }
-		.r-select::picker-icon { color: var(--r-fg-muted); }
+		.r-select { background-image: none; display: flex; align-items: center; padding-inline-end: var(--r-space-3); }
+		/* The same chevron as Combobox, not the browser's filled triangle. */
+		.r-select::picker-icon {
+			content: ""; inline-size: 1rem; block-size: 1rem; margin-inline-start: auto; background-color: var(--r-fg-muted);
+			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+			transition: rotate var(--r-duration) ease;
+		}
+		.r-select:open::picker-icon { rotate: 180deg; }
 		.r-select::picker(select) {
 			border: 1px solid var(--r-border); border-radius: var(--r-radius-md); background: var(--r-surface);
 			box-shadow: var(--r-shadow-layer); padding: var(--r-space-1); margin-block: var(--r-space-1);
