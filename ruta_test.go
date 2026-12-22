@@ -44,6 +44,7 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 			FieldProps: ruta.FieldProps{Name: "q", Label: "Account"}, SearchURL: "/accounts",
 		}),
 		"TagsInput":     ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"EmojiInput":    ruta.EmojiInput(ruta.EmojiInputProps{InputProps: ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Icon"}}}),
 		"DateRange":     ruta.DateRange(ruta.DateRangeProps{Label: "Period", FromName: "from"}),
 		"Hint":          ruta.Hint(ruta.HintProps{Title: "How it works"}),
 		"SectionLayout": ruta.SectionLayout(ruta.SectionLayoutProps{}),
@@ -249,4 +250,15 @@ func TestTagsInputSplitLinesMarksTheField(t *testing.T) {
 	require.NotContains(t, plain, "data-split")
 	lines := render(t, context.Background(), ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "options", Label: "Options"}, Split: ruta.TagSplitLines}))
 	require.Contains(t, lines, `data-split="lines"`)
+}
+
+func TestEmojiInputOffersChoicesInAPopover(t *testing.T) {
+	html := render(t, context.Background(), ruta.EmojiInput(ruta.EmojiInputProps{
+		InputProps: ruta.InputProps{FieldProps: ruta.FieldProps{ID: "icon", Name: "icon", Label: "Icon"}, Bind: "cIcon"},
+		Choices:    []string{"📦", "🔧"},
+	}))
+	require.Contains(t, html, `popovertarget="icon-emoji"`)
+	require.Contains(t, html, `id="icon-emoji" class="r-emoji-pop" popover`)
+	require.Contains(t, html, `data-value="🔧"`)
+	require.Contains(t, html, `data-bind="cIcon"`)
 }

@@ -29,6 +29,7 @@ type Locale struct {
 	Breadcrumbs         string
 	ShowPassword        string
 	HidePassword        string
+	PickEmoji           string
 	Steps               string
 	Tabs                string
 	Pages               string
@@ -76,6 +77,7 @@ var English = Locale{
 	Breadcrumbs:         "Breadcrumbs",
 	ShowPassword:        "Show password",
 	HidePassword:        "Hide password",
+	PickEmoji:           "Choose an emoji",
 	Steps:               "Steps",
 	Tabs:                "Tabs",
 	Pages:               "Pages",
@@ -123,6 +125,7 @@ var Ukrainian = Locale{
 	Breadcrumbs:         "Навігаційний ланцюжок",
 	ShowPassword:        "Показати пароль",
 	HidePassword:        "Сховати пароль",
+	PickEmoji:           "Обрати емоджі",
 	Steps:               "Кроки",
 	Tabs:                "Вкладки",
 	Pages:               "Сторінки",

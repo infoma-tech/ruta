@@ -101,6 +101,43 @@ templ Input(p InputProps) {
 	}
 }
 
+// EmojiInputProps configures EmojiInput.
+type EmojiInputProps struct {
+	InputProps
+	// Choices are the emoji the picker offers. Required.
+	Choices []string
+}
+
+// EmojiInput is a short text field for one emoji (a category icon, a
+// marker) with a picker of Choices beside it. Typing or pasting any emoji
+// still works; the picker only saves the search.
+templ EmojiInput(p EmojiInputProps) {
+	if p.Label == "" || len(p.Choices) == 0 {
+		@missing("EmojiInput", "Label and Choices", "the field needs a name and the picker needs something to offer")
+	} else {
+		@fieldShell(p.FieldProps) {
+			<div class="r-emoji" data-ruta-emoji>
+				@input(p.InputProps)
+				<button
+					type="button"
+					class="r-emoji-btn"
+					popovertarget={ p.id() + "-emoji" }
+					aria-expanded="false"
+					aria-label={ LocaleFrom(ctx).PickEmoji }
+					title={ LocaleFrom(ctx).PickEmoji }
+				>
+					@Icon(IconSmile)
+				</button>
+				<div id={ p.id() + "-emoji" } class="r-emoji-pop" popover role="group" aria-label={ LocaleFrom(ctx).PickEmoji }>
+					for _, c := range p.Choices {
+						<button type="button" class="r-emoji-opt" data-value={ c }>{ c }</button>
+					}
+				</div>
+			</div>
+		}
+	}
+}
+
 templ input(p InputProps) {
 	<input
 		class="r-input"
