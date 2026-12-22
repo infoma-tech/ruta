@@ -18,10 +18,17 @@ func optionLabel(options []Option, value string) string {
 func boolStr(b bool) string { return strconv.FormatBool(b) }
 
 func comboboxAttrs(p ComboboxProps) templ.Attributes {
-	if p.SearchURL == "" {
-		return templ.Attributes{}
+	a := templ.Attributes{}
+	if p.SearchURL != "" {
+		a["data-remote"] = true
 	}
-	return templ.Attributes{"data-remote": true}
+	if p.Bind != "" {
+		// The signal may change from outside (a dialog opened for another
+		// record): the field text follows it. $signal is read first so
+		// Datastar tracks it.
+		a["data-effect"] = "el.dispatchEvent(new CustomEvent('ruta-combobox-sync', {detail: $" + p.Bind + "}))"
+	}
+	return a
 }
 
 func comboboxInputAttrs(p ComboboxProps) templ.Attributes {

@@ -88,6 +88,22 @@ function setup(root) {
     close(list, input);
   };
 
+  // A bound signal changed from outside: show the label of its option.
+  root.addEventListener('ruta-combobox-sync', (e) => {
+    const v = e instanceof CustomEvent && e.detail != null ? String(e.detail) : '';
+    const list = listOf(input);
+    let label = '';
+    if (list) {
+      for (const o of list.querySelectorAll('[role=option]')) {
+        const hit = o instanceof HTMLElement && o.dataset.value === v && v !== '';
+        o.setAttribute('aria-selected', String(hit));
+        if (hit) label = (o.textContent || '').trim();
+      }
+    }
+    value.value = v;
+    if (document.activeElement !== input) input.value = label;
+  });
+
   input.addEventListener('input', () => {
     setValue('');
     filter();
