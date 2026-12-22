@@ -4,9 +4,11 @@ package ruta
 type FilterBarProps struct {
 	// Action is the list URL the GET form submits to.
 	Action string
-	// Label is the accessible name of the search landmark.
+	// Label is the accessible name of the search landmark; it defaults to
+	// the locale's "Filters".
 	Label string
 	// ResetHref shows a reset link; pass it only while a filter is active.
+	// ResetLabel defaults to the locale's "Reset".
 	ResetHref  string
 	ResetLabel string
 	// Summary is a short text on the trailing side ("41 accounts · 35 in debt").
@@ -17,13 +19,14 @@ type FilterBarProps struct {
 // that applies as you type or change a control (ruta.js), so the filter
 // state is always in the URL: it survives reloads, Back and shared links,
 // and without script it still works with Enter. Fields are children: an
-// Input with Type "search" and LabelHidden, Select, Checkbox.
+// Input with Type "search" and LabelHidden, Select, Combobox, Checkbox.
+// Empty fields are left out of the URL.
 templ FilterBar(p FilterBarProps) {
-	<form method="get" action={ templ.SafeURL(p.Action) } class="r-filter-bar" role="search" aria-label={ p.Label } data-ruta-live>
+	<form method="get" action={ templ.SafeURL(p.Action) } class="r-filter-bar" role="search" aria-label={ or(p.Label, LocaleFrom(ctx).Filters) } data-ruta-live>
 		{ children... }
 		if p.ResetHref != "" {
 			@Button(ButtonProps{Href: p.ResetHref, Variant: Ghost, Size: Small}) {
-				{ p.ResetLabel }
+				{ or(p.ResetLabel, LocaleFrom(ctx).Reset) }
 			}
 		}
 		if p.Summary != "" {
