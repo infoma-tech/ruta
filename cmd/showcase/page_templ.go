@@ -3188,7 +3188,7 @@ func pickers(vm pageVM) templ.Component {
 						return templ_7745c5c3_Err
 					}
 					templ_7745c5c3_Err = ruta.PhoneInput(ruta.PhoneInputProps{
-						FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Required: true},
+						FieldProps: ruta.FieldProps{Name: "mobile", Label: vm.tr("Mobile phone", "Мобільний телефон"), Required: true},
 						Format:     ruta.PhoneUkraine,
 					}).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
