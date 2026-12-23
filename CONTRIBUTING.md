@@ -30,9 +30,22 @@ Before you push, run:
 ```sh
 make check          # templ generate, vet, tests, JS type check, lint
 make browser-test   # the showcase in headless Chrome (needs Chrome)
+make visual-test    # screenshots compared with the goldens (needs Docker)
 ```
 
-CI runs both on every pull request.
+CI runs all three on every pull request.
+
+### Visual tests
+
+`make visual-test` compares screenshots of the showcase with the images in `tools/browsertest/testdata/visual`. Both it and `make visual-update` run in a container with a pinned Chrome and pinned fonts, so your installed browser doesn't matter. When the test fails, open the diff images in `tools/browsertest/visual-output` (in CI, the `visual-output` artifact): pixels that changed are red.
+
+Update the goldens when you meant to change how something looks, when you add or change something on the showcase page, or when you change the Dockerfile:
+
+```sh
+make visual-update
+```
+
+Look at every image that changed before you commit it: the command accepts whatever the page shows, bugs included.
 
 ## Commit messages
 
