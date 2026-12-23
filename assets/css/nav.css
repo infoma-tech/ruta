@@ -33,4 +33,11 @@
 
 	.r-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--r-space-3); padding: var(--r-space-3) 0; }
 	.r-pagination-info { color: var(--r-fg-muted); font-size: var(--r-text-sm); font-variant-numeric: tabular-nums; }
+
+	@media (forced-colors: active) {
+		/* A transparent border would turn into a line under every tab. */
+		.r-tab { border-bottom-color: Canvas; }
+		.r-tab[aria-current] { border-bottom-color: Highlight; }
+		.r-seg-item:is([aria-current], [aria-pressed=true]) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+	}
 }

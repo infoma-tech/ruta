@@ -145,7 +145,7 @@ templ topbar(vm pageVM) {
 			}
 		>UK</a>
 	</nav>
-	@ruta.ThemeSwitch()
+	@ruta.ThemeToggle()
 }
 
 templ headActions(vm pageVM) {
@@ -377,7 +377,7 @@ templ overlays(vm pageVM) {
 						Українська
 					}
 				}
-				@ruta.ThemeToggle()
+				@ruta.ThemeSwitch()
 				@ruta.Dialog(ruta.DialogProps{Signal: "editOpen", Title: vm.tr("Opened by a signal", "Відкрито сигналом"), Description: vm.tr("Esc or a click outside resets $editOpen.", "Esc або клік повз скидає $editOpen.")}) {
 					<p>
 						{ vm.tr("This dialog follows a Datastar signal.", "Ця модалка стежить за сигналом Datastar.") }

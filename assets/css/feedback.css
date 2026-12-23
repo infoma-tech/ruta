@@ -9,7 +9,8 @@
 	.r-callout {
 		display: flex; flex-wrap: wrap; gap: var(--r-space-3); align-items: flex-start;
 		padding: var(--r-space-3) var(--r-space-4); border-radius: var(--r-radius-md);
-		background: var(--_soft); border: 1px solid color-mix(in oklab, var(--_tone) 25%, transparent);
+		/* The tint carries the tone; a transparent border still draws the box in forced colors. */
+		background: var(--_soft); border: 1px solid transparent;
 	}
 	.r-callout-icon { color: var(--_tone); font-size: 1.125rem; padding-top: .0625rem; }
 	.r-callout-body { flex: 1 1 14rem; min-width: 0; }

@@ -55,4 +55,10 @@
 	@keyframes r-spin { to { rotate: 1turn; } }
 
 	.r-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--r-space-2); }
+
+	@media (forced-colors: active) {
+		.r-btn-toggle[aria-pressed=true] { background: Highlight; color: HighlightText; border-color: Highlight; forced-color-adjust: none; }
+		/* A link-styled button has no box; a transparent border would turn into a line. */
+		.r-btn-link { border-color: Canvas; }
+	}
 }
