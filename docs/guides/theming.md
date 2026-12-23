@@ -32,7 +32,7 @@ The default is the system font stack. To use your own, add `@font-face` rules an
 
 ## Overriding
 
-ruta's CSS lives in `@layer ruta.*`. Any unlayered CSS of yours wins without `!important` or extra specificity. Prefer changing tokens over overriding component rules.
+ruta's CSS lives in `@layer ruta.*`. Any unlayered CSS of yours wins without `!important` or extra specificity. Prefer changing tokens over overriding component rules. [Customizing](customizing.md) covers component tokens, common pitfalls and a checklist.
 
 That cuts both ways: an unlayered reset such as `* { padding: 0 }` or `a { color: inherit }` also beats every ruta component and strips their spacing and colors. Put element-wide defaults of an existing stylesheet into ruta's base layer, so they sit under the components:
 

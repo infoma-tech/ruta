@@ -128,6 +128,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 - [Getting started](docs/guides/getting-started.md): install, serve assets, first page.
 - [Principles](docs/guides/principles.md): the nine rules every component follows.
 - [Theming](docs/guides/theming.md): tokens, light and dark, brand schemes, your own overrides.
+- [Customizing](docs/guides/customizing.md): fit ruta to your app safely: component tokens, cascade layers, select, form spacing, a checklist.
 - [Datastar](docs/guides/datastar.md): attributes from package `ds`, common patterns, when not to use signals.
 - [Localization](docs/guides/localization.md): built-in English and Ukrainian, adding a language.
 
