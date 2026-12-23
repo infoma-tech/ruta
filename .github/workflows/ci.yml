@@ -19,10 +19,23 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: make check
 
+  # The showcase in headless Chrome, which the runner image ships.
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            tools/browsertest/go.sum
+      - run: make browser-test
+
   # The public demo: on main, publish the showcase image; the cluster picks up
   # the new digest by itself.
   showcase-image:
-    needs: check
+    needs: [check, browser]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

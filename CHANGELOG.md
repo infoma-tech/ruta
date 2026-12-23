@@ -19,6 +19,10 @@ Until v1.0.0, a minor version can contain breaking changes. They are listed firs
 - A `Card` with `Flush` and no head no longer leaves a strip above its table.
 - The top bar never widens the page on a phone: the breadcrumbs shrink first, and controls that still do not fit move to a second row.
 
+### Tooling
+
+- `make browser-test` checks the showcase in headless Chrome (chromedp, its own module in `tools/browsertest`): forced colors, scroll lock under dialogs, menu keys, narrow screens. CI runs it on every push and pull request.
+
 ## v0.5.0 (2026-12-23)
 
 Components keep a `class` passed in `Attrs`, a stray attribute is gone from `Input`, and a new guide shows how to fit ruta to an app. No breaking changes.

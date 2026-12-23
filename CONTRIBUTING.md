@@ -20,7 +20,7 @@ make showcase   # every component on one page, at http://localhost:7331
 
 [AGENTS.md](AGENTS.md) holds the conventions every change follows: component props, CSS layers, the JavaScript rules and the docs format. In short, a change includes:
 
-- the component or fix, with a test in `ruta_test.go` when behavior changes;
+- the component or fix, with a test in `ruta_test.go` when its markup changes, and in `tools/browsertest` when the behavior lives in CSS or the runtime script (states, keyboard, scrolling, narrow screens);
 - the usage page in `docs/components`, in English and Ukrainian;
 - the README row, when the change adds a component, a capability or a tool;
 - fresh screenshots (`make screenshots`) when a component looks different.
@@ -28,10 +28,11 @@ make showcase   # every component on one page, at http://localhost:7331
 Before you push, run:
 
 ```sh
-make check   # templ generate, vet, tests, JS type check, lint
+make check          # templ generate, vet, tests, JS type check, lint
+make browser-test   # the showcase in headless Chrome (needs Chrome)
 ```
 
-CI runs the same command on every pull request.
+CI runs both on every pull request.
 
 ## Commit messages
 

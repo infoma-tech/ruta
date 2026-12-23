@@ -1,4 +1,4 @@
-.PHONY: generate vet test js-check check showcase screenshots
+.PHONY: generate vet test js-check check browser-test showcase screenshots
 
 generate:
 	go tool templ generate
@@ -15,6 +15,11 @@ js-check:
 check: generate vet test js-check
 	go run ./cmd/ruta lint --max-style 0 cmd/showcase
 	git diff --exit-code -- '*_templ.go'
+
+# Behaviour in a real browser (CSS states, keyboard, scrolling) against the
+# showcase, in headless Chrome. Needs Chrome installed.
+browser-test:
+	cd tools/browsertest && go test -count=1 ./...
 
 showcase:
 	go run ./cmd/showcase

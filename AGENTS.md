@@ -51,6 +51,7 @@ Write the section in `CHANGELOG.md` first, breaking changes on top, then tag `vX
 
 ```sh
 make check
+make browser-test
 ```
 
-It regenerates templ, vets, runs the Go tests, type-checks the JS and lints the showcase.
+`make check` regenerates templ, vets, runs the Go tests, type-checks the JS and lints the showcase. `make browser-test` runs `tools/browsertest` (its own Go module, chromedp) against the showcase in headless Chrome: forced colors, dialogs, menu keys, narrow screens. Behavior that lives in CSS or `assets/js` gets a test there; markup gets one in `ruta_test.go`.
