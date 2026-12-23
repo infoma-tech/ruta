@@ -2,7 +2,9 @@
 
 Until v1.0.0, a minor version can contain breaking changes. They are listed first.
 
-## Unreleased
+## v0.5.0 (2026-12-23)
+
+Components keep a `class` passed in `Attrs`, a stray attribute is gone from `Input`, and a new guide shows how to fit ruta to an app. No breaking changes.
 
 ### Fixes
 
