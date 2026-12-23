@@ -65,6 +65,23 @@ templ ThemeSwitch() {
 	</div>
 }
 
+// ThemeToggle is ThemeSwitch in one icon button, for a crowded top bar: each
+// click moves on from system to light to dark. The icon and the accessible
+// name show the current choice.
+templ ThemeToggle() {
+	<button type="button" class="r-btn r-btn-ghost r-btn-icon r-theme-toggle" aria-label={ LocaleFrom(ctx).Theme } title={ LocaleFrom(ctx).Theme } data-ruta-theme-toggle={ LocaleFrom(ctx).Theme }>
+		<span data-pref={ themeSystem } data-label={ LocaleFrom(ctx).ThemeSystem }>
+			@Icon(IconMonitor)
+		</span>
+		<span data-pref={ themeLight } data-label={ LocaleFrom(ctx).ThemeLight }>
+			@Icon(IconSun)
+		</span>
+		<span data-pref={ themeDark } data-label={ LocaleFrom(ctx).ThemeDark }>
+			@Icon(IconMoon)
+		</span>
+	</button>
+}
+
 // Theme preferences; theme.js reads the same values.
 const (
 	themeSystem = "system"

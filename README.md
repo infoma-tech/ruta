@@ -66,7 +66,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 
 | Component | What it does |
 | --- | --- |
-| [AppShell, Head, SkipLink, ThemeSwitch](docs/components/app-shell.md) | Document head and the application frame: side navigation that keeps the current page in view, top bar, skip link, light/dark/system switch. |
+| [AppShell, Head, SkipLink, ThemeSwitch, ThemeToggle](docs/components/app-shell.md) | Document head and the application frame: side navigation that keeps the current page in view, top bar, skip link, light/dark/system switch, full or as one icon button. |
 | [PageHead, Section](docs/components/page-head.md) | The page heading (h1) and section headings, with actions. |
 | [Card](docs/components/card.md) | Bordered surface for one group of content, with optional title and actions. |
 | [Stack, Cluster, Grid](docs/components/layout.md) | Vertical stack, wrapping row and responsive grid on the spacing scale. |
@@ -76,7 +76,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 
 | Component | What it does |
 | --- | --- |
-| [Button, IconButton, ToggleButton](docs/components/button.md) | Runs an action; with `Href`, navigates while looking like a button. Icon buttons require a label; toggle buttons expose `aria-pressed`. |
+| [Button, IconButton, ToggleButton](docs/components/button.md) | Runs an action; with `Href`, navigates while looking like a button. Icon buttons require a label; toggle buttons expose `aria-pressed`; `Tone` tints a set of equal answers. |
 | [ConfirmButton, ConfirmHost](docs/components/confirm-button.md) | Submits its form only after the user confirms in a dialog that names the action; `Confirm` does the same for a whole form or for turning a switch off. |
 
 ### Forms
@@ -111,7 +111,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 | Component | What it does |
 | --- | --- |
 | [Dialog](docs/components/dialog.md) | Modal window on the native `<dialog>`, opened by a signal, a button or a route. |
-| [Menu](docs/components/menu.md) | Dropdown of actions on the native popover, anchored to its trigger. |
+| [Menu](docs/components/menu.md) | Dropdown of actions on the native popover, anchored to its trigger, with an optional custom trigger, a header and a marked current item. |
 | [Toast, ToastRegion](docs/components/toast.md) | Short message about the result of an action, rendered by the server, pushed over SSE or shown from script (`ruta:toast`). |
 | [Callout](docs/components/callout.md) | Message in the flow of the page: explanation, warning or error about a section. |
 | [EmptyState](docs/components/empty-state.md) | What an empty list or section shows, and the first step out of it. |

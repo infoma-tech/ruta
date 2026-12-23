@@ -21,6 +21,10 @@ const (
 type ButtonProps struct {
 	Variant Variant
 	Size    Size
+	// Tone tints the default (Secondary) button with a role color, for a set
+	// of equal answers such as votes: for, against, abstain. An action that
+	// deletes is Destructive, not Tone: Danger.
+	Tone Tone
 	// Type defaults to ButtonDefault (type="button"), so a button never
 	// submits a form by accident.
 	Type ButtonType
@@ -48,7 +52,7 @@ func buttonClass(v Variant, s Size, block bool) string {
 // children.
 templ Button(p ButtonProps) {
 	if p.Href != "" {
-		<a href={ templ.SafeURL(p.Href) } class={ buttonClass(p.Variant, p.Size, p.Block) } { p.Attrs... }>
+		<a href={ templ.SafeURL(p.Href) } class={ cls(buttonClass(p.Variant, p.Size, p.Block), mod("r-tone-", string(p.Tone))) } { p.Attrs... }>
 			@buttonInner(p.Icon, p.IconEnd) {
 				{ children... }
 			}
@@ -56,7 +60,7 @@ templ Button(p ButtonProps) {
 	} else {
 		<button
 			type={ p.Type.attr() }
-			class={ buttonClass(p.Variant, p.Size, p.Block) }
+			class={ cls(buttonClass(p.Variant, p.Size, p.Block), mod("r-tone-", string(p.Tone))) }
 			disabled?={ p.Disabled }
 			if p.Name != "" {
 				name={ p.Name }

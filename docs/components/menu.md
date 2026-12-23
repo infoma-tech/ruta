@@ -8,6 +8,8 @@ summary: Dropdown of actions on the native popover, anchored to its trigger.
 
 Secondary actions of a row or a page, especially destructive ones: "⋯" next to a table row holds Edit, Duplicate and, after a separator, Delete. Items are links (`Href`) or buttons (forms via `Attrs` such as `form`/`formaction`, or Datastar `data-on:click`). Clicking an item closes the menu.
 
+Top bar menus use it too: `Trigger` puts your own content in the button (an avatar and a name), `Head` adds a line above the items, and `MenuItem.Current` marks the active choice (organization, language).
+
 ## Do
 
 - Give the trigger a `Label` with the object: "Actions for tariff Water". Required, like `ID`.

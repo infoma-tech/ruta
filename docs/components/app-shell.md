@@ -1,7 +1,7 @@
 ---
 title: AppShell
 category: Layout
-covers: AppShell, Head, SkipLink, ThemeSwitch
+covers: AppShell, Head, SkipLink, ThemeSwitch, ThemeToggle
 summary: Document head and the application frame with navigation and top bar.
 ---
 ## Use
@@ -12,7 +12,7 @@ summary: Document head and the application frame with navigation and top bar.
 - `Crumbs` puts a breadcrumb trail at the start of the top bar; on phones only the current page shows.
 - `TabBar` puts three to five main destinations in a bottom bar on phones, in place of the drawer: make one of them a page that lists the rest. It needs `TabBarLabel`.
 - `<main>` stacks its children with an even gap, so page sections need no margins of their own.
-- `ThemeSwitch` lets the user choose system, light or dark.
+- `ThemeSwitch` lets the user choose system, light or dark. `ThemeToggle` does it in one icon button for a crowded top bar: each click moves on to the next. From script, dispatch `ruta:theme` on `document` (`detail.pref`, or none for the next one) and listen to `ruta:theme-change`.
 
 ## Do
 

@@ -13,6 +13,8 @@ summary: Runs an action; with Href, navigates while looking like a button.
 
 Variants, from strongest to quietest: `Primary`, `Secondary` (default), `Ghost`, `LinkStyle`. Destructive actions use `Destructive` (filled) or `DangerQuiet` (text only, for rows and menus).
 
+`Tone` tints a default button with a role color, for a set of equal answers such as the votes For, Against and Abstain.
+
 ## Do
 
 - Keep one `Primary` per screen. Everything else is `Secondary` or `Ghost`.
@@ -25,6 +27,7 @@ Variants, from strongest to quietest: `Primary`, `Secondary` (default), `Ghost`,
 - Don't use a button styled as a link and a link styled as a button for the same job on one page.
 - Don't put a destructive action right next to Edit in a table row; move it into a `Menu`.
 - Don't make a delete irreversible without `ConfirmButton`.
+- Don't mark a delete with `Tone: ruta.Danger`; use `Destructive` or `DangerQuiet`.
 
 ## Accessibility
 

@@ -176,9 +176,16 @@ type MenuProps struct {
 	// Text is the visible trigger label; empty renders an icon-only trigger.
 	Text string
 	// Icon defaults to more-horizontal for an icon-only trigger.
-	Icon    IconName
+	Icon IconName
+	// Trigger replaces Text and Icon with your own content, such as an avatar
+	// and a name. The chevron stays.
+	Trigger templ.Component
 	Variant Variant
 	Size    Size
+	// Head is shown above the items: who is signed in, what the menu is about.
+	Head templ.Component
+	// TriggerAttrs lands on the trigger button.
+	TriggerAttrs templ.Attributes
 }
 
 // Menu is a dropdown of actions on the native popover, anchored to its
@@ -190,12 +197,16 @@ templ Menu(p MenuProps) {
 	} else {
 		<button
 			type="button"
-			class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), when(p.Text == "", "r-btn-icon")) }
+			class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), when(p.Text == "" && !hasSlot(p.Trigger), "r-btn-icon"), when(hasSlot(p.Trigger), "r-menu-trigger")) }
 			popovertarget={ p.ID }
 			aria-label={ p.Label }
 			title={ p.Label }
+			{ p.TriggerAttrs... }
 		>
-			if p.Text == "" {
+			if hasSlot(p.Trigger) {
+				@p.Trigger
+				@Icon(IconChevronDown)
+			} else if p.Text == "" {
 				@Icon(or(p.Icon, "more-horizontal"))
 			} else {
 				if p.Icon != "" {
@@ -206,6 +217,11 @@ templ Menu(p MenuProps) {
 			}
 		</button>
 		<div id={ p.ID } class="r-menu" popover>
+			if hasSlot(p.Head) {
+				<div class="r-menu-head">
+					@p.Head
+				</div>
+			}
 			{ children... }
 		</div>
 	}
@@ -218,26 +234,49 @@ type MenuItemProps struct {
 	Href string
 	Icon IconName
 	// Tone Danger marks a destructive action.
-	Tone  Tone
-	Type  ButtonType
-	Attrs templ.Attributes
+	Tone Tone
+	// Current marks the active choice (organization, language) with a check
+	// and aria-current.
+	Current bool
+	Type    ButtonType
+	Attrs   templ.Attributes
 }
 
 // MenuItem is one entry of a Menu. The label is children.
 templ MenuItem(p MenuItemProps) {
 	if p.Href != "" {
-		<a class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) } href={ templ.SafeURL(p.Href) } { p.Attrs... }>
+		<a
+			class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) }
+			href={ templ.SafeURL(p.Href) }
+			if p.Current {
+				aria-current="true"
+			}
+			{ p.Attrs... }
+		>
 			if p.Icon != "" {
 				@Icon(p.Icon)
 			}
 			{ children... }
+			if p.Current {
+				@Icon(IconCheck)
+			}
 		</a>
 	} else {
-		<button type={ p.Type.attr() } class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) } { p.Attrs... }>
+		<button
+			type={ p.Type.attr() }
+			class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) }
+			if p.Current {
+				aria-current="true"
+			}
+			{ p.Attrs... }
+		>
 			if p.Icon != "" {
 				@Icon(p.Icon)
 			}
 			{ children... }
+			if p.Current {
+				@Icon(IconCheck)
+			}
 		</button>
 	}
 }
