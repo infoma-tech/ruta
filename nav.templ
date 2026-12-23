@@ -7,6 +7,8 @@ type TabItem struct {
 	Active bool
 	// Count is shown next to the label; empty hides it.
 	Count string
+	// Icon follows the label: a status mark such as "placed on the map".
+	Icon IconName
 }
 
 // TabsProps configures Tabs.
@@ -32,6 +34,9 @@ templ Tabs(p TabsProps) {
 				}
 			>
 				{ it.Label }
+				if it.Icon != "" {
+					@Icon(it.Icon)
+				}
 				if it.Count != "" {
 					<span class="r-count">{ it.Count }</span>
 				}
