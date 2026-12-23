@@ -197,6 +197,15 @@ templ actions(vm pageVM) {
 						Hint: vm.tr("You get notified about comments and status changes. Click to stop following", "Ви отримуєте сповіщення про коментарі й зміну стану. Натисніть, щоб не стежити")})
 					@ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Follow ticket", "Стежити за зверненням"), Icon: ruta.IconEye, IconOff: ruta.IconEyeOff,
 						Hint: vm.tr("Follow: get notified about comments and status changes", "Стежити: отримувати сповіщення про коментарі й зміну стану")})
+					@ruta.Button(ruta.ButtonProps{Tone: ruta.Success}) {
+						{ vm.tr("For", "За") }
+					}
+					@ruta.Button(ruta.ButtonProps{Tone: ruta.Danger}) {
+						{ vm.tr("Against", "Проти") }
+					}
+					@ruta.Button(ruta.ButtonProps{}) {
+						{ vm.tr("Abstain", "Утримуюсь") }
+					}
 					<span { ds.Signals(map[string]any{"busy": false})... }>
 						@ruta.Button(ruta.ButtonProps{Busy: "busy", Attrs: ds.On(ds.Click, "$busy=true; setTimeout(() => $busy=false, 1500)")}) {
 							{ vm.tr("Busy for 1.5 s", "Зайнята 1,5 с") }
@@ -360,6 +369,15 @@ templ overlays(vm pageVM) {
 						{ vm.tr("Download PDF", "Завантажити PDF") }
 					}
 				}
+				@ruta.Menu(ruta.MenuProps{ID: "demo-menu-3", Label: vm.tr("Language", "Мова"), Trigger: templ.Raw("<strong>EN</strong>"), Head: templ.Raw("<strong>Maria Petrenko</strong>"), Variant: ruta.Secondary}) {
+					@ruta.MenuItem(ruta.MenuItemProps{Current: true}) {
+						English
+					}
+					@ruta.MenuItem(ruta.MenuItemProps{}) {
+						Українська
+					}
+				}
+				@ruta.ThemeToggle()
 				@ruta.Dialog(ruta.DialogProps{Signal: "editOpen", Title: vm.tr("Opened by a signal", "Відкрито сигналом"), Description: vm.tr("Esc or a click outside resets $editOpen.", "Esc або клік повз скидає $editOpen.")}) {
 					<p>
 						{ vm.tr("This dialog follows a Datastar signal.", "Ця модалка стежить за сигналом Datastar.") }

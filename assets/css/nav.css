@@ -11,6 +11,11 @@
 	.r-tab[aria-current] { color: var(--r-fg); border-bottom-color: var(--r-brand); }
 	.r-tab[aria-current] .r-count { background: var(--r-brand-soft); color: var(--r-brand-text); }
 	.r-seg { display: inline-flex; align-self: flex-start; padding: .1875rem; gap: .125rem; border-radius: var(--r-radius-md); background: var(--r-surface-2); }
+	.r-theme-toggle > span { display: none; }
+	:root:not([data-theme-pref]) .r-theme-toggle > [data-pref=system],
+	[data-theme-pref=system] .r-theme-toggle > [data-pref=system],
+	[data-theme-pref=light] .r-theme-toggle > [data-pref=light],
+	[data-theme-pref=dark] .r-theme-toggle > [data-pref=dark] { display: grid; place-items: center; }
 	.r-seg-item {
 		display: inline-flex; align-items: center; gap: var(--r-space-2); min-height: calc(var(--r-control-h) - .375rem);
 		padding: 0 var(--r-space-3); border: 0; border-radius: calc(var(--r-radius-md) - .1875rem);
