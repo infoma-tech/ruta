@@ -2299,7 +2299,7 @@ func overlays(vm pageVM) templ.Component {
 					}
 					return nil
 				})
-				templ_7745c5c3_Err = ruta.Menu(ruta.MenuProps{ID: "demo-menu-3", Label: vm.tr("Language", "Мова"), Trigger: templ.Raw("<strong>EN</strong>"), Head: templ.Raw("<strong>Maria Petrenko</strong>"), Variant: ruta.Secondary}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var125), templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ruta.Menu(ruta.MenuProps{ID: "demo-menu-3", Label: vm.tr("Language: EN", "Мова: EN"), Trigger: templ.Raw("<strong>EN</strong>"), Head: templ.Raw("<strong>Maria Petrenko</strong>"), Variant: ruta.Secondary}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var125), templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

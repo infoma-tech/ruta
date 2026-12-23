@@ -21,6 +21,7 @@ Top bar menus use it too: `Trigger` puts your own content in the button (an avat
 
 ## Accessibility
 
+- `Label` is the whole accessible name of the trigger. With `Text` or `Trigger`, include the visible text in it ("Language: EN"), so that voice control users can say what they see.
 - Opening the menu moves focus to the first item. ArrowDown and ArrowUp move between items and wrap around; Home and End go to the first and the last. Tab still moves through the items one by one.
 - Esc or a click outside closes the menu and returns focus to the trigger.
 - In Windows high-contrast mode the focused and hovered item uses the system highlight colors.
