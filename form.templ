@@ -229,8 +229,7 @@ templ input(p InputProps) {
 		if p.Autocomplete != "" {
 			autocomplete={ string(p.Autocomplete) }
 		}
-		else
-		if p.Type == InputSearch {
+		if p.Autocomplete == "" && p.Type == InputSearch {
 			autocomplete={ string(AutocompleteOff) }
 			spellcheck="false"
 		}

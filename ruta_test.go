@@ -231,6 +231,13 @@ func TestSearchInputHasIconAndNoAutocomplete(t *testing.T) {
 	require.Contains(t, html, `spellcheck="false"`)
 }
 
+func TestInputAutocompleteIsSetOnce(t *testing.T) {
+	html := render(t, context.Background(), ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Search"}, Type: ruta.InputSearch, Autocomplete: ruta.AutocompleteTel}))
+	require.Equal(t, 1, strings.Count(html, "autocomplete="))
+	require.Contains(t, html, `autocomplete="tel"`)
+	require.NotContains(t, html, " else")
+}
+
 func TestToastRegionHoldsTemplatesForScriptToasts(t *testing.T) {
 	html := render(t, context.Background(), ruta.ToastRegion())
 	for _, tone := range []string{"success", "info", "warning", "danger"} {
