@@ -1,3 +1,5 @@
 .git
 tools/screenshots/node_modules
 docs/images
+tools/browsertest/testdata
+tools/browsertest/visual-output

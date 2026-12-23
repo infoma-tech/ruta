@@ -10,9 +10,10 @@ Until v1.0.0, a minor version can contain breaking changes. They are listed firs
 - `ruta:toasts-clear` also removes toasts shown just before it in the same script. Before, they came back.
 - Docs: the `Label` of a `Menu` with `Text` or `Trigger` must include the visible text.
 
-### Internal
+### Tooling
 
-- Browser tests run axe-core against the showcase in both themes, on wide and narrow screens and with overlays open.
+- Browser tests run axe-core against the showcase in both themes, on wide and narrow screens and with overlays open, and cover every module of the runtime script.
+- Visual regression tests: `make visual-test` compares the showcase with golden screenshots in a pinned container, and CI runs it on every pull request.
 
 ## v0.6.1 (2026-12-23)
 

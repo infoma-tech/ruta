@@ -52,6 +52,9 @@ Write the section in `CHANGELOG.md` first, breaking changes on top, then tag `vX
 ```sh
 make check
 make browser-test
+make visual-test
 ```
 
-`make check` regenerates templ, vets, runs the Go tests, type-checks the JS and lints the showcase. `make browser-test` runs `tools/browsertest` (its own Go module, chromedp) against the showcase in headless Chrome: forced colors, dialogs, menu keys, narrow screens, and the runtime script behind combobox, phone, tags, confirm, theme, command palette and password reveal. Behavior that lives in CSS or `assets/js` gets a test there; markup gets one in `ruta_test.go`.
+`make check` regenerates templ, vets, runs the Go tests, type-checks the JS and lints the showcase. `make browser-test` runs `tools/browsertest` (its own Go module, chromedp) against the showcase in headless Chrome: forced colors, dialogs, menu keys, narrow screens, every module of the runtime script, and axe-core accessibility checks in both themes. Behavior that lives in CSS or `assets/js` gets a test there; markup gets one in `ruta_test.go`.
+
+`make visual-test` compares screenshots of the showcase (every section, the open dialog, menu and command palette, the first desktop and phone screen; light and dark) with the goldens in `tools/browsertest/testdata/visual`. It needs Docker, because Chrome and fonts are pinned in `tools/browsertest/Dockerfile`; `make browser-test` skips it. A failure writes the actual and diff images to `tools/browsertest/visual-output`. When a change in appearance is intended, run `make visual-update`, look at every changed image, and commit the goldens with the change.

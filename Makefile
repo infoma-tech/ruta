@@ -1,4 +1,4 @@
-.PHONY: generate vet test js-check check browser-test showcase screenshots
+.PHONY: generate vet test js-check check browser-test visual-image visual-test visual-update showcase screenshots
 
 generate:
 	go tool templ generate
@@ -20,6 +20,29 @@ check: generate vet test js-check
 # showcase, in headless Chrome. Needs Chrome installed.
 browser-test:
 	cd tools/browsertest && go test -count=1 ./...
+
+# Screenshots of the showcase compared with tools/browsertest/testdata/visual.
+# Chrome and fonts decide the pixels, so both targets run in the container of
+# tools/browsertest/Dockerfile. VISUAL_PLATFORM=linux/amd64 runs it as CI does.
+VISUAL_PLATFORM ?=
+VISUAL_IMAGE = ruta-visual:local$(if $(VISUAL_PLATFORM),-$(notdir $(VISUAL_PLATFORM)))
+VISUAL_CACHE = ruta-visual-cache$(if $(VISUAL_PLATFORM),-$(notdir $(VISUAL_PLATFORM)))
+VISUAL_RUN = docker run --rm --init --shm-size=1g \
+	$(if $(VISUAL_PLATFORM),--platform $(VISUAL_PLATFORM)) \
+	--user "$$(id -u):$$(id -g)" \
+	-v "$(CURDIR):/src" -v $(VISUAL_CACHE):/cache \
+	$(VISUAL_IMAGE) go test -count=1 -run '^TestVisual$$' .
+
+visual-image:
+	docker build --load $(if $(VISUAL_PLATFORM),--platform $(VISUAL_PLATFORM)) -t $(VISUAL_IMAGE) - < tools/browsertest/Dockerfile
+
+visual-test: visual-image
+	rm -rf tools/browsertest/visual-output
+	$(VISUAL_RUN)
+
+visual-update: visual-image
+	rm -rf tools/browsertest/visual-output tools/browsertest/testdata/visual
+	$(VISUAL_RUN) -args -visual.update
 
 showcase:
 	go run ./cmd/showcase
