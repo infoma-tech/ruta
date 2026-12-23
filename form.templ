@@ -145,7 +145,7 @@ templ PhoneInput(p PhoneInputProps) {
 					{ p.Format.Prefix }
 				</span>
 				<input
-					class="r-input r-phone-input"
+					class={ cls("r-input r-phone-input", attrClass(p.Attrs)) }
 					id={ p.id() }
 					name={ p.Name }
 					type="tel"
@@ -164,7 +164,7 @@ templ PhoneInput(p PhoneInputProps) {
 					if p.Error != "" {
 						aria-invalid="true"
 					}
-					{ p.Attrs... }
+					{ withoutClass(p.Attrs)... }
 				/>
 			</div>
 			<p class="r-error" id={ p.id() + "-phone-err" } hidden>
@@ -214,7 +214,7 @@ templ EmojiInput(p EmojiInputProps) {
 
 templ input(p InputProps) {
 	<input
-		class="r-input"
+		class={ cls("r-input", attrClass(p.Attrs)) }
 		id={ p.id() }
 		name={ p.Name }
 		type={ string(or(p.Type, "text")) }
@@ -251,7 +251,7 @@ templ input(p InputProps) {
 		if p.Error != "" {
 			aria-invalid="true"
 		}
-		{ p.Attrs... }
+		{ withoutClass(p.Attrs)... }
 	/>
 }
 
@@ -273,7 +273,7 @@ templ TextArea(p TextAreaProps) {
 	} else {
 		@fieldShell(p.FieldProps) {
 			<textarea
-				class="r-input r-textarea"
+				class={ cls("r-input r-textarea", attrClass(p.Attrs)) }
 				id={ p.id() }
 				name={ p.Name }
 				rows={ rows(p.Rows) }
@@ -289,7 +289,7 @@ templ TextArea(p TextAreaProps) {
 				if p.Error != "" {
 					aria-invalid="true"
 				}
-				{ p.Attrs... }
+				{ withoutClass(p.Attrs)... }
 			>{ p.Value }</textarea>
 		}
 	}
@@ -322,7 +322,7 @@ templ Select(p SelectProps) {
 	} else {
 		@fieldShell(p.FieldProps) {
 			<select
-				class="r-input r-select"
+				class={ cls("r-input r-select", attrClass(p.Attrs)) }
 				id={ p.id() }
 				name={ p.Name }
 				required?={ p.Required }
@@ -336,7 +336,7 @@ templ Select(p SelectProps) {
 				if p.Error != "" {
 					aria-invalid="true"
 				}
-				{ p.Attrs... }
+				{ withoutClass(p.Attrs)... }
 			>
 				<button type="button"><selectedcontent></selectedcontent></button>
 				if p.Placeholder != "" {
@@ -403,7 +403,7 @@ templ check(p CheckProps, kind checkKind, value string) {
 			}
 			<input
 				type="checkbox"
-				class={ "r-" + string(kind) }
+				class={ cls("r-"+string(kind), attrClass(p.Attrs)) }
 				if kind == kindSwitch {
 					role="switch"
 				}
@@ -417,7 +417,7 @@ templ check(p CheckProps, kind checkKind, value string) {
 				if p.Bind != "" {
 					data-bind={ p.Bind }
 				}
-				{ p.Attrs... }
+				{ withoutClass(p.Attrs)... }
 			/>
 			<span class="r-check-text">
 				<span class={ "r-check-label", templ.KV("r-sr-only", p.LabelHidden) }>{ p.Label }</span>
@@ -487,11 +487,11 @@ templ RadioGroup(p RadioGroupProps) {
 		@missing("RadioGroup", "Legend, Name and Options", "a radio group needs a name, a field and choices")
 	} else {
 		<fieldset
-			class={ cls("r-choice-group", mod("r-radio-", string(p.Variant)), when(p.Error != "", "r-field-invalid")) }
+			class={ cls("r-choice-group", mod("r-radio-", string(p.Variant)), when(p.Error != "", "r-field-invalid"), attrClass(p.Attrs)) }
 			if p.Hint != "" || p.Error != "" {
 				aria-describedby={ FieldProps{Name: p.Name, Hint: p.Hint, Error: p.Error}.describedBy() }
 			}
-			{ p.Attrs... }
+			{ withoutClass(p.Attrs)... }
 		>
 			<legend class={ cls("r-label", when(p.LegendHidden, "r-sr-only")) }>
 				{ p.Legend }
@@ -504,7 +504,7 @@ templ RadioGroup(p RadioGroupProps) {
 					<label class="r-radio-option">
 						<input
 							type="radio"
-							class="r-radio"
+							class={ cls("r-radio", attrClass(o.Attrs)) }
 							name={ p.Name }
 							value={ o.Value }
 							if p.Bind != "" {
@@ -514,7 +514,7 @@ templ RadioGroup(p RadioGroupProps) {
 							}
 							required?={ p.Required }
 							disabled?={ o.Disabled }
-							{ o.Attrs... }
+							{ withoutClass(o.Attrs)... }
 						/>
 						if o.Leading != nil {
 							<span class="r-radio-leading" aria-hidden="true">
@@ -566,7 +566,7 @@ templ CheckboxGroup(p CheckboxGroupProps) {
 	if p.Legend == "" {
 		@missing("CheckboxGroup", "Legend", "a group of checkboxes needs a name")
 	} else {
-		<fieldset class="r-choice-group" { p.Attrs... }>
+		<fieldset class={ cls("r-choice-group", attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 			<legend class={ cls("r-label", when(p.LegendHidden, "r-sr-only")) }>{ p.Legend }</legend>
 			<div class="r-choice-options">
 				{ children... }
@@ -588,7 +588,7 @@ type FormActionsProps struct {
 // FormActions is the row of actions under a form: the primary action is the
 // last one, on the trailing side. Pages and dialogs use the same layout.
 templ FormActions(p FormActionsProps) {
-	<div class="r-form-actions" { p.Attrs... }>
+	<div class={ cls("r-form-actions", attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		if hasSlot(p.Start) {
 			<div class="r-form-actions-start">
 				@p.Start
@@ -635,7 +635,7 @@ templ CopyField(p CopyFieldProps) {
 		@fieldShell(p.FieldProps) {
 			<div class="r-copy">
 				<input
-					class="r-input r-copy-input"
+					class={ cls("r-input r-copy-input", attrClass(p.Attrs)) }
 					id={ p.id() }
 					type="text"
 					value={ p.Value }
@@ -644,7 +644,7 @@ templ CopyField(p CopyFieldProps) {
 					if p.describedBy() != "" {
 						aria-describedby={ p.describedBy() }
 					}
-					{ p.Attrs... }
+					{ withoutClass(p.Attrs)... }
 				/>
 				<button type="button" class="r-btn" data-ruta-copy={ p.id() } data-label-copied={ LocaleFrom(ctx).Copied } data-label-failed={ LocaleFrom(ctx).CopyFailed }>
 					@Icon(IconCopy)
@@ -698,7 +698,7 @@ templ FileInput(p FileInputProps) {
 templ fileInput(p FileInputProps, class string) {
 	<input
 		type="file"
-		class={ class }
+		class={ cls(class, attrClass(p.Attrs)) }
 		if p.id() != "" {
 			id={ p.id() }
 		}
@@ -714,6 +714,6 @@ templ fileInput(p FileInputProps, class string) {
 		if p.describedBy() != "" {
 			aria-describedby={ p.describedBy() }
 		}
-		{ p.Attrs... }
+		{ withoutClass(p.Attrs)... }
 	/>
 }

@@ -114,7 +114,7 @@ While an app migrates, its old forms and ruta forms can live side by side: keep 
 
 ## Attrs and class
 
-`Attrs` adds attributes to a component's main element (the root, or the `<input>` of a field). Do not pass `class` in it: the component already writes `class`, the element gets two `class` attributes, and the browser keeps only the first. To style a component from outside, wrap it in your own element, or set a component token on a container.
+`Attrs` adds attributes to a component's main element (the root, or the `<input>` of a field). A `class` in `Attrs` is added to the component's own classes, so `Attrs: templ.Attributes{"class": "wide"}` renders `class="r-card wide"`. Use it to hook your layout and tests onto a component, not to restyle it: change appearance through tokens. ruta v0.4.0 and earlier dropped such a class.
 
 ## Before and after
 

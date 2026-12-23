@@ -97,7 +97,7 @@ templ Table(p TableProps) {
 		@missing("Table", "Caption", "a table needs a name for screen readers")
 	} else {
 		<div class="r-table-wrap" role="region" tabindex="0" aria-label={ p.Caption }>
-			<table class={ cls("r-table", when(p.Stack, "r-table-stack")) } { p.Attrs... }>
+			<table class={ cls("r-table", when(p.Stack, "r-table-stack"), attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 				<caption class={ when(p.CaptionHidden, "r-sr-only") }>{ p.Caption }</caption>
 				{ children... }
 			</table>
@@ -163,7 +163,7 @@ type AppShellProps struct {
 // and ConfirmHost.
 templ AppShell(p AppShellProps) {
 	@SkipLink("main")
-	<div class="r-shell" { p.Attrs... }>
+	<div class={ cls("r-shell", attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		<aside id="ruta-nav" class="r-sidebar" popover>
 			<div class="r-sidebar-brand">
 				if hasSlot(p.Brand) {
@@ -323,14 +323,14 @@ type StackProps struct {
 
 // Stack lays children out vertically with even gaps.
 templ Stack(p StackProps) {
-	<div class={ cls("r-stack", mod("r-gap-", gap(p.Gap)), mod("r-align-", string(p.Align))) } { p.Attrs... }>
+	<div class={ cls("r-stack", mod("r-gap-", gap(p.Gap)), mod("r-align-", string(p.Align)), attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		{ children... }
 	</div>
 }
 
 // Cluster lays children out in a wrapping row (buttons, badges, filters).
 templ Cluster(p StackProps) {
-	<div class={ cls("r-cluster", mod("r-gap-", gap(p.Gap)), mod("r-align-", string(p.Align)), mod("r-justify-", string(p.Justify))) } { p.Attrs... }>
+	<div class={ cls("r-cluster", mod("r-gap-", gap(p.Gap)), mod("r-align-", string(p.Align)), mod("r-justify-", string(p.Justify)), attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		{ children... }
 	</div>
 }
@@ -345,7 +345,7 @@ type GridProps struct {
 
 // Grid fits as many columns as there is room for at width Min or wider.
 templ Grid(p GridProps) {
-	<div class={ cls("r-grid", mod("r-gap-", gap(p.Gap)), mod("r-grid-", p.Min)) } { p.Attrs... }>
+	<div class={ cls("r-grid", mod("r-gap-", gap(p.Gap)), mod("r-grid-", p.Min), attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		{ children... }
 	</div>
 }

@@ -287,3 +287,19 @@ func TestRadioGroupChecksTheValueOrBinds(t *testing.T) {
 	require.Contains(t, html, `data-bind="pick"`)
 	require.NotContains(t, html, `checked`)
 }
+
+func TestAttrsClassJoinsComponentClass(t *testing.T) {
+	a := templ.Attributes{"class": "mine", "data-x": "1"}
+	for name, c := range map[string]templ.Component{
+		"Button":   ruta.Button(ruta.ButtonProps{Attrs: a}),
+		"Input":    ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "n", Label: "L"}, Attrs: a}),
+		"Checkbox": ruta.Checkbox(ruta.CheckProps{Name: "c", Label: "L", Attrs: a}),
+		"Card":     ruta.Card(ruta.CardProps{Attrs: a}),
+		"Stack":    ruta.Stack(ruta.StackProps{Attrs: a}),
+	} {
+		html := render(t, context.Background(), c)
+		require.Regexp(t, `class="r-[^"]* mine"`, html, name)
+		require.Contains(t, html, `data-x="1"`, name)
+		require.NotContains(t, html, `class="mine"`, name)
+	}
+}

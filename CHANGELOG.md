@@ -2,6 +2,17 @@
 
 Until v1.0.0, a minor version can contain breaking changes. They are listed first.
 
+## Unreleased
+
+### Fixes
+
+- A `class` in `Attrs` (and `TriggerAttrs`, `IconAttrs`, item `Attrs`) joins the component's own classes. Before, the element got two `class` attributes and browsers kept only ruta's.
+- `Input` no longer renders a stray `else` attribute; a search field with its own `Autocomplete` sets it once.
+
+### Docs
+
+- Customizing guide: component tokens, cascade layers and their pitfalls, select, form spacing, a checklist.
+
 ## v0.4.0 (2026-12-23)
 
 New form fields, script events for toasts, dialogs and themes, and typed constants in place of strings. Most of it comes from moving a real application onto ruta.

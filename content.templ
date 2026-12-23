@@ -25,7 +25,7 @@ type BadgeProps struct {
 // are plain text, not badges: when everything is a pill, a pill stops
 // meaning "status".
 templ Badge(p BadgeProps) {
-	<span class={ cls("r-badge", mod("r-tone-", string(p.Tone)), when(p.Dot, "r-badge-dot")) } { p.Attrs... }>
+	<span class={ cls("r-badge", mod("r-tone-", string(p.Tone)), when(p.Dot, "r-badge-dot"), attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		{ children... }
 	</span>
 }
@@ -58,7 +58,7 @@ type MapPinProps struct {
 // holding a span .r-map-pin-icon.
 templ MapPin(p MapPinProps) {
 	<span
-		class={ cls("r-map-pin", when(p.Tone == Danger, "r-tone-danger"), when(p.Pulse, "r-map-pin-pulse")) }
+		class={ cls("r-map-pin", when(p.Tone == Danger, "r-tone-danger"), when(p.Pulse, "r-map-pin-pulse"), attrClass(p.Attrs)) }
 		if hexColor.MatchString(p.Color) {
 			data-ruta-pin-color={ p.Color }
 		}
@@ -68,9 +68,9 @@ templ MapPin(p MapPinProps) {
 		} else {
 			aria-hidden="true"
 		}
-		{ p.Attrs... }
+		{ withoutClass(p.Attrs)... }
 	>
-		<span class="r-map-pin-icon" { p.IconAttrs... }>{ or(strings.TrimSpace(p.Icon), DefaultMapPinIcon) }</span>
+		<span class={ cls("r-map-pin-icon", attrClass(p.IconAttrs)) } { withoutClass(p.IconAttrs)... }>{ or(strings.TrimSpace(p.Icon), DefaultMapPinIcon) }</span>
 	</span>
 }
 
@@ -106,11 +106,11 @@ func calloutIcon(t Tone, icon IconName) IconName {
 // or an error about the whole section. For the result of an action use Toast.
 templ Callout(p CalloutProps) {
 	<div
-		class={ cls("r-callout", "r-tone-"+string(or(p.Tone, Info))) }
+		class={ cls("r-callout", "r-tone-"+string(or(p.Tone, Info)), attrClass(p.Attrs)) }
 		if p.Tone == Danger {
 			role="alert"
 		}
-		{ p.Attrs... }
+		{ withoutClass(p.Attrs)... }
 	>
 		if calloutIcon(p.Tone, p.Icon) != IconNone {
 			<span class="r-callout-icon">
@@ -147,7 +147,7 @@ type CardProps struct {
 // Card is a bordered surface (no shadow) for one group of content. Do not
 // nest cards: inside a card, use Section or DescriptionList.
 templ Card(p CardProps) {
-	<section class={ cls("r-card", when(p.Flush, "r-card-flush")) } { p.Attrs... }>
+	<section class={ cls("r-card", when(p.Flush, "r-card-flush"), attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		if p.Title != "" || hasSlot(p.Actions) {
 			<header class="r-card-head">
 				<div>
@@ -201,7 +201,7 @@ type PageHeadProps struct {
 // PageHead renders the page heading (the only h1) with actions on the
 // trailing side.
 templ PageHead(p PageHeadProps) {
-	<header class="r-page-head" { p.Attrs... }>
+	<header class={ cls("r-page-head", attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		<div class="r-page-head-text">
 			if p.BackHref != "" {
 				<a class="r-back" href={ templ.SafeURL(p.BackHref) }>
@@ -235,7 +235,7 @@ type SectionProps struct {
 // Section is a named part of a page: the heading sits above the content,
 // actions on the trailing side. It is the system's only section heading style.
 templ Section(p SectionProps) {
-	<section class="r-section" { p.Attrs... }>
+	<section class={ cls("r-section", attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		<header class="r-section-head">
 			<div>
 				@heading(headingLevel(p.HeadingLevel), "r-section-title", p.Title)
@@ -269,9 +269,9 @@ type EmptyStateProps struct {
 // children. Do not render table column headers above it.
 templ EmptyState(p EmptyStateProps) {
 	if p.Compact {
-		<p class="r-empty r-empty-compact" { p.Attrs... }>{ p.Title }</p>
+		<p class={ cls("r-empty r-empty-compact", attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>{ p.Title }</p>
 	} else {
-		<div class="r-empty" { p.Attrs... }>
+		<div class={ cls("r-empty", attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 			<span class="r-empty-icon">
 				@Icon(or(p.Icon, "inbox"))
 			</span>
@@ -305,7 +305,7 @@ type DescriptionListProps struct {
 // DescriptionList shows label–value pairs, such as the details of an object.
 // An empty value renders as an em dash.
 templ DescriptionList(p DescriptionListProps) {
-	<dl class={ cls("r-dl", when(p.Inline, "r-dl-inline")) } { p.Attrs... }>
+	<dl class={ cls("r-dl", when(p.Inline, "r-dl-inline"), attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 		for _, it := range p.Items {
 			<div class="r-dl-row">
 				<dt>{ it.Label }</dt>
@@ -334,7 +334,7 @@ type StepperProps struct {
 
 // Stepper shows progress through a multi-step form or process.
 templ Stepper(p StepperProps) {
-	<ol class="r-stepper" aria-label={ or(p.Label, LocaleFrom(ctx).Steps) } { p.Attrs... }>
+	<ol class={ cls("r-stepper", attrClass(p.Attrs)) } aria-label={ or(p.Label, LocaleFrom(ctx).Steps) } { withoutClass(p.Attrs)... }>
 		for i, s := range p.Steps {
 			<li
 				class={ cls("r-step", when(i < p.Current, "r-step-done"), when(i == p.Current, "r-step-current")) }

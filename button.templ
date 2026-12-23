@@ -52,7 +52,7 @@ func buttonClass(v Variant, s Size, block bool) string {
 // children.
 templ Button(p ButtonProps) {
 	if p.Href != "" {
-		<a href={ templ.SafeURL(p.Href) } class={ cls(buttonClass(p.Variant, p.Size, p.Block), mod("r-tone-", string(p.Tone))) } { p.Attrs... }>
+		<a href={ templ.SafeURL(p.Href) } class={ cls(buttonClass(p.Variant, p.Size, p.Block), mod("r-tone-", string(p.Tone)), attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 			@buttonInner(p.Icon, p.IconEnd) {
 				{ children... }
 			}
@@ -60,7 +60,7 @@ templ Button(p ButtonProps) {
 	} else {
 		<button
 			type={ p.Type.attr() }
-			class={ cls(buttonClass(p.Variant, p.Size, p.Block), mod("r-tone-", string(p.Tone))) }
+			class={ cls(buttonClass(p.Variant, p.Size, p.Block), mod("r-tone-", string(p.Tone)), attrClass(p.Attrs)) }
 			disabled?={ p.Disabled }
 			if p.Name != "" {
 				name={ p.Name }
@@ -70,7 +70,7 @@ templ Button(p ButtonProps) {
 				data-attr:aria-busy={ "$" + p.Busy }
 				data-attr:disabled={ "$" + p.Busy }
 			}
-			{ p.Attrs... }
+			{ withoutClass(p.Attrs)... }
 		>
 			@buttonInner(p.Icon, p.IconEnd) {
 				{ children... }
@@ -112,11 +112,11 @@ templ IconButton(p IconButtonProps) {
 	if p.Label == "" {
 		@missing("IconButton", "Label", "a button without text needs an accessible name")
 	} else if p.Href != "" {
-		<a href={ templ.SafeURL(p.Href) } class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), "r-btn-icon") } aria-label={ p.Label } title={ p.Label } { p.Attrs... }>
+		<a href={ templ.SafeURL(p.Href) } class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), "r-btn-icon", attrClass(p.Attrs)) } aria-label={ p.Label } title={ p.Label } { withoutClass(p.Attrs)... }>
 			@Icon(p.Icon)
 		</a>
 	} else {
-		<button type={ p.Type.attr() } class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), "r-btn-icon") } aria-label={ p.Label } title={ p.Label } { p.Attrs... }>
+		<button type={ p.Type.attr() } class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), "r-btn-icon", attrClass(p.Attrs)) } aria-label={ p.Label } title={ p.Label } { withoutClass(p.Attrs)... }>
 			@Icon(p.Icon)
 		</button>
 	}
@@ -150,7 +150,7 @@ templ ToggleButton(p ToggleButtonProps) {
 	} else {
 		<button
 			type={ p.Type.attr() }
-			class={ cls(buttonClass(Ghost, p.Size, false), "r-btn-icon", "r-btn-toggle") }
+			class={ cls(buttonClass(Ghost, p.Size, false), "r-btn-icon", "r-btn-toggle", attrClass(p.Attrs)) }
 			aria-pressed={ strconv.FormatBool(p.Pressed) }
 			aria-label={ p.Label }
 			title={ or(p.Hint, p.Label) }
@@ -158,7 +158,7 @@ templ ToggleButton(p ToggleButtonProps) {
 				name={ p.Name }
 				value={ p.Value }
 			}
-			{ p.Attrs... }
+			{ withoutClass(p.Attrs)... }
 		>
 			if p.Pressed {
 				@Icon(p.Icon)
