@@ -110,9 +110,23 @@ function setup(root) {
     const list = listOf(input);
     if (list) open(list, input);
   });
-  input.addEventListener('click', () => {
+  const toggle = () => {
     const list = listOf(input);
-    if (list && !list.matches(':popover-open')) { filter(value.value !== ''); open(list, input); }
+    if (!list || input.disabled) return;
+    if (list.matches(':popover-open')) return close(list, input);
+    filter(value.value !== '');
+    open(list, input);
+  };
+  // A second click closes the list, like a native select. While a query is
+  // being typed, a click only moves the caret; the chevron still closes.
+  input.addEventListener('click', () => {
+    const typing = !value.value && input.value.trim() !== '';
+    if (typing && listOf(input)?.matches(':popover-open')) return;
+    toggle();
+  });
+  root.querySelector('.r-combobox-icon')?.addEventListener('click', () => {
+    input.focus();
+    toggle();
   });
   input.addEventListener('keydown', (e) => {
     const list = listOf(input);
@@ -138,9 +152,9 @@ function setup(root) {
     if (!(to instanceof Node && root.contains(to))) settle();
   });
   // pointerdown keeps focus in the field, so focusout does not close the
-  // list before the click lands.
+  // list before the click lands on an option or the chevron.
   root.addEventListener('pointerdown', (e) => {
-    if (e.target instanceof Element && e.target.closest('.r-combobox-list')) e.preventDefault();
+    if (e.target instanceof Element && e.target.closest('.r-combobox-list, .r-combobox-icon')) e.preventDefault();
   });
   root.addEventListener('click', (e) => {
     const opt = e.target instanceof Element ? e.target.closest('[role=option]') : null;
