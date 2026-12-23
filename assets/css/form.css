@@ -22,7 +22,7 @@
 	@media (pointer: fine) { .r-input { font-size: var(--r-text-base); } }
 	.r-input:hover { border-color: var(--r-fg-muted); }
 	.r-input:focus-visible { outline: 2px solid var(--r-focus); outline-offset: 0; border-color: var(--r-focus); }
-	.r-input::placeholder { color: var(--r-fg-muted); opacity: .8; }
+	.r-input::placeholder { color: var(--r-fg-muted); opacity: .9; }
 	.r-input:disabled { background: var(--r-surface-2); cursor: not-allowed; }
 	.r-input:user-invalid, .r-input[aria-invalid=true] { border-color: var(--r-danger-text); }
 	.r-textarea { padding: var(--r-space-2) var(--r-space-3); min-height: 5rem; resize: vertical; field-sizing: content; }

@@ -2,7 +2,9 @@
 
 Until v1.0.0, a minor version can contain breaking changes. They are listed first.
 
-## Unreleased
+## v0.6.2 (2026-12-23)
+
+Accessibility fixes found by new automated checks: contrast, visible focus, a button without a name. No API changes.
 
 ### Fixes
 
@@ -10,6 +12,7 @@ Until v1.0.0, a minor version can contain breaking changes. They are listed firs
 - `ruta:toasts-clear` also removes toasts shown just before it in the same script. Before, they came back.
 - Pressed buttons keep readable labels: `Destructive` buttons darken instead of lightening in the dark theme, and toned buttons use a lighter pressed tint with a solid border. A pressed `Destructive` button now looks pressed with a pointer too.
 - The currency sign in `Money` is less faded, so it has enough contrast in every tone.
+- Placeholders have enough contrast in the light theme (4.5:1 or more; before, 3.95:1).
 - The focus ring of tabs, linked stats and, on narrow screens, section navigation is drawn inside the item. Before, the container cut it off.
 - The command palette shows that its search field has focus.
 - Docs: the `Label` of a `Menu` with `Text` or `Trigger` must include the visible text.

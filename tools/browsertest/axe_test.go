@@ -409,3 +409,35 @@ func requireFocusIndicators(t *testing.T, ctx context.Context, scope string) {
 func script(js string) chromedp.Action[chromedp.Void] {
 	return chromedp.Evaluate[chromedp.Void](js)
 }
+
+func TestPlaceholdersAreReadable(t *testing.T) {
+	for _, theme := range []string{"light", "dark"} {
+		t.Run(theme, func(t *testing.T) {
+			ctx := openShowcase(t, pageParams{Width: 1280, Height: 900, OwnProfile: true})
+			setTheme(t, ctx, theme)
+			do(t, ctx, chromedp.Sleep(300*time.Millisecond))
+
+			low := eval[[]string](t, ctx, `(() => {
+				const paint = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+				const luminance = () => [...paint.getImageData(0, 0, 1, 1).data].slice(0, 3)
+					.map((c) => c / 255)
+					.map((c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+					.reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+				const fill = (color, alpha) => { paint.globalAlpha = alpha; paint.fillStyle = color; paint.fillRect(0, 0, 1, 1); };
+				const fields = [...document.querySelectorAll(".r-input[placeholder]:not([placeholder=''])")];
+				if (!fields.length) return ["no field with a placeholder"];
+				return fields.flatMap((el) => {
+					const text = getComputedStyle(el, "::placeholder");
+					fill(getComputedStyle(document.body).backgroundColor, 1);
+					fill(getComputedStyle(el).backgroundColor, 1);
+					const back = luminance();
+					fill(text.color, Number(text.opacity));
+					const [a, b] = [back, luminance()].sort((x, y) => x - y);
+					const ratio = (b + 0.05) / (a + 0.05);
+					return ratio >= 4.5 ? [] : [el.id + " " + ratio.toFixed(2)];
+				});
+			})()`)
+			require.Empty(t, low, "placeholder contrast below 4.5")
+		})
+	}
+}
