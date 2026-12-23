@@ -2,7 +2,9 @@
 
 Until v1.0.0, a minor version can contain breaking changes. They are listed first.
 
-## Unreleased
+## v0.6.1 (2026-12-23)
+
+The sidebar sticks again. No API changes.
 
 ### Fixes
 
