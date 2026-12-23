@@ -53,24 +53,32 @@ func startShowcase() (func(), error) {
 	if err != nil {
 		return nil, fmt.Errorf("repository root: %w", err)
 	}
-	bin := filepath.Join(os.TempDir(), "ruta-browsertest-showcase")
+	dir, err := os.MkdirTemp("", "ruta-browsertest-")
+	if err != nil {
+		return nil, fmt.Errorf("temporary directory: %w", err)
+	}
+	removeDir := func() { _ = os.RemoveAll(dir) }
+	bin := filepath.Join(dir, "showcase")
 	build := exec.Command("go", "build", "-o", bin, "./cmd/showcase")
 	build.Dir = root
 	build.Stderr = os.Stderr
 	if err := build.Run(); err != nil {
+		removeDir()
 		return nil, fmt.Errorf("build: %w", err)
 	}
 
 	addr, err := freeAddr()
 	if err != nil {
+		removeDir()
 		return nil, err
 	}
 	srv := exec.Command(bin, "-addr", addr)
 	srv.Stderr = os.Stderr
 	if err := srv.Start(); err != nil {
+		removeDir()
 		return nil, fmt.Errorf("run: %w", err)
 	}
-	stop := func() { _ = srv.Process.Kill(); _ = srv.Wait() }
+	stop := func() { _ = srv.Process.Kill(); _ = srv.Wait(); removeDir() }
 
 	showcaseURL = "http://" + addr + "/"
 	deadline := time.Now().Add(15 * time.Second)
