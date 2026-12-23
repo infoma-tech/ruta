@@ -7,7 +7,8 @@
 		width: min(var(--r-dialog-width, 32rem), calc(100vw - 2rem)); max-height: min(85dvh, 48rem); padding: 0;
 		border: 1px solid var(--r-border); border-radius: var(--r-radius-lg);
 		background: var(--r-surface); color: var(--r-fg); box-shadow: var(--r-shadow-layer);
-		flex-direction: column;
+		/* Only the body scrolls. */
+		flex-direction: column; overflow: hidden;
 	}
 	.r-dialog[open] { display: flex; animation: r-in var(--r-duration) var(--r-ease); }
 	.r-dialog::backdrop { background: var(--r-scrim); }
@@ -19,7 +20,9 @@
 	}
 	.r-dialog-title { font-size: var(--r-text-lg); font-weight: var(--r-weight-bold); line-height: var(--r-leading-tight); padding-top: var(--r-space-1); }
 	.r-dialog-desc { color: var(--r-fg-muted); font-size: var(--r-text-sm); margin-top: var(--r-space-1); }
-	.r-dialog-body { padding: var(--r-space-2) var(--r-space-5) var(--r-space-5); overflow-y: auto; flex: 1; }
+	/* Positioned, so visually hidden (absolute) content scrolls with the body
+	   instead of overflowing the dialog. */
+	.r-dialog-body { position: relative; padding: var(--r-space-2) var(--r-space-5) var(--r-space-5); overflow-y: auto; flex: 1; }
 	.r-dialog-foot { padding: var(--r-space-3) var(--r-space-5); border-top: 1px solid var(--r-border); }
 	#ruta-confirm .r-dialog-body { padding-top: var(--r-space-5); }
 	.r-confirm-q { font-size: var(--r-text-md); }

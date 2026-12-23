@@ -4,8 +4,9 @@
 	.r-combobox-input { padding-inline-end: var(--r-space-7); }
 	.r-combobox-icon {
 		position: absolute; inset-block: 0; inset-inline-end: var(--r-space-3);
-		display: grid; place-items: center; color: var(--r-fg-muted); pointer-events: none;
+		display: grid; place-items: center; color: var(--r-fg-muted); cursor: pointer;
 	}
+	.r-combobox-input:disabled ~ .r-combobox-icon { pointer-events: none; }
 	.r-combobox-list {
 		margin: 0; inset: auto; padding: var(--r-space-1); list-style: none;
 		position-area: block-end span-inline-end; position-try-fallbacks: flip-block;
