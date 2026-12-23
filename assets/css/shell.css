@@ -4,7 +4,7 @@
 	.r-shell { display: grid; grid-template-columns: var(--r-sidebar-width) 1fr; min-height: 100dvh; }
 	/* One element: a sticky column on wide screens, a popover drawer on phones. */
 	.r-sidebar {
-		position: sticky; top: 0; inset: auto; height: 100dvh; width: auto; margin: 0; padding: 0; overflow: visible;
+		position: sticky; inset: 0 auto auto; height: 100dvh; width: auto; margin: 0; padding: 0; overflow: visible;
 		display: flex; flex-direction: column; color: var(--r-fg);
 		background: var(--r-surface); border: 0; border-inline-end: 1px solid var(--r-border);
 	}

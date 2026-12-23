@@ -200,3 +200,35 @@ func TestFlushCardWithoutHeadStartsWithItsTable(t *testing.T) {
 
 	require.Equal(t, "0px", got)
 }
+
+func TestSidebarStaysInPlaceWhileThePageScrolls(t *testing.T) {
+	ctx := openShowcase(t, pageParams{Width: 1280, Height: 900})
+
+	eval[bool](t, ctx, `(() => { scrollTo(0, 2000); return true; })()`)
+	require.NoError(t, chromedp.Do(ctx, chromedp.Sleep(100*time.Millisecond)))
+
+	require.Equal(t, []int{2000, 0}, eval[[]int](t, ctx,
+		`[Math.round(scrollY), Math.round(document.getElementById("ruta-nav").getBoundingClientRect().top)]`))
+}
+
+func TestPhoneDrawerOpensAndCloses(t *testing.T) {
+	ctx := openShowcase(t, pageParams{Width: 390, Height: 800})
+	eval[bool](t, ctx, `(() => { document.querySelector(".r-tabbar").remove(); return true; })()`)
+	drawer := func() []int {
+		return eval[[]int](t, ctx, `(() => { const n = document.getElementById("ruta-nav"), r = n.getBoundingClientRect();
+			return [Number(n.matches(":popover-open")), Math.round(r.top), Math.round(r.left), Math.round(r.height)]; })()`)
+	}
+	require.Equal(t, 0, drawer()[0])
+
+	require.NoError(t, chromedp.Do(ctx, chromedp.Click(chromedp.CSS(".r-burger")), chromedp.Sleep(300*time.Millisecond)))
+	require.Equal(t, []int{1, 0, 0, 800}, drawer(), "the drawer covers the left edge from top to bottom")
+
+	press(t, ctx, kb.Escape)
+	require.Equal(t, 0, drawer()[0])
+
+	require.NoError(t, chromedp.Do(ctx,
+		chromedp.Click(chromedp.CSS(".r-burger")), chromedp.Sleep(300*time.Millisecond),
+		chromedp.Click(chromedp.CSS(".r-sidebar-close")), chromedp.Sleep(300*time.Millisecond),
+	))
+	require.Equal(t, 0, drawer()[0])
+}

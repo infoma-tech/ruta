@@ -2,6 +2,12 @@
 
 Until v1.0.0, a minor version can contain breaking changes. They are listed first.
 
+## Unreleased
+
+### Fixes
+
+- The sidebar stays in place while a long page scrolls. Before, `inset: auto` reset its `top: 0`, so it scrolled away and left an empty strip.
+
 ## v0.6.0 (2026-12-23)
 
 Fixes from a design and accessibility review: Windows high-contrast mode, scroll lock under dialogs, keyboard in menus, phones. Dialogs and menus animate in and out. No API changes; a few components look different.
