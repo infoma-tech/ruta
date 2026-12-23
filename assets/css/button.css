@@ -15,6 +15,9 @@
 	.r-btn:active { background: color-mix(in oklab, var(--_bg), var(--r-fg) 12%); }
 	.r-btn:disabled, .r-btn[aria-disabled=true] { opacity: .5; cursor: not-allowed; }
 	.r-btn > .r-icon { font-size: 1.125em; }
+	/* An icon passed in the children stays on the label's line. */
+	.r-btn-label { display: inline-flex; align-items: center; gap: var(--r-space-2); }
+	.r-btn-label > .r-icon { font-size: 1.125em; }
 	.r-btn-primary { --_bg: var(--r-brand); --_fg: var(--r-on-brand); --_bd: transparent; }
 	.r-btn-primary:hover { background: color-mix(in oklab, var(--_bg), black 10%); }
 	.r-btn-ghost { --_bg: transparent; --_bd: transparent; }
