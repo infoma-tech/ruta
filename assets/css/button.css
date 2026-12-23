@@ -24,6 +24,8 @@
 	.r-btn-ghost:hover { background: var(--r-surface-2); }
 	.r-btn-danger { --_bg: var(--r-danger-solid); --_fg: var(--r-on-danger); --_bd: transparent; }
 	.r-btn-danger:hover { background: color-mix(in oklab, var(--_bg), black 10%); }
+	/* Darker, not lighter as .r-btn:active would make it in the dark theme: the label is white. */
+	.r-btn-danger:active { background: color-mix(in oklab, var(--_bg), black 18%); }
 	.r-btn-danger, .r-btn-danger-quiet { --r-focus: var(--r-danger-text); }
 	.r-btn-danger-quiet { --_bg: transparent; --_fg: var(--r-danger-text); --_bd: transparent; }
 	.r-btn-danger-quiet:hover { background: var(--r-danger-soft); }
@@ -38,6 +40,8 @@
 	.r-btn.r-tone-warning { --_bg: var(--r-warning-soft); --_fg: var(--r-warning-text); }
 	.r-btn.r-tone-danger { --_bg: var(--r-danger-soft); --_fg: var(--r-danger-text); }
 	.r-btn:is(.r-tone-brand, .r-tone-info, .r-tone-success, .r-tone-warning, .r-tone-danger) { --_bd: color-mix(in oklab, var(--_fg) 45%, transparent); }
+	/* A lighter tint than other buttons: the colored label has less contrast to spare. */
+	.r-btn:is(.r-tone-brand, .r-tone-info, .r-tone-success, .r-tone-warning, .r-tone-danger):active { background: color-mix(in oklab, var(--_bg), var(--r-fg) 8%); border-color: var(--_fg); }
 	.r-btn-sm { min-height: var(--r-control-h-sm); padding: 0 var(--r-space-3); font-size: var(--r-text-sm); }
 	.r-btn-lg { min-height: var(--r-control-h-lg); padding: 0 var(--r-space-5); font-size: var(--r-text-md); }
 	.r-btn-icon { width: var(--r-control-h); padding: 0; }
