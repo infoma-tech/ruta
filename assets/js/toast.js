@@ -32,7 +32,8 @@ function dismiss(t) {
 
 /** @param {Element} t */
 function initToast(t) {
-  if (!(t instanceof HTMLElement)) return;
+  // Setup runs after the toast was added: it may be cleared by now.
+  if (!(t instanceof HTMLElement) || !t.isConnected) return;
   const r = region();
   if (r && t.parentElement !== r) r.append(t);
   t.querySelector('.r-toast-x')?.addEventListener('click', () => dismiss(t));

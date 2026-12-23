@@ -250,6 +250,16 @@ func TestToastsClearEventRemovesAll(t *testing.T) {
 	require.Equal(t, "0", eval[string](t, ctx, `String(document.querySelectorAll("#ruta-toasts .r-toast").length)`))
 }
 
+func TestToastsClearEventRemovesToastsShownInTheSameTask(t *testing.T) {
+	ctx := openShowcase(t, pageParams{Width: 1280, Height: 900})
+	eval[bool](t, ctx, `(() => {
+		document.dispatchEvent(new CustomEvent("ruta:toast", { detail: { tone: "success", message: "Saved" } }));
+		document.dispatchEvent(new CustomEvent("ruta:toasts-clear"));
+		return true;
+	})()`)
+	require.Equal(t, 0, eval[int](t, ctx, `document.querySelectorAll(".r-toast").length`))
+}
+
 func TestStackedTableCellsCarryTheirColumnLabel(t *testing.T) {
 	ctx := openShowcase(t, pageParams{Width: 390, Height: 800})
 

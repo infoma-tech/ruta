@@ -7,6 +7,7 @@ Until v1.0.0, a minor version can contain breaking changes. They are listed firs
 ### Fixes
 
 - `CommandTrigger` keeps its accessible name on narrow screens. Its text was removed with `display: none`, which left a button with only an icon and no name.
+- `ruta:toasts-clear` also removes toasts shown just before it in the same script. Before, they came back.
 - Docs: the `Label` of a `Menu` with `Text` or `Trigger` must include the visible text.
 
 ### Internal
