@@ -2,6 +2,17 @@
 
 Until v1.0.0, a minor version can contain breaking changes. They are listed first.
 
+## Unreleased
+
+### Fixes
+
+- `CommandTrigger` keeps its accessible name on narrow screens. Its text was removed with `display: none`, which left a button with only an icon and no name.
+- Docs: the `Label` of a `Menu` with `Text` or `Trigger` must include the visible text.
+
+### Internal
+
+- Browser tests run axe-core against the showcase in both themes, on wide and narrow screens and with overlays open.
+
 ## v0.6.1 (2026-12-23)
 
 The sidebar sticks again. No API changes.

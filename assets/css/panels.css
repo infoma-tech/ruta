@@ -85,8 +85,10 @@
 	}
 	.r-command-trigger-text { flex: 1; text-align: start; }
 	@media (max-width: 40rem) {
-		.r-command-trigger { min-width: 0; }
-		.r-command-trigger-text, .r-command-trigger .r-kbd { display: none; }
+		.r-command-trigger { position: relative; min-width: 0; }
+		.r-command-trigger .r-kbd { display: none; }
+		/* Hidden from view only: the text is the button's accessible name. */
+		.r-command-trigger-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	}
 
 	.r-section-layout { display: grid; grid-template-columns: 13rem 1fr; gap: var(--r-space-6); align-items: start; }
