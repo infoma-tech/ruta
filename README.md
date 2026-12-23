@@ -171,6 +171,10 @@ ruta targets current evergreen browsers (Baseline 2025). It uses `@layer`, `@sco
 
 Datastar evaluates expressions with `Function`, so pages that use it need `'unsafe-eval'` in `script-src`. ruta's own runtime needs no eval; its one inline script is allowed with `ruta.ThemeInitCSPHash()`.
 
+## Releases
+
+See the [changelog](CHANGELOG.md). Until v1.0.0, a minor version can contain breaking changes.
+
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; it explains how to run the checks and what every change includes.
