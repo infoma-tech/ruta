@@ -8,6 +8,8 @@
 		color: var(--r-fg-muted); font-weight: var(--r-weight-medium); text-decoration: none; white-space: nowrap;
 	}
 	.r-tab:hover { color: var(--r-fg); }
+	/* The tab strip scrolls, so a ring outside the tab would be cut off. */
+	.r-tab:focus-visible { outline-offset: -3px; }
 	.r-tab[aria-current] { color: var(--r-fg); border-bottom-color: var(--r-brand); }
 	.r-tab[aria-current] .r-count { background: var(--r-brand-soft); color: var(--r-brand-text); }
 	.r-seg { display: inline-flex; align-self: flex-start; padding: .1875rem; gap: .125rem; border-radius: var(--r-radius-md); background: var(--r-surface-2); }

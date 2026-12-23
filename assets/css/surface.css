@@ -72,7 +72,7 @@
 	.r-step-done .r-step-mark { background: var(--r-brand-soft); border-color: transparent; color: var(--r-brand-text); }
 
 	.r-money { font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.r-money-cur { font-size: .85em; font-weight: var(--r-weight-regular); margin-inline-start: .2em; opacity: .8; }
+	.r-money-cur { font-size: .85em; font-weight: var(--r-weight-regular); margin-inline-start: .2em; opacity: .9; }
 	.r-money-strong { font-weight: var(--r-weight-bold); }
 	.r-money.r-tone-danger, .r-money.r-tone-success, .r-money.r-tone-warning { color: var(--_tone); }
 }
