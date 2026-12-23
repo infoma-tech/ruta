@@ -1,0 +1,69 @@
+# Changelog
+
+Until v1.0.0, a minor version can contain breaking changes. They are listed first.
+
+## v0.4.0 (2026-12-23)
+
+New form fields, script events for toasts, dialogs and themes, and typed constants in place of strings. Most of it comes from moving a real application onto ruta.
+
+### Breaking changes
+
+- Fixed sets of values are named string types with constants: `IconName`, `InputType`, `ButtonType`, `Autocomplete`, `Inputmode`, `Align`, `Justify`, `CSSModule`, and `Event` and `Modifier` in `ds`. String literals still compile. Convert string variables (`ruta.IconName(name)`) or, better, use the constants.
+- `ds.On` takes `Event` and `Modifier`: `ds.On(ds.Click, …, ds.Prevent)`, `ds.Debounce(300*time.Millisecond)`.
+- `NotificationList` takes `NotificationsMenuProps`, the same props as the menu, instead of a panel ID and items.
+- `Locale` has new fields. A custom locale must fill them; start from a shipped one.
+
+### New components
+
+- `PhoneInput`: country prefix, digit grouping and a length check. `PhoneFormat.Normalize` does the same on the server.
+- `RadioGroup` as a list, a segmented control or tiles, and `CheckboxGroup`.
+- `EmojiInput`, `FileInput` and `CopyField`.
+- `FieldRow` keeps short related fields on one line, also in a dialog.
+- `MapPin`, a map marker for lists and previews.
+- `ThemeToggle`, the theme switch as one icon button.
+- `Confirm` asks before a form submits or a switch turns off.
+
+### Improvements
+
+- `Menu` takes a custom `Trigger`, a `Head` and `TriggerAttrs`; `MenuItem.Current` marks the active choice.
+- `Button.Tone` tints a set of equal answers, such as votes.
+- `Input` supports `InputSearch` with an icon, `InputMonth` and `InputColor`.
+- `Checkbox` and `Switch` have `LabelHidden` and `UncheckedValue`.
+- `TagsInput` splits on lines only with `TagSplitLines`, for phrases that contain commas.
+- `TabItem.Icon` marks a tab's state after its label.
+- `FilterBar` leaves empty fields out of the URL and takes its labels from the locale.
+- A `Combobox` with `Bind` follows its signal when it changes from outside.
+- Notifications can open through a POST form (`OpenAction`), so the server can mark them read.
+- The side navigation scrolls the current page into view.
+- Script events: `ruta:toast`, `ruta:toasts-clear`, `ruta:confirm`, `ruta:theme` and `ruta:theme-change`. `ruta:navigate` lets a client router take over navigation from the command palette and from dialogs with `CloseHref`.
+- `ruta lint --baseline` fails only on new findings, so an application with raw markup can adopt it step by step.
+
+### Fixes
+
+- `Combobox`: a second click on the field or the chevron closes the list.
+- `Dialog`: only the body scrolls. Focus starts on the first field and stays put if you are already typing.
+- `Toast`: the timer keeps the time left after a pause, and closing a toast returns focus.
+- `Table`: stacked labels follow `colspan`, and empty cells are hidden.
+- `DateRange` has room for a full date in a filter bar.
+- The `hidden` attribute hides every component.
+- Large icon buttons are square.
+
+## v0.3.0 (2026-12-21)
+
+Found while moving a real application onto ruta.
+
+- AppShell renders the sidebar once; on phones it opens as a popover drawer (Esc, click outside). No duplicated navigation, ids or landmarks.
+- AppShell: `Attrs` on the root; `TabBar` replaces the drawer on phones; tab labels truncate instead of running together.
+- `<main>` and its plain wrappers (Datastar scopes, unstyled divs) own the vertical rhythm; page head and section margins reset there.
+- `button.r-nav-item` for actions such as sign-out in the sidebar foot.
+- Fix: `--r-shadow-layer` never applied (light-dark() around a whole shadow). New `--r-scrim` token.
+- Fix: crumb separator on phones, menu button aligned with the page edge, skip-link shadow.
+- Guide: how to layer an existing stylesheet's element resets under ruta components.
+
+## v0.2.0 (2026-12-21)
+
+AppShell: collapsible navigation groups (`NavItem.Children`), breadcrumbs (`Crumbs`) and a bottom tab bar on phones (`TabBar`, `TabBarLabel`). New locale field `Breadcrumbs`.
+
+## v0.1.0 (2026-12-21)
+
+First release: templ components for Datastar apps (actions, forms, pickers, overlays, navigation, content, app shell and app controls), CSS in cascade layers with tokens and light/dark themes, a small typed runtime, the `ruta` CLI (`docs`, `lint`, `icons`) and docs in English and Ukrainian.
