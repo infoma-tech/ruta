@@ -4,7 +4,8 @@
 // Every component takes a single Props struct whose zero value renders the
 // default look. Content goes in as children; extra slots are fields of type
 // templ.Component. Arbitrary attributes (Datastar data-*, id, aria-*) go in
-// Attrs and land on the root element.
+// Attrs and land on the root element. A class in Attrs is added to the
+// component's own classes.
 //
 // Properties that accessibility depends on (the label of an icon-only button,
 // the verb of a confirmation) are checked at render time: the component
@@ -199,6 +200,24 @@ func when(cond bool, c string) string {
 		return c
 	}
 	return ""
+}
+
+func attrClass(a templ.Attributes) string {
+	c, _ := a["class"].(string)
+	return c
+}
+
+func withoutClass(a templ.Attributes) templ.Attributes {
+	if _, ok := a["class"].(string); !ok {
+		return a
+	}
+	out := make(templ.Attributes, len(a)-1)
+	for k, v := range a {
+		if k != "class" {
+			out[k] = v
+		}
+	}
+	return out
 }
 
 func or[T ~string](v, fallback T) T {

@@ -197,11 +197,11 @@ templ Menu(p MenuProps) {
 	} else {
 		<button
 			type="button"
-			class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), when(p.Text == "" && !hasSlot(p.Trigger), "r-btn-icon"), when(hasSlot(p.Trigger), "r-menu-trigger")) }
+			class={ cls(buttonClass(or(p.Variant, Ghost), p.Size, false), when(p.Text == "" && !hasSlot(p.Trigger), "r-btn-icon"), when(hasSlot(p.Trigger), "r-menu-trigger"), attrClass(p.TriggerAttrs)) }
 			popovertarget={ p.ID }
 			aria-label={ p.Label }
 			title={ p.Label }
-			{ p.TriggerAttrs... }
+			{ withoutClass(p.TriggerAttrs)... }
 		>
 			if hasSlot(p.Trigger) {
 				@p.Trigger
@@ -246,12 +246,12 @@ type MenuItemProps struct {
 templ MenuItem(p MenuItemProps) {
 	if p.Href != "" {
 		<a
-			class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) }
+			class={ cls("r-menu-item", mod("r-tone-", string(p.Tone)), attrClass(p.Attrs)) }
 			href={ templ.SafeURL(p.Href) }
 			if p.Current {
 				aria-current="true"
 			}
-			{ p.Attrs... }
+			{ withoutClass(p.Attrs)... }
 		>
 			if p.Icon != "" {
 				@Icon(p.Icon)
@@ -264,11 +264,11 @@ templ MenuItem(p MenuItemProps) {
 	} else {
 		<button
 			type={ p.Type.attr() }
-			class={ cls("r-menu-item", mod("r-tone-", string(p.Tone))) }
+			class={ cls("r-menu-item", mod("r-tone-", string(p.Tone)), attrClass(p.Attrs)) }
 			if p.Current {
 				aria-current="true"
 			}
-			{ p.Attrs... }
+			{ withoutClass(p.Attrs)... }
 		>
 			if p.Icon != "" {
 				@Icon(p.Icon)

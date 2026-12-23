@@ -58,11 +58,11 @@ type StatProps struct {
 // No decorative icon tiles: the label says what the number is.
 templ Stat(p StatProps) {
 	if p.Href != "" {
-		<a class={ cls("r-stat r-stat-link", mod("r-tone-", string(p.Tone))) } href={ templ.SafeURL(p.Href) } { p.Attrs... }>
+		<a class={ cls("r-stat r-stat-link", mod("r-tone-", string(p.Tone)), attrClass(p.Attrs)) } href={ templ.SafeURL(p.Href) } { withoutClass(p.Attrs)... }>
 			@statBody(p)
 		</a>
 	} else {
-		<div class={ cls("r-stat", mod("r-tone-", string(p.Tone))) } { p.Attrs... }>
+		<div class={ cls("r-stat", mod("r-tone-", string(p.Tone)), attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
 			@statBody(p)
 		</div>
 	}
@@ -128,11 +128,11 @@ func (p NotificationsMenuProps) id() string { return or(p.ID, "ruta-notification
 templ NotificationsMenu(p NotificationsMenuProps) {
 	<button
 		type="button"
-		class="r-btn r-btn-ghost r-btn-icon r-bell"
+		class={ cls("r-btn r-btn-ghost r-btn-icon r-bell", attrClass(p.TriggerAttrs)) }
 		popovertarget={ p.id() }
 		aria-label={ LocaleFrom(ctx).UnreadCount(p.Unread) }
 		title={ LocaleFrom(ctx).Notifications }
-		{ p.TriggerAttrs... }
+		{ withoutClass(p.TriggerAttrs)... }
 	>
 		@Icon(IconBell)
 		@NotificationCount(p.id(), p.Unread)
@@ -251,14 +251,14 @@ templ CommandPalette(p CommandPaletteProps) {
 					for ii, c := range g.Items {
 						<div
 							id={ p.id() + "-c" + stepNum(gi) + "-" + stepNum(ii) }
-							class="r-option r-command-item"
+							class={ cls("r-option r-command-item", attrClass(c.Attrs)) }
 							role="option"
 							aria-selected="false"
 							data-keywords={ c.Keywords + " " + g.Title }
 							if c.Href != "" {
 								data-href={ c.Href }
 							}
-							{ c.Attrs... }
+							{ withoutClass(c.Attrs)... }
 						>
 							if c.Icon != "" {
 								@Icon(c.Icon)
