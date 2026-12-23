@@ -10,8 +10,36 @@
 		/* Only the body scrolls. */
 		flex-direction: column; overflow: hidden;
 	}
-	.r-dialog[open] { display: flex; animation: r-in var(--r-duration) var(--r-ease); }
-	.r-dialog::backdrop { background: var(--r-scrim); }
+	.r-dialog[open] { display: flex; }
+	/* The page under a modal does not scroll: the dialog and its backdrop
+	   contain scroll chaining (the backdrop must be a scroll container). */
+	.r-dialog:modal { overscroll-behavior: contain; }
+	.r-dialog::backdrop { background: var(--r-scrim); overflow: hidden; overscroll-behavior: contain; }
+
+	/* Open and close: a fade, plus a short slide without reduced motion.
+	   display and overlay keep the element in the top layer until the
+	   close transition ends. */
+	.r-dialog, .r-menu {
+		opacity: 0;
+		transition-property: opacity, translate, display, overlay;
+		transition-duration: var(--r-duration); transition-timing-function: var(--r-ease);
+		transition-behavior: allow-discrete;
+	}
+	.r-dialog::backdrop {
+		opacity: 0;
+		transition-property: opacity, display, overlay; transition-duration: var(--r-duration);
+		transition-behavior: allow-discrete;
+	}
+	.r-dialog[open], .r-dialog[open]::backdrop, .r-menu:popover-open {
+		opacity: 1;
+		@starting-style { opacity: 0; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.r-dialog { translate: 0 .5rem; }
+		.r-dialog[open] { translate: 0 0; @starting-style { translate: 0 .5rem; } }
+		.r-menu { translate: 0 -.25rem; }
+		.r-menu:popover-open { translate: 0 0; transition-duration: 100ms; @starting-style { translate: 0 -.25rem; } }
+	}
 	.r-dialog-sm { width: min(26rem, calc(100vw - 2rem)); }
 	.r-dialog-lg { width: min(52rem, calc(100vw - 2rem)); }
 	.r-dialog-head {
@@ -55,5 +83,13 @@
 	.r-menu-sep { border: 0; border-top: 1px solid var(--r-border); margin: var(--r-space-1) 0; }
 	@scope (.r-menu) to (.r-menu) {
 		form { display: contents; }
+	}
+
+	/* Forced colors drop backgrounds: hover, focus and the open trigger
+	   use system colors instead. */
+	@media (forced-colors: active) {
+		.r-menu-item:is(:hover, :focus-visible) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+		.r-menu-item:is(:hover, :focus-visible) > .r-icon { color: HighlightText; }
+		.r-btn:has(+ .r-menu:popover-open) { border-color: Highlight; }
 	}
 }

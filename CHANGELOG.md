@@ -2,6 +2,23 @@
 
 Until v1.0.0, a minor version can contain breaking changes. They are listed first.
 
+## Unreleased
+
+### Changes
+
+- `Switch` sits before its label, like `Checkbox`, so the controls of a form line up in one column. Before, it was pushed to the far end of the row.
+- `Callout` drops its colored border; the tint carries the tone.
+- The current sidebar item is marked by its fill only, without the extra bar at the window edge.
+- Dialogs, their backdrop and menus fade in and out; with motion allowed they also slide a little. The close transition keeps them in the top layer until it ends.
+
+### Fixes
+
+- Windows high-contrast mode: `Switch` is visible, and the chosen segment, tab, tile, sidebar and tab bar item, pressed toggle button, highlighted option and menu item use the system highlight colors. A link-styled button no longer shows a stray border.
+- The page under a modal dialog or the phone navigation drawer no longer scrolls.
+- `Menu` moves focus to the first item when it opens and supports ArrowDown, ArrowUp, Home and End.
+- A `Card` with `Flush` and no head no longer leaves a strip above its table.
+- The top bar never widens the page on a phone: the breadcrumbs shrink first, and controls that still do not fit move to a second row.
+
 ## v0.5.0 (2026-12-23)
 
 Components keep a `class` passed in `Attrs`, a stray attribute is gone from `Input`, and a new guide shows how to fit ruta to an app. No breaking changes.

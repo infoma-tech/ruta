@@ -107,4 +107,8 @@
 		.r-subnav-item { white-space: nowrap; border-radius: 0; border-bottom: 2px solid transparent; }
 		.r-subnav-item[aria-current] { background: none; border-bottom-color: var(--r-brand); }
 	}
+	@media (forced-colors: active) {
+		.r-subnav-item { border-bottom-color: Canvas; }
+		.r-subnav-item[aria-current] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+	}
 }

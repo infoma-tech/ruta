@@ -24,7 +24,6 @@
 	.r-nav-item > span:first-of-type { flex: 1; }
 	.r-nav-item:hover { background: var(--r-surface-2); color: var(--r-fg); }
 	.r-nav-item[aria-current] { background: var(--r-brand-soft); color: var(--r-brand-text); }
-	.r-nav-item[aria-current]::before { content: ""; position: absolute; inset-inline-start: calc(-1 * var(--r-space-3)); inset-block: .375rem; width: 3px; border-radius: 0 3px 3px 0; background: var(--r-brand); }
 	.r-nav-group > summary { cursor: pointer; list-style: none; }
 	.r-nav-group > summary::-webkit-details-marker { display: none; }
 	.r-nav-chevron { display: inline-flex; color: var(--r-fg-muted); transition: rotate var(--r-duration) var(--r-ease); }
@@ -46,7 +45,11 @@
 		min-height: 3.5rem; padding: 0 var(--r-space-6); background: color-mix(in oklab, var(--r-bg) 85%, transparent);
 		backdrop-filter: blur(8px); border-bottom: 1px solid var(--r-border);
 	}
-	.r-topbar-end { margin-inline-start: auto; display: flex; align-items: center; gap: var(--r-space-2); }
+	/* On a narrow screen the crumbs give way first; controls that still do
+	   not fit move to a second row instead of widening the page. */
+	.r-topbar { flex-wrap: wrap; }
+	.r-topbar > .r-crumbs { flex: 1 1 0; min-width: 3rem; }
+	.r-topbar-end { margin-inline-start: auto; max-width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--r-space-2); padding-block: var(--r-space-2); }
 	.r-burger { display: none; }
 	.r-main {
 		flex: 1; width: 100%; max-width: 90rem; padding: var(--r-space-6); outline: none;
@@ -65,7 +68,8 @@
 			position: fixed; inset: 0 auto 0 0; width: min(18rem, 85vw); max-height: none;
 			box-shadow: var(--r-shadow-layer); animation: r-slide var(--r-duration) var(--r-ease);
 		}
-		.r-sidebar::backdrop { background: var(--r-scrim); }
+		.r-sidebar::backdrop { background: var(--r-scrim); overflow: hidden; overscroll-behavior: contain; }
+		.r-sidebar:popover-open { overscroll-behavior: contain; }
 		.r-sidebar-close { display: inline-flex; }
 		/* The ghost button pulls in by its padding so the icon lines up with the page edge. */
 		.r-burger { display: inline-flex; margin-inline-start: calc(-1 * var(--r-space-2)); }
@@ -87,5 +91,9 @@
 		.r-tabbar-item[aria-current] { color: var(--r-brand-text); }
 		.r-shell:has(.r-tabbar) .r-burger { display: none; }
 		.r-shell:has(.r-tabbar) .r-main { padding-bottom: calc(3.5rem + var(--r-space-4) + env(safe-area-inset-bottom)); }
+	}
+
+	@media (forced-colors: active) {
+		.r-nav-item[aria-current], .r-tabbar-item[aria-current] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
 	}
 }

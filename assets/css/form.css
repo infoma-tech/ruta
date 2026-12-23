@@ -44,6 +44,7 @@
 		}
 		.r-select option { padding: var(--r-space-2) var(--r-space-3); border-radius: var(--r-radius-sm); }
 		.r-select option:hover, .r-select option:focus-visible { background: var(--r-surface-2); outline: none; }
+		@media (forced-colors: active) { .r-select option:is(:hover, :focus-visible) { background: Highlight; color: HighlightText; forced-color-adjust: none; } }
 		.r-select option:checked { font-weight: var(--r-weight-medium); }
 		.r-select option::checkmark { color: var(--r-brand); }
 	}
@@ -110,7 +111,6 @@
 	}
 
 	.r-check { display: flex; gap: var(--r-space-3); align-items: flex-start; cursor: pointer; }
-	.r-check-switch { justify-content: space-between; flex-direction: row-reverse; }
 	.r-check-text { display: flex; flex-direction: column; gap: .125rem; flex: 1; min-width: 0; }
 	.r-check-label { font-weight: var(--r-weight-medium); }
 	.r-check-desc { color: var(--r-fg-muted); font-size: var(--r-text-sm); }
@@ -193,4 +193,19 @@
 	.r-field-row { display: grid; gap: var(--r-space-4); grid-template-columns: repeat(auto-fit, minmax(min(var(--r-field-row-min, 11rem), 100%), 1fr)); }
 	.r-form-actions { display: flex; flex-wrap: wrap; gap: var(--r-space-2); justify-content: flex-end; align-items: center; }
 	.r-form-actions-start { margin-inline-end: auto; display: flex; gap: var(--r-space-2); }
+
+	/* Forced colors drop backgrounds and shadows: the switch, the chosen
+	   segment or tile and the focused emoji get system colors. */
+	@media (forced-colors: active) {
+		.r-switch { border: 1px solid CanvasText; background: Canvas; }
+		.r-switch::before { top: 1px; inset-inline-start: 1px; background: CanvasText; }
+		.r-switch:checked { border-color: Highlight; background: Highlight; }
+		.r-switch:checked::before { background: HighlightText; }
+		.r-switch:disabled { border-color: GrayText; }
+		.r-switch:disabled::before { background: GrayText; }
+		:is(.r-radio-segmented, .r-radio-tiles) .r-radio-option:has(.r-radio:checked),
+		.r-emoji-opt[aria-pressed=true] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+		.r-radio-tiles .r-radio-option:has(.r-radio:checked) .r-check-desc { color: HighlightText; }
+		.r-emoji-opt:focus-visible { outline: 2px solid Highlight; }
+	}
 }

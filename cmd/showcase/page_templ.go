@@ -448,7 +448,7 @@ func topbar(vm pageVM) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = ruta.ThemeSwitch().Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = ruta.ThemeToggle().Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -2303,7 +2303,7 @@ func overlays(vm pageVM) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = ruta.ThemeToggle().Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = ruta.ThemeSwitch().Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

@@ -11,6 +11,9 @@
 	.r-card-body { padding: var(--r-space-4) var(--r-space-5) var(--r-space-5); }
 	.r-card-flush > .r-card-body { padding: var(--r-space-3) 0 0; }
 	.r-card-flush .r-table-wrap { border: 0; border-radius: 0 0 var(--r-radius-lg) var(--r-radius-lg); }
+	/* Without a head the table starts at the card's top edge. */
+	.r-card-flush > .r-card-body:first-child { padding-top: 0; }
+	.r-card-flush > .r-card-body:first-child .r-table-wrap { border-radius: var(--r-radius-lg); }
 
 	.r-page-head {
 		display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;

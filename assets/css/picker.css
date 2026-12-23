@@ -25,6 +25,9 @@
 	.r-option[aria-selected=true] { font-weight: var(--r-weight-medium); }
 	.r-option[aria-selected=true]::after { content: "✓"; margin-inline-start: auto; color: var(--r-brand-text); }
 	.r-option-empty { padding: var(--r-space-2) var(--r-space-3); color: var(--r-fg-muted); }
+	@media (forced-colors: active) {
+		.r-option[data-active], .r-option[data-active]::after { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+	}
 
 	.r-tags {
 		display: flex; flex-wrap: wrap; align-items: center; gap: var(--r-space-1);

@@ -19,6 +19,12 @@ Top bar menus use it too: `Trigger` puts your own content in the button (an avat
 
 - Don't open dropdowns with Datastar signals and `data-show`: popover gives light dismiss, Esc and top-layer stacking for free.
 
+## Accessibility
+
+- Opening the menu moves focus to the first item. ArrowDown and ArrowUp move between items and wrap around; Home and End go to the first and the last. Tab still moves through the items one by one.
+- Esc or a click outside closes the menu and returns focus to the trigger.
+- In Windows high-contrast mode the focused and hovered item uses the system highlight colors.
+
 ## Example
 
 ```templ
