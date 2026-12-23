@@ -178,7 +178,8 @@ type MenuProps struct {
 	// Icon defaults to more-horizontal for an icon-only trigger.
 	Icon IconName
 	// Trigger replaces Text and Icon with your own content, such as an avatar
-	// and a name. The chevron stays.
+	// and a name. The chevron stays. Label replaces that content for assistive
+	// technology, so include its visible text in Label.
 	Trigger templ.Component
 	Variant Variant
 	Size    Size

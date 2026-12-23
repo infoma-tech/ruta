@@ -369,7 +369,7 @@ templ overlays(vm pageVM) {
 						{ vm.tr("Download PDF", "Завантажити PDF") }
 					}
 				}
-				@ruta.Menu(ruta.MenuProps{ID: "demo-menu-3", Label: vm.tr("Language", "Мова"), Trigger: templ.Raw("<strong>EN</strong>"), Head: templ.Raw("<strong>Maria Petrenko</strong>"), Variant: ruta.Secondary}) {
+				@ruta.Menu(ruta.MenuProps{ID: "demo-menu-3", Label: vm.tr("Language: EN", "Мова: EN"), Trigger: templ.Raw("<strong>EN</strong>"), Head: templ.Raw("<strong>Maria Petrenko</strong>"), Variant: ruta.Secondary}) {
 					@ruta.MenuItem(ruta.MenuItemProps{Current: true}) {
 						English
 					}
