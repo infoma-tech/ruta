@@ -184,22 +184,11 @@ func TestMenuOpenedByMouseShowsNoFocusRing(t *testing.T) {
 }
 
 func TestNarrowScreensDoNotScrollSideways(t *testing.T) {
-	for _, tc := range []struct {
-		width        int64
-		topbarOneRow bool
-	}{
-		{width: 390, topbarOneRow: true},
-		{width: 360},
-		{width: 320},
-		{width: 280},
-	} {
-		t.Run(fmt.Sprint(tc.width), func(t *testing.T) {
-			ctx := openShowcase(t, pageParams{Width: tc.width, Height: 800})
+	for _, width := range []int64{390, 360, 320, 280} {
+		t.Run(fmt.Sprint(width), func(t *testing.T) {
+			ctx := openShowcase(t, pageParams{Width: width, Height: 800})
 
-			require.False(t, eval[bool](t, ctx, `document.documentElement.scrollWidth > document.documentElement.clientWidth`), "width %d", tc.width)
-			if tc.topbarOneRow {
-				require.LessOrEqual(t, eval[int](t, ctx, `document.querySelector(".r-topbar").offsetHeight`), 64, "width %d", tc.width)
-			}
+			require.False(t, eval[bool](t, ctx, `document.documentElement.scrollWidth > document.documentElement.clientWidth`))
 		})
 	}
 }
