@@ -300,8 +300,12 @@ templ forms(vm pageVM) {
 					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "phone", Label: vm.tr("Phone", "Телефон"), Hint: vm.tr("Used to sign in.", "Для входу в кабінет.")}, Type: ruta.InputTel, Autocomplete: ruta.AutocompleteTel, Inputmode: ruta.InputmodeTel})
 					@ruta.Select(ruta.SelectProps{FieldProps: ruta.FieldProps{Name: "unit", Label: vm.tr("Unit", "Одиниця"), Required: true}, Placeholder: vm.tr("Choose…", "Оберіть…"), Options: []ruta.Option{{Value: "m3", Label: "м³"}, {Value: "kwh", Label: vm.tr("kWh", "кВт·год")}, {Value: "person", Label: vm.tr("per person", "з особи")}}})
 					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "price", Label: vm.tr("Price", "Ціна"), Error: vm.tr("Enter a price above zero.", "Вкажіть ціну, більшу за нуль.")}, Type: ruta.InputNumber, Step: "0.01", Inputmode: ruta.InputmodeDecimal, Value: "0"})
-					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "from", Label: vm.tr("Valid from", "Діє з")}, Type: ruta.InputDate})
 					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "password", Label: vm.tr("Password", "Пароль")}, Type: ruta.InputPassword, Autocomplete: ruta.AutocompleteNewPassword, Reveal: true})
+					@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "code", Label: vm.tr("Service code", "Код послуги")}, Autocomplete: ruta.AutocompleteOff})
+					@ruta.FieldRow() {
+						@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "from", Label: vm.tr("Valid from", "Діє з")}, Type: ruta.InputDate})
+						@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "to", Label: vm.tr("Valid to", "Діє до")}, Type: ruta.InputDate})
+					}
 					@ruta.TextArea(ruta.TextAreaProps{FieldProps: ruta.FieldProps{Name: "note", Label: vm.tr("Note", "Примітка"), Hint: vm.tr("Shown to residents on the invoice.", "Мешканці побачать її в рахунку.")}})
 					@ruta.Checkbox(ruta.CheckProps{Name: "notify", Label: vm.tr("Notify residents", "Сповістити мешканців"), Description: vm.tr("Sends a message to everyone this tariff applies to.", "Надішле повідомлення всім, кого стосується тариф."), Checked: true})
 					@ruta.Switch(ruta.CheckProps{Name: "active", Label: vm.tr("Active", "Активний"), Description: vm.tr("Used for new invoices.", "Використовується в нових рахунках.")})

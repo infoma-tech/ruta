@@ -607,6 +607,15 @@ templ FormGrid() {
 	</div>
 }
 
+// FieldRow keeps two or three short, related fields on one line: from and to,
+// amount and unit. It also fits in a dialog; the fields stack when each would be
+// narrower than --r-field-row-min (11rem).
+templ FieldRow() {
+	<div class="r-field-row">
+		{ children... }
+	</div>
+}
+
 // CopyFieldProps configures CopyField.
 type CopyFieldProps struct {
 	// FieldProps: Label and ID (or Name) are required.
