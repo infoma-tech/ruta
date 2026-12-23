@@ -17,11 +17,16 @@ import (
 type pageParams struct {
 	Width, Height int64
 	ForcedColors  bool
+	OwnProfile    bool
 }
 
 func openShowcase(t *testing.T, p pageParams) context.Context {
 	t.Helper()
-	ctx, cancel := chromedp.NewContext(browserCtx)
+	var opts []chromedp.ContextOption
+	if p.OwnProfile {
+		opts = append(opts, chromedp.WithNewBrowserContext())
+	}
+	ctx, cancel := chromedp.NewContext(browserCtx, opts...)
 	t.Cleanup(cancel)
 	ctx, cancelTimeout := context.WithTimeout(ctx, 30*time.Second)
 	t.Cleanup(cancelTimeout)
