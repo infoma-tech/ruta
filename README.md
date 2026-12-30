@@ -50,6 +50,11 @@ ruta gives each interface pattern one component, with accessibility enforced in 
 
 Every screenshot comes from the showcase (`make screenshots`) and follows your GitHub theme. Try the components yourself in the [live demo](https://ruta.infoma.tech): switch theme, brand and language in the top bar.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/split-view-dark.png">
+  <img src="docs/images/split-view-light.png" alt="Split view: a list of requests with an unread row, and the open request with its files">
+</picture>
+
 | Forms | Pickers |
 | --- | --- |
 | <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/forms-dark.png">   <img src="docs/images/forms-light.png" alt="Form fields with hint, error, password reveal, checkbox and switch"> </picture> | <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/pickers-dark.png">   <img src="docs/images/pickers-light.png" alt="Combobox open with filtered options, and a date range"> </picture> |

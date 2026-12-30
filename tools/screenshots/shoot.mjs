@@ -9,12 +9,13 @@ const out = new URL('../../docs/images/', import.meta.url).pathname;
 
 /**
  * @typedef {import('playwright').Page} Page
- * @typedef {{ name: string, section?: string, before?: (page: Page) => Promise<void>, full?: boolean }} Shot
+ * @typedef {{ name: string, path?: string, section?: string, before?: (page: Page) => Promise<void>, full?: boolean }} Shot
  */
 
 /** @type {Shot[]} */
 const shots = [
   { name: 'overview', full: true },
+  { name: 'split-view', path: '/requests?open=1' },
   { name: 'forms', section: '#forms' },
   { name: 'pickers', section: '#pickers', before: async (page) => {
     const input = page.locator('#pickers .r-combobox-input').first();
@@ -47,7 +48,7 @@ for (const scheme of /** @type {const} */ (['light', 'dark'])) {
   });
   for (const shot of shots) {
     const page = await context.newPage();
-    await page.goto(base);
+    await page.goto(new URL(shot.path ?? '/', base).href);
     await page.evaluate(() => document.fonts.ready);
     if (shot.section) await page.locator(shot.section).scrollIntoViewIfNeeded();
     if (shot.before) await shot.before(page);
