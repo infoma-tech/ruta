@@ -169,6 +169,7 @@ const (
 	CSSNav       CSSModule = "nav"
 	CSSTable     CSSModule = "table"
 	CSSPanels    CSSModule = "panels"
+	CSSList      CSSModule = "list"
 	CSSShell     CSSModule = "shell"
 	CSSLayout    CSSModule = "layout"
 	CSSUtilities CSSModule = "utilities"

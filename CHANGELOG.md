@@ -2,6 +2,26 @@
 
 Until v1.0.0, a minor version can contain breaking changes. They are listed first.
 
+## v0.7.0 (2026-12-30)
+
+Components for working through a list of records: a split view, list rows with selection, files and keyboard shortcuts. No breaking changes.
+
+### New components
+
+- `SplitView` shows a list and the open record side by side, each with its own scrolling, and one of them where both do not fit. `PaneHead` is the bar at the top of a pane, with actions for ticked rows.
+- `List` and `ListRow`: rows that open a record, with title, two lines of text, time, marks, unread and current states and an optional checkbox.
+- `FileList` shows stored files with icon, size, link and an optional remove button.
+- `Kbd` and `ShortcutList` show keys to press.
+- `CenteredPage` is a page without the application frame, for signing in.
+
+### Additions
+
+- `AppShell` has a `Search` slot: a search form that takes the free width of the top bar.
+- `Button` has `Compact`: only the icon on phones.
+- Icons `IconStar` and `IconStarFilled`.
+- `Locale` has `Unread`, `SelectedItems` and `Files`. Fill them in your own locales.
+- A new stylesheet module, `list` (`CSSList`). Pages that load single modules need it for `SplitView`, `List` and `FileList`.
+
 ## v0.6.2 (2026-12-23)
 
 Accessibility fixes found by new automated checks: contrast, visible focus, a button without a name. No API changes.

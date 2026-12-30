@@ -378,3 +378,43 @@ templ Money(p MoneyProps) {
 		}
 	</span>
 }
+
+// Kbd shows a key or a combination to press ("Ctrl+K"). The key is children.
+templ Kbd() {
+	<kbd class="r-kbd">
+		{ children... }
+	</kbd>
+}
+
+// Shortcut is one line of a ShortcutList.
+type Shortcut struct {
+	// Keys are the keys or combinations that do it: {"Ctrl+Enter"}, or
+	// {"j", "k"} for a pair described in the same order.
+	Keys  []string
+	Label string
+}
+
+// ShortcutListProps configures ShortcutList.
+type ShortcutListProps struct {
+	Items []Shortcut
+	Attrs templ.Attributes
+}
+
+// ShortcutList explains the keyboard shortcuts of an application, usually in
+// a Dialog.
+templ ShortcutList(p ShortcutListProps) {
+	<dl class={ cls("r-shortcuts", attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
+		for _, s := range p.Items {
+			<div>
+				<dt>
+					for _, k := range s.Keys {
+						@Kbd() {
+							{ k }
+						}
+					}
+				</dt>
+				<dd>{ s.Label }</dd>
+			</div>
+		}
+	</dl>
+}

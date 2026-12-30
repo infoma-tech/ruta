@@ -1,0 +1,210 @@
+package main
+
+import (
+	"strconv"
+
+	"github.com/infoma-tech/ruta"
+)
+
+type request struct {
+	ID, From, Subject, Text, Time, DateTime string
+	Messages                                int
+	Unread, Files                           bool
+}
+
+func requests(vm pageVM) []request {
+	return []request{
+		{
+			ID: "1", From: vm.tr("Maria Petrenko", "Марія Петренко"), Subject: vm.tr("No water in Building A", "Немає води в будинку А"),
+			Text: vm.tr("Since this morning there has been no cold water on floors 3 to 5.", "Від ранку немає холодної води на поверхах з 3 по 5."),
+			Time: "09:40", DateTime: "2026-12-30T09:40:00Z", Messages: 3, Unread: true, Files: true,
+		},
+		{
+			ID: "2", From: vm.tr("Vasyl Sydorenko", "Василь Сидоренко"), Subject: vm.tr("Key for the bike room", "Ключ від велокімнати"),
+			Text: vm.tr("Where can I pick up a second key?", "Де можна взяти другий ключ?"),
+			Time: "08:15", DateTime: "2026-12-30T08:15:00Z",
+		},
+		{
+			ID: "3", From: vm.tr("Olena Kovalenko", "Олена Коваленко"), Subject: vm.tr("Meter reading for December", "Показання лічильника за грудень"),
+			Text: vm.tr("I sent the wrong number, please correct it to 1204.", "Подала помилкове число, виправте, будь ласка, на 1204."),
+			Time: vm.tr("Dec 29", "29 груд."), DateTime: "2026-12-29T17:20:00Z",
+		},
+	}
+}
+
+func (vm pageVM) requestsLink(open string) string {
+	return "/requests" + vm.link("open", open)[1:]
+}
+
+func (vm pageVM) opened() (request, bool) {
+	for _, r := range requests(vm) {
+		if r.ID == vm.Open {
+			return r, true
+		}
+	}
+	return request{}, false
+}
+
+templ lists(vm pageVM) {
+	{{ vm.Open = "1" }}
+	@ruta.Section(ruta.SectionProps{Title: vm.tr("Lists", "Списки"), Actions: listLinks(vm), Attrs: templ.Attributes{"id": "lists"}}) {
+		@ruta.Stack(ruta.StackProps{}) {
+			@requestsView(vm, 3)
+			@ruta.Card(ruta.CardProps{Title: vm.tr("Keyboard shortcuts", "Клавіатурні скорочення")}) {
+				@ruta.ShortcutList(ruta.ShortcutListProps{Items: []ruta.Shortcut{
+					{Keys: []string{"j", "k"}, Label: vm.tr("Next, previous request", "Наступне, попереднє звернення")},
+					{Keys: []string{"/"}, Label: vm.tr("Search", "Пошук")},
+					{Keys: []string{"Ctrl+Enter"}, Label: vm.tr("Send", "Надіслати")},
+				}})
+			}
+		}
+	}
+}
+
+templ listLinks(vm pageVM) {
+	@ruta.Button(ruta.ButtonProps{Size: ruta.Small, Href: vm.requestsLink("")}) {
+		{ vm.tr("Split view as a page", "Список і деталі на всю сторінку") }
+	}
+	@ruta.Button(ruta.ButtonProps{Size: ruta.Small, Href: "/sign-in" + vm.link("", "")[1:]}) {
+		{ vm.tr("Centered page", "Сторінка по центру") }
+	}
+}
+
+templ requestsView(vm pageVM, level int) {
+	{{ r, open := vm.opened() }}
+	{{ p := ruta.SplitViewProps{ListLabel: vm.tr("Requests", "Звернення"), Empty: nothingOpen(vm), ListAttrs: templ.Attributes{"id": "requests"}} }}
+	if open {
+		{{ p.Detail, p.DetailLabel, p.DetailAttrs = requestDetail(vm, r, level), vm.tr("Request", "Звернення")+": "+r.Subject, templ.Attributes{"id": "request-" + r.ID} }}
+	}
+	@ruta.SplitView(p) {
+		<form method="post" action={ templ.SafeURL("/action" + vm.link("", "")[1:]) }>
+			@ruta.PaneHead(ruta.PaneHeadProps{Title: vm.tr("Requests", "Звернення"), HeadingLevel: listLevel(level, open), Selection: selectionActions(vm), SelectionLabel: vm.tr("Selected requests", "Вибрані звернення")})
+			@ruta.List(ruta.ListProps{}) {
+				for _, it := range requests(vm) {
+					@ruta.ListRow(requestRow(vm, it))
+				}
+			}
+		</form>
+	}
+}
+
+// listLevel leaves the h1 to the open request, because on phones the list is
+// then hidden.
+func listLevel(level int, open bool) int {
+	if level == 1 && open {
+		return 2
+	}
+	return level
+}
+
+func requestRow(vm pageVM, r request) ruta.ListRowProps {
+	p := ruta.ListRowProps{
+		Href: vm.requestsLink(r.ID), Title: r.From, Subtitle: r.Subject, Text: r.Text, Time: r.Time, DateTime: r.DateTime,
+		Unread: r.Unread, Current: r.ID == vm.Open,
+		Select: ruta.CheckProps{Name: "request", ID: "pick-" + r.ID, Value: r.ID, Label: vm.tr("Select ", "Вибрати ") + r.Subject},
+	}
+	if r.Messages > 1 {
+		p.Count = strconv.Itoa(r.Messages)
+	}
+	if r.Files {
+		p.Marks = attached(vm)
+	}
+	return p
+}
+
+templ attached(vm pageVM) {
+	@ruta.Icon(ruta.IconPaperclip)
+	<span class="r-sr-only">{ vm.tr("Has files", "Є файли") }</span>
+}
+
+templ selectionActions(vm pageVM) {
+	@ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconPackage, Type: ruta.ButtonSubmit, Label: vm.tr("Archive selected", "Вибрані в архів")})
+	@ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconEye, Type: ruta.ButtonSubmit, Label: vm.tr("Mark selected as read", "Позначити вибрані прочитаними")})
+}
+
+templ nothingOpen(vm pageVM) {
+	@ruta.EmptyState(ruta.EmptyStateProps{Title: vm.tr("No request is open", "Звернення не відкрито")})
+}
+
+templ requestDetail(vm pageVM, r request, level int) {
+	@ruta.PaneHead(ruta.PaneHeadProps{}) {
+		@ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconArrowLeft, Label: vm.tr("Back to the list", "Назад до списку"), Href: vm.requestsLink("")})
+		@ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconPackage, Label: vm.tr("Archive request", "Звернення в архів")})
+		@ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Star request", "Позначити звернення зіркою"), Pressed: r.Unread, Icon: ruta.IconStarFilled, IconOff: ruta.IconStar})
+	}
+	@ruta.Stack(ruta.StackProps{}) {
+		if level == 1 {
+			<h1 class="r-page-title">{ r.Subject }</h1>
+		} else {
+			<h3>{ r.Subject }</h3>
+		}
+		<p>{ r.Text }</p>
+		if r.Files {
+			@ruta.FileList(ruta.FileListProps{Items: []ruta.FileItem{
+				{Name: vm.tr("riser.jpg", "стояк.jpg"), Size: "1.2 MB", Href: "#lists"},
+				{Name: vm.tr("request.pdf", "заява.pdf"), Size: "84 KB", Href: "#lists", Icon: ruta.IconFileText, Remove: templ.Attributes{}},
+			}})
+		}
+	}
+}
+
+templ requestsPage(vm pageVM) {
+	<!DOCTYPE html>
+	<html lang={ vm.Lang } data-brand={ vm.Brand }>
+		<head>
+			@ruta.Head(ruta.HeadProps{Title: vm.tr("Requests", "Звернення") + " · ruta"})
+		</head>
+		<body>
+			@ruta.AppShell(ruta.AppShellProps{
+				Brand: brand(),
+				Nav: []ruta.NavSection{{Items: []ruta.NavItem{
+					{Label: vm.tr("Requests", "Звернення"), Href: vm.requestsLink(""), Icon: ruta.IconInbox, Badge: "1", Active: true},
+					{Label: vm.tr("Showcase", "Вітрина"), Href: vm.link("", ""), Icon: ruta.IconSparkles},
+				}}},
+				Search: requestSearch(vm),
+				Topbar: requestTopbar(vm),
+			}) {
+				@requestsView(vm, 1)
+			}
+		</body>
+	</html>
+}
+
+templ requestSearch(vm pageVM) {
+	<form action="/requests" role="search">
+		if vm.Lang == "uk" {
+			<input type="hidden" name="lang" value="uk"/>
+		}
+		@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: vm.tr("Search requests", "Пошук звернень"), LabelHidden: true}, Type: ruta.InputSearch, Value: vm.Search, Placeholder: vm.tr("Search requests", "Пошук звернень")})
+	</form>
+}
+
+templ requestTopbar(vm pageVM) {
+	@ruta.ThemeToggle()
+	@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Icon: ruta.IconPencil, Compact: true}) {
+		{ vm.tr("New request", "Нове звернення") }
+	}
+}
+
+templ signInPage(vm pageVM) {
+	<!DOCTYPE html>
+	<html lang={ vm.Lang } data-brand={ vm.Brand }>
+		<head>
+			@ruta.Head(ruta.HeadProps{Title: vm.tr("Sign in", "Вхід") + " · ruta"})
+		</head>
+		<body>
+			@ruta.CenteredPage(ruta.CenteredPageProps{Brand: brand()}) {
+				@ruta.Card(ruta.CardProps{Title: vm.tr("Sign in", "Вхід"), HeadingLevel: 1}) {
+					<form action={ templ.SafeURL(vm.link("", "")) }>
+						@ruta.FormGrid() {
+							@ruta.Input(ruta.InputProps{FieldProps: ruta.FieldProps{Name: "email", Label: vm.tr("Email", "Пошта"), Required: true}, Type: ruta.InputEmail, Autocomplete: ruta.AutocompleteUsername})
+							@ruta.Button(ruta.ButtonProps{Variant: ruta.Primary, Type: ruta.ButtonSubmit, Block: true}) {
+								{ vm.tr("Continue", "Продовжити") }
+							}
+						}
+					</form>
+				}
+			}
+		</body>
+	</html>
+}

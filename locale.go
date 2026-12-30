@@ -17,24 +17,24 @@ type Locale struct {
 	// Lang is the BCP 47 tag of the locale, for <html lang>.
 	Lang string
 
-	Close               string
-	Cancel              string
-	Back                string
-	Prev                string
-	Next                string
-	SkipToContent       string
-	MainMenu            string
-	OpenMenu            string
-	CloseMenu           string
-	Breadcrumbs         string
-	ShowPassword        string
-	HidePassword        string
+	Close         string
+	Cancel        string
+	Back          string
+	Prev          string
+	Next          string
+	SkipToContent string
+	MainMenu      string
+	OpenMenu      string
+	CloseMenu     string
+	Breadcrumbs   string
+	ShowPassword  string
+	HidePassword  string
 	// Copy, Copied and CopyFailed label the CopyField button and its result.
 	Copy, Copied, CopyFailed string
-	PickEmoji           string
+	PickEmoji                string
 	// PhoneIncomplete asks for the rest of a phone number:
 	// "Enter all 9 digits after +380".
-	PhoneIncomplete func(digits int, prefix string) string
+	PhoneIncomplete     func(digits int, prefix string) string
 	Steps               string
 	Tabs                string
 	Pages               string
@@ -53,7 +53,12 @@ type Locale struct {
 	To                  string
 	GotIt               string
 	NoNotifications     string
-	CommandPlaceholder  string
+	// Unread marks a ListRow for screen readers.
+	Unread string
+	// SelectedItems names the actions for ticked rows in a PaneHead.
+	SelectedItems      string
+	Files              string
+	CommandPlaceholder string
 
 	// UnreadCount names the notifications trigger with its count, e.g.
 	// "Notifications, 3 unread".
@@ -69,23 +74,23 @@ type Locale struct {
 
 // English is the default locale.
 var English = Locale{
-	Lang:                "en",
-	Close:               "Close",
-	Cancel:              "Cancel",
-	Back:                "Back",
-	Prev:                "Previous",
-	Next:                "Next",
-	SkipToContent:       "Skip to content",
-	MainMenu:            "Main menu",
-	OpenMenu:            "Open menu",
-	CloseMenu:           "Close menu",
-	Breadcrumbs:         "Breadcrumbs",
-	ShowPassword:        "Show password",
-	HidePassword:        "Hide password",
-	Copy:                "Copy",
-	Copied:              "Copied",
-	CopyFailed:          "Copy failed — select and copy by hand",
-	PickEmoji:           "Choose an emoji",
+	Lang:          "en",
+	Close:         "Close",
+	Cancel:        "Cancel",
+	Back:          "Back",
+	Prev:          "Previous",
+	Next:          "Next",
+	SkipToContent: "Skip to content",
+	MainMenu:      "Main menu",
+	OpenMenu:      "Open menu",
+	CloseMenu:     "Close menu",
+	Breadcrumbs:   "Breadcrumbs",
+	ShowPassword:  "Show password",
+	HidePassword:  "Hide password",
+	Copy:          "Copy",
+	Copied:        "Copied",
+	CopyFailed:    "Copy failed — select and copy by hand",
+	PickEmoji:     "Choose an emoji",
 	PhoneIncomplete: func(digits int, prefix string) string {
 		return "Enter all " + strconv.Itoa(digits) + " digits after " + prefix
 	},
@@ -107,6 +112,9 @@ var English = Locale{
 	To:                  "To",
 	GotIt:               "Got it, hide",
 	NoNotifications:     "No notifications",
+	Unread:              "Unread",
+	SelectedItems:       "Selected items",
+	Files:               "Files",
 	CommandPlaceholder:  "Search pages and actions…",
 	UnreadCount: func(n int) string {
 		if n == 0 {
@@ -123,23 +131,23 @@ var English = Locale{
 
 // Ukrainian locale.
 var Ukrainian = Locale{
-	Lang:                "uk",
-	Close:               "Закрити",
-	Cancel:              "Скасувати",
-	Back:                "Назад",
-	Prev:                "Назад",
-	Next:                "Далі",
-	SkipToContent:       "Перейти до вмісту",
-	MainMenu:            "Головне меню",
-	OpenMenu:            "Відкрити меню",
-	CloseMenu:           "Закрити меню",
-	Breadcrumbs:         "Навігаційний ланцюжок",
-	ShowPassword:        "Показати пароль",
-	HidePassword:        "Сховати пароль",
-	Copy:                "Скопіювати",
-	Copied:              "Скопійовано",
-	CopyFailed:          "Не вдалося — виділіть і скопіюйте вручну",
-	PickEmoji:           "Обрати емоджі",
+	Lang:          "uk",
+	Close:         "Закрити",
+	Cancel:        "Скасувати",
+	Back:          "Назад",
+	Prev:          "Назад",
+	Next:          "Далі",
+	SkipToContent: "Перейти до вмісту",
+	MainMenu:      "Головне меню",
+	OpenMenu:      "Відкрити меню",
+	CloseMenu:     "Закрити меню",
+	Breadcrumbs:   "Навігаційний ланцюжок",
+	ShowPassword:  "Показати пароль",
+	HidePassword:  "Сховати пароль",
+	Copy:          "Скопіювати",
+	Copied:        "Скопійовано",
+	CopyFailed:    "Не вдалося — виділіть і скопіюйте вручну",
+	PickEmoji:     "Обрати емоджі",
 	PhoneIncomplete: func(digits int, prefix string) string {
 		return "Введіть усі " + strconv.Itoa(digits) + " " + ukPlural(digits, "цифру", "цифри", "цифр") + " після " + prefix
 	},
@@ -161,6 +169,9 @@ var Ukrainian = Locale{
 	To:                  "По",
 	GotIt:               "Зрозуміло, сховати",
 	NoNotifications:     "Сповіщень немає",
+	Unread:              "Непрочитане",
+	SelectedItems:       "Вибране",
+	Files:               "Файли",
 	CommandPlaceholder:  "Пошук сторінки або дії…",
 	UnreadCount: func(n int) string {
 		if n == 0 {

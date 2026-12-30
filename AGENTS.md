@@ -4,7 +4,7 @@ ruta is a public design-system library. Never commit internal links, hostnames, 
 
 ## Layout
 
-- `*.templ` — components, one file per group (`button`, `content`, `form`, `picker`, `overlay`, `nav`, `filter`, `app`, `document`, `icons`). `*_templ.go` is generated: run `make generate`, never edit it.
+- `*.templ` — components, one file per group (`button`, `content`, `form`, `picker`, `overlay`, `nav`, `filter`, `app`, `list`, `document`, `icons`). `*_templ.go` is generated: run `make generate`, never edit it.
 - `ruta.go`, `locale.go`, `assets.go` — shared types, locales, asset serving.
 - `ds/` — Datastar attribute helpers.
 - `assets/css/` — one stylesheet module per component group; the list and bundle order is `CSSModules` in `assets.go`.
@@ -57,4 +57,4 @@ make visual-test
 
 `make check` regenerates templ, vets, runs the Go tests, type-checks the JS and lints the showcase. `make browser-test` runs `tools/browsertest` (its own Go module, chromedp) against the showcase in headless Chrome: forced colors, dialogs, menu keys, narrow screens, every module of the runtime script, and axe-core accessibility checks in both themes. Behavior that lives in CSS or `assets/js` gets a test there; markup gets one in `ruta_test.go`.
 
-`make visual-test` compares screenshots of the showcase (every section, the open dialog, menu and command palette, the first desktop and phone screen; light and dark) with the goldens in `tools/browsertest/testdata/visual`. It needs Docker, because Chrome and fonts are pinned in `tools/browsertest/Dockerfile`; `make browser-test` skips it. A failure writes the actual and diff images to `tools/browsertest/visual-output`. When a change in appearance is intended, run `make visual-update`, look at every changed image, and commit the goldens with the change.
+`make visual-test` compares screenshots of the showcase (every section, the open dialog, menu and command palette, the first desktop and phone screen, the full-page split view and sign-in; light and dark) with the goldens in `tools/browsertest/testdata/visual`. It needs Docker, because Chrome and fonts are pinned in `tools/browsertest/Dockerfile`; `make browser-test` skips it. A failure writes the actual and diff images to `tools/browsertest/visual-output`. When a change in appearance is intended, run `make visual-update`, look at every changed image, and commit the goldens with the change.

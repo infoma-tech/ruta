@@ -14,6 +14,7 @@ type pageVM struct {
 	Query  string
 	Tab    string
 	Search string
+	Open   string
 }
 
 func (vm pageVM) tr(en, uk string) string {
@@ -50,6 +51,7 @@ func (vm pageVM) nav() []ruta.NavSection {
 			{Label: vm.tr("Structure", "Структура"), Icon: ruta.IconMap, Children: []ruta.NavItem{
 				{Label: vm.tr("Navigation", "Навігація"), Href: "#navigation"},
 				{Label: vm.tr("Tables", "Таблиці"), Href: "#tables"},
+				{Label: vm.tr("Lists", "Списки"), Href: "#lists"},
 			}},
 		}},
 	}
@@ -93,6 +95,7 @@ templ page(vm pageVM) {
 					@overlays(vm)
 					@navigation(vm)
 					@tables(vm)
+					@lists(vm)
 				</div>
 			}
 		</body>
@@ -197,6 +200,8 @@ templ actions(vm pageVM) {
 						Hint: vm.tr("You get notified about comments and status changes. Click to stop following", "Ви отримуєте сповіщення про коментарі й зміну стану. Натисніть, щоб не стежити")})
 					@ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Follow ticket", "Стежити за зверненням"), Icon: ruta.IconEye, IconOff: ruta.IconEyeOff,
 						Hint: vm.tr("Follow: get notified about comments and status changes", "Стежити: отримувати сповіщення про коментарі й зміну стану")})
+					@ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Star", "Позначити зіркою"), Pressed: true, Icon: ruta.IconStarFilled, IconOff: ruta.IconStar})
+					@ruta.ToggleButton(ruta.ToggleButtonProps{Label: vm.tr("Star", "Позначити зіркою"), Icon: ruta.IconStarFilled, IconOff: ruta.IconStar})
 					@ruta.Button(ruta.ButtonProps{Tone: ruta.Success}) {
 						{ vm.tr("For", "За") }
 					}

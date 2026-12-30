@@ -6,6 +6,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"log/slog"
 	"net/http"
@@ -37,6 +38,21 @@ func truncate(s string, n int) string {
 	return s
 }
 
+func frame(r *http.Request) (pageVM, context.Context) {
+	q := r.URL.Query()
+	loc := ruta.English
+	if q.Get("lang") == "uk" {
+		loc = ruta.Ukrainian
+	}
+	vm := pageVM{
+		Lang:   loc.Lang,
+		Brand:  oneOf(q.Get("brand"), "smereka"),
+		Tab:    oneOf(q.Get("tab"), "list", "archive"),
+		Search: truncate(q.Get("q"), maxSearch),
+	}
+	return vm, ruta.WithLocale(r.Context(), loc)
+}
+
 func main() {
 	addr := flag.String("addr", "localhost:7331", "listen address")
 	flag.Parse()
@@ -50,21 +66,20 @@ func main() {
 		http.Redirect(w, r, vm.link("", "")+"done=1#overlays", http.StatusSeeOther)
 	})
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		q := r.URL.Query()
-		loc := ruta.English
-		if q.Get("lang") == "uk" {
-			loc = ruta.Ukrainian
-		}
-		ctx := ruta.WithLocale(r.Context(), loc)
-		vm := pageVM{
-			Lang:   loc.Lang,
-			Brand:  oneOf(q.Get("brand"), "smereka"),
-			Done:   q.Get("done") == "1",
-			Tab:    oneOf(q.Get("tab"), "list", "archive"),
-			Search: truncate(q.Get("q"), maxSearch),
-		}
+		vm, ctx := frame(r)
+		vm.Done = r.URL.Query().Get("done") == "1"
 		vm.Query = vm.link("", "")[2:]
 		templ.Handler(page(vm)).ServeHTTP(w, r.WithContext(ctx))
+	})
+
+	mux.HandleFunc("GET /requests", func(w http.ResponseWriter, r *http.Request) {
+		vm, ctx := frame(r)
+		vm.Open = oneOf(r.URL.Query().Get("open"), "1", "2", "3")
+		templ.Handler(requestsPage(vm)).ServeHTTP(w, r.WithContext(ctx))
+	})
+	mux.HandleFunc("GET /sign-in", func(w http.ResponseWriter, r *http.Request) {
+		vm, ctx := frame(r)
+		templ.Handler(signInPage(vm)).ServeHTTP(w, r.WithContext(ctx))
 	})
 
 	srv := &http.Server{
