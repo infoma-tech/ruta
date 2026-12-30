@@ -78,6 +78,19 @@ func TestVisual(t *testing.T) {
 				ctx := openVisual(t, theme, desktopWidth, desktopHeight)
 				matchGolden(t, "desktop-"+string(theme), capture(t, ctx, nil))
 			})
+			for _, p := range []struct {
+				name, path    string
+				width, height int64
+			}{
+				{"requests", "requests?open=1", desktopWidth, desktopHeight},
+				{"requests-phone", "requests", phoneWidth, phoneHeight},
+				{"sign-in", "sign-in", phoneWidth, phoneHeight},
+			} {
+				t.Run(p.name, func(t *testing.T) {
+					ctx := openVisualPage(t, theme, p.path, p.width, p.height)
+					matchGolden(t, p.name+"-"+string(theme), capture(t, ctx, nil))
+				})
+			}
 			t.Run("phone", func(t *testing.T) {
 				ctx := openVisual(t, theme, phoneWidth, phoneHeight)
 				matchGolden(t, "phone-"+string(theme), capture(t, ctx, nil))
@@ -146,6 +159,11 @@ func shootOverlays(t *testing.T, theme colorTheme) {
 
 func openVisual(t *testing.T, theme colorTheme, width, height int64) context.Context {
 	t.Helper()
+	return openVisualPage(t, theme, "", width, height)
+}
+
+func openVisualPage(t *testing.T, theme colorTheme, path string, width, height int64) context.Context {
+	t.Helper()
 	ctx, cancel := chromedp.NewContext(browserCtx)
 	t.Cleanup(cancel)
 	ctx, cancelTimeout := context.WithTimeout(ctx, 2*time.Minute)
@@ -162,7 +180,7 @@ func openVisual(t *testing.T, theme colorTheme, width, height int64) context.Con
 			})
 			return chromedp.Void{}, err
 		},
-		chromedp.Navigate(showcaseURL),
+		chromedp.Navigate(showcaseURL+path),
 	))
 	eval[bool](t, ctx, `(() => {
 		document.dispatchEvent(new CustomEvent("ruta:theme", { detail: { pref: `+jsString(string(theme))+` } }));

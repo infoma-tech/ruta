@@ -43,17 +43,21 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 		"ComboboxSearch": ruta.Combobox(ruta.ComboboxProps{
 			FieldProps: ruta.FieldProps{Name: "q", Label: "Account"}, SearchURL: "/accounts",
 		}),
-		"TagsInput":     ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
-		"CheckboxGroup": ruta.CheckboxGroup(ruta.CheckboxGroupProps{}),
-		"RadioGroup":    ruta.RadioGroup(ruta.RadioGroupProps{Name: "q", Options: []ruta.RadioOption{{Value: "a", Label: "A"}}}),
-		"PhoneInput":    ruta.PhoneInput(ruta.PhoneInputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Phone"}}),
-		"EmojiInput":    ruta.EmojiInput(ruta.EmojiInputProps{InputProps: ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Icon"}}}),
-		"CopyField":     ruta.CopyField(ruta.CopyFieldProps{FieldProps: ruta.FieldProps{Label: "Token"}, Value: "abc"}),
-		"FileInput":     ruta.FileInput(ruta.FileInputProps{FieldProps: ruta.FieldProps{Name: "f"}}),
-		"DateRange":     ruta.DateRange(ruta.DateRangeProps{Label: "Period", FromName: "from"}),
-		"Hint":          ruta.Hint(ruta.HintProps{Title: "How it works"}),
-		"SectionLayout": ruta.SectionLayout(ruta.SectionLayoutProps{}),
-		"AppShell":      ruta.AppShell(ruta.AppShellProps{TabBar: []ruta.NavItem{{Label: "Home", Href: "/", Icon: ruta.IconHome}}}),
+		"TagsInput":       ruta.TagsInput(ruta.TagsInputProps{FieldProps: ruta.FieldProps{Name: "q"}}),
+		"CheckboxGroup":   ruta.CheckboxGroup(ruta.CheckboxGroupProps{}),
+		"RadioGroup":      ruta.RadioGroup(ruta.RadioGroupProps{Name: "q", Options: []ruta.RadioOption{{Value: "a", Label: "A"}}}),
+		"PhoneInput":      ruta.PhoneInput(ruta.PhoneInputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Phone"}}),
+		"EmojiInput":      ruta.EmojiInput(ruta.EmojiInputProps{InputProps: ruta.InputProps{FieldProps: ruta.FieldProps{Name: "q", Label: "Icon"}}}),
+		"CopyField":       ruta.CopyField(ruta.CopyFieldProps{FieldProps: ruta.FieldProps{Label: "Token"}, Value: "abc"}),
+		"FileInput":       ruta.FileInput(ruta.FileInputProps{FieldProps: ruta.FieldProps{Name: "f"}}),
+		"DateRange":       ruta.DateRange(ruta.DateRangeProps{Label: "Period", FromName: "from"}),
+		"Hint":            ruta.Hint(ruta.HintProps{Title: "How it works"}),
+		"SectionLayout":   ruta.SectionLayout(ruta.SectionLayoutProps{}),
+		"CompactButton":   ruta.Button(ruta.ButtonProps{Compact: true}),
+		"SplitView":       ruta.SplitView(ruta.SplitViewProps{}),
+		"SplitViewDetail": ruta.SplitView(ruta.SplitViewProps{ListLabel: "Requests", Detail: templ.Raw("open")}),
+		"ListRow":         ruta.ListRow(ruta.ListRowProps{Href: "/requests/1"}),
+		"AppShell":        ruta.AppShell(ruta.AppShellProps{TabBar: []ruta.NavItem{{Label: "Home", Href: "/", Icon: ruta.IconHome}}}),
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
@@ -302,4 +306,44 @@ func TestAttrsClassJoinsComponentClass(t *testing.T) {
 		require.Contains(t, html, `data-x="1"`, name)
 		require.NotContains(t, html, `class="mine"`, name)
 	}
+}
+
+func TestSplitViewShowsEmptyOnlyWhileNothingIsOpen(t *testing.T) {
+	props := ruta.SplitViewProps{ListLabel: "Requests", Empty: templ.Raw("nothing open")}
+	closed := render(t, context.Background(), ruta.SplitView(props))
+	require.Contains(t, closed, "nothing open")
+	require.NotContains(t, closed, "r-split-open")
+
+	props.Detail, props.DetailLabel = templ.Raw("a request"), "Request"
+	open := render(t, context.Background(), ruta.SplitView(props))
+	require.Contains(t, open, "a request")
+	require.Contains(t, open, "r-split-open")
+	require.NotContains(t, open, "nothing open")
+}
+
+func TestListRowSaysItsStateInTheLink(t *testing.T) {
+	ctx := ruta.WithLocale(context.Background(), ruta.Ukrainian)
+	html := render(t, ctx, ruta.ListRow(ruta.ListRowProps{
+		Href: "/requests/1", Title: "Марія", Unread: true, Current: true,
+		Select: ruta.CheckProps{Name: "request", Value: "1", Label: "Вибрати звернення"},
+	}))
+	require.Regexp(t, `<a [^>]*aria-current="true"[^>]*>.*<span class="r-sr-only">Непрочитане\. </span>\s*Марія`, html)
+	require.Contains(t, html, `class="r-check-label r-sr-only"`)
+
+	plain := render(t, ctx, ruta.ListRow(ruta.ListRowProps{Href: "/requests/1", Title: "Марія"}))
+	require.NotContains(t, plain, "aria-current")
+	require.NotContains(t, plain, "checkbox")
+	require.NotContains(t, plain, "Непрочитане")
+}
+
+func TestFileListRemovesByName(t *testing.T) {
+	html := render(t, context.Background(), ruta.FileList(ruta.FileListProps{Items: []ruta.FileItem{
+		{Name: "a.pdf", Href: "/files/1", InputName: "keep", InputValue: "1", Remove: templ.Attributes{"data-remove": true}},
+		{Name: "b.pdf"},
+	}}))
+	require.Contains(t, html, `<input type="hidden" name="keep" value="1">`)
+	require.Contains(t, html, `aria-label="Remove a.pdf"`)
+	require.NotContains(t, html, `aria-label="Remove b.pdf"`)
+	require.Contains(t, html, `aria-label="Files"`)
+	require.Empty(t, render(t, context.Background(), ruta.FileList(ruta.FileListProps{})))
 }

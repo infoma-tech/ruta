@@ -66,7 +66,8 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 
 | Component | What it does |
 | --- | --- |
-| [AppShell, Head, SkipLink, ThemeSwitch, ThemeToggle](docs/components/app-shell.md) | Document head and the application frame: side navigation that keeps the current page in view, top bar, skip link, light/dark/system switch, full or as one icon button. |
+| [AppShell, CenteredPage, Head, SkipLink, ThemeSwitch, ThemeToggle](docs/components/app-shell.md) | Document head and the application frame: side navigation that keeps the current page in view, top bar with a search field, skip link, light/dark/system switch, full or as one icon button. `CenteredPage` for signing in. |
+| [SplitView, PaneHead](docs/components/split-view.md) | A list and the open record side by side, each with its own scrolling; one pane at a time where both do not fit. The pane head shows actions for ticked rows. |
 | [PageHead, Section](docs/components/page-head.md) | The page heading (h1) and section headings, with actions. |
 | [Card](docs/components/card.md) | Bordered surface for one group of content, with optional title and actions. |
 | [Stack, Cluster, Grid](docs/components/layout.md) | Vertical stack, wrapping row and responsive grid on the spacing scale. |
@@ -76,7 +77,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 
 | Component | What it does |
 | --- | --- |
-| [Button, IconButton, ToggleButton](docs/components/button.md) | Runs an action; with `Href`, navigates while looking like a button. Icon buttons require a label; toggle buttons expose `aria-pressed`; `Tone` tints a set of equal answers. |
+| [Button, IconButton, ToggleButton](docs/components/button.md) | Runs an action; with `Href`, navigates while looking like a button. Icon buttons require a label; toggle buttons expose `aria-pressed`; `Tone` tints a set of equal answers; `Compact` leaves only the icon on phones. |
 | [ConfirmButton, ConfirmHost](docs/components/confirm-button.md) | Submits its form only after the user confirms in a dialog that names the action; `Confirm` does the same for a whole form or for turning a switch off. |
 
 ### Forms
@@ -93,10 +94,13 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 | Component | What it does |
 | --- | --- |
 | [Table](docs/components/table.md) | Data table with a named scroll region and an optional card layout on phones. |
+| [List, ListRow](docs/components/list.md) | Rows that open a record: title, two lines of text, time and marks, with unread and current states and checkboxes for bulk actions. |
+| [FileList](docs/components/file-list.md) | Stored files with icon, size, link and an optional remove button. |
 | [DescriptionList](docs/components/description-list.md) | Label–value pairs for the details of an object. |
 | [Badge](docs/components/badge.md) | Short status of an object, colored by role. |
 | [MapPin](docs/components/map-pin.md) | A map marker in a category color with an emoji (out-of-order ring, alarm pulse), with markup a map library can reuse so lists match the map. |
 | [Money](docs/components/money.md) | An amount with tabular digits and a smaller currency symbol. |
+| [Kbd, ShortcutList](docs/components/kbd.md) | Keys to press, in text and as a list of keyboard shortcuts. |
 | [Icon](docs/components/icon.md) | Inline stroke icons by name, sized to the text. |
 
 ### Navigation

@@ -140,7 +140,9 @@ type AppShellProps struct {
 	// SidebarFoot is pinned to the bottom of the sidebar (profile, sign out)
 	// and always visible; only the navigation scrolls.
 	SidebarFoot templ.Component
-	// Topbar is the trailing part of the top bar (search, notifications, theme).
+	// Search is a search form in the top bar; it takes the free width.
+	Search templ.Component
+	// Topbar is the trailing part of the top bar (notifications, theme).
 	Topbar templ.Component
 	// NavLabel is the accessible name of the navigation; defaults to the
 	// locale's MainMenu.
@@ -188,6 +190,11 @@ templ AppShell(p AppShellProps) {
 				if len(p.Crumbs) > 0 {
 					@crumbs(p.Crumbs)
 				}
+				if hasSlot(p.Search) {
+					<div class="r-topbar-search">
+						@p.Search
+					</div>
+				}
 				<div class="r-topbar-end">
 					if hasSlot(p.Topbar) {
 						@p.Topbar
@@ -204,6 +211,29 @@ templ AppShell(p AppShellProps) {
 	</div>
 	@ToastRegion()
 	@ConfirmHost()
+}
+
+// CenteredPageProps configures CenteredPage.
+type CenteredPageProps struct {
+	// Brand is the logo above the content.
+	Brand templ.Component
+	Attrs templ.Attributes
+}
+
+// CenteredPage is a page without the application frame: signing in, setting a
+// password, an expired link. Children, usually one Card, are a narrow column in
+// the middle of the window; --r-centered-width sets its width.
+templ CenteredPage(p CenteredPageProps) {
+	<main id="main" class={ cls("r-centered", attrClass(p.Attrs)) } { withoutClass(p.Attrs)... }>
+		if hasSlot(p.Brand) {
+			<div class="r-centered-brand">
+				@p.Brand
+			</div>
+		}
+		<div class="r-centered-body">
+			{ children... }
+		</div>
+	</main>
 }
 
 templ navList(sections []NavSection, label string) {

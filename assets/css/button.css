@@ -47,6 +47,13 @@
 	.r-btn-icon { width: var(--r-control-h); padding: 0; }
 	.r-btn-icon.r-btn-sm { width: var(--r-control-h-sm); }
 	.r-btn-icon.r-btn-lg { width: var(--r-control-h-lg); }
+	@media (max-width: 40rem) {
+		.r-btn-compact { position: relative; width: var(--r-control-h); padding: 0; }
+		.r-btn-compact.r-btn-sm { width: var(--r-control-h-sm); }
+		.r-btn-compact.r-btn-lg { width: var(--r-control-h-lg); }
+		/* Hidden from view only: the label is the accessible name. */
+		.r-btn-compact > .r-btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	}
 	.r-btn-block { display: flex; width: 100%; }
 	.r-btn-toggle[aria-pressed=false] { --_fg: var(--r-fg-muted); }
 	.r-btn-toggle[aria-pressed=true] { --_bg: var(--r-brand-soft); --_fg: var(--r-brand-text); --_bd: color-mix(in oklab, var(--r-brand-text) 35%, transparent); }

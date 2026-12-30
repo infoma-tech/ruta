@@ -10,6 +10,8 @@ summary: Runs an action; with Href, navigates while looking like a button.
 - `Href` renders an `<a>`: use it when the button only takes the user to another page.
 - `IconButton` when there is no room for text (table rows, toolbars).
 - `ToggleButton` for an on/off state of one object (follow, pin, mute) where an icon says enough. Put it in the page header next to the object's other actions, not as a full-width button under its details.
+- `Compact` leaves only the icon on phones, for the main action in a crowded top bar. The label stays the accessible name.
+- For favorites use `IconStarFilled` with `IconOff: ruta.IconStar`: the star fills when pressed.
 
 Variants, from strongest to quietest: `Primary`, `Secondary` (default), `Ghost`, `LinkStyle`. Destructive actions use `Destructive` (filled) or `DangerQuiet` (text only, for rows and menus).
 

@@ -65,10 +65,13 @@ const (
 	IconMoreHorizontal IconName = "more-horizontal"
 	IconArrowLeft      IconName = "arrow-left"
 	IconInbox          IconName = "inbox"
+	IconStar           IconName = "star"
+	// IconStarFilled is the pressed state of IconStar in a ToggleButton.
+	IconStarFilled IconName = "star-filled"
 )
 
 // IconNone hides an icon where a component shows one by default (Callout).
 const IconNone IconName = "-"
 
 // IconNames lists every name Icon knows, in source order.
-var IconNames = []IconName{IconDashboard, IconUsers, IconBuilding, IconFileText, IconPhone, IconCreditCard, IconGauge, IconMessageSquare, IconPackage, IconShield, IconMap, IconCalendar, IconVote, IconMapPin, IconUserCog, IconGlobe, IconScroll, IconSettings, IconUser, IconHome, IconTicket, IconKey, IconLogout, IconSun, IconSmile, IconSparkles, IconBellOff, IconBell, IconAlertTriangle, IconCircleHelp, IconChevronDown, IconChevronRight, IconChevronLeft, IconReceipt, IconEye, IconEyeOff, IconMoon, IconMonitor, IconSearch, IconPlus, IconPencil, IconTrash, IconMenu, IconX, IconBan, IconCheck, IconCpu, IconCopy, IconDownload, IconPaperclip, IconSend, IconWallet, IconGift, IconHistory, IconInfo, IconCircleCheck, IconCircleX, IconMoreHorizontal, IconArrowLeft, IconInbox}
+var IconNames = []IconName{IconDashboard, IconUsers, IconBuilding, IconFileText, IconPhone, IconCreditCard, IconGauge, IconMessageSquare, IconPackage, IconShield, IconMap, IconCalendar, IconVote, IconMapPin, IconUserCog, IconGlobe, IconScroll, IconSettings, IconUser, IconHome, IconTicket, IconKey, IconLogout, IconSun, IconSmile, IconSparkles, IconBellOff, IconBell, IconAlertTriangle, IconCircleHelp, IconChevronDown, IconChevronRight, IconChevronLeft, IconReceipt, IconEye, IconEyeOff, IconMoon, IconMonitor, IconSearch, IconPlus, IconPencil, IconTrash, IconMenu, IconX, IconBan, IconCheck, IconCpu, IconCopy, IconDownload, IconPaperclip, IconSend, IconWallet, IconGift, IconHistory, IconInfo, IconCircleCheck, IconCircleX, IconMoreHorizontal, IconArrowLeft, IconInbox, IconStar, IconStarFilled}
