@@ -1,0 +1,31 @@
+package main
+
+import (
+	"github.com/infoma-tech/ruta"
+	"github.com/infoma-tech/ruta/ds"
+)
+
+func places(vm pageVM) ruta.TreeProps {
+	place := func(id, label string, icon ruta.IconName, inside ...ruta.TreeItem) ruta.TreeItem {
+		return ruta.TreeItem{ID: id, Label: label, Href: "#navigation", Icon: icon, Actions: placeActions(vm, label), Movable: true, Accepts: true, Items: inside}
+	}
+	a := place("a", vm.tr("Building A", "Будинок А"), ruta.IconBuilding,
+		place("a-1", vm.tr("Entrance 1", "Підʼїзд 1"), ruta.IconKey),
+		place("a-2", vm.tr("Entrance 2", "Підʼїзд 2"), ruta.IconKey,
+			place("a-2-roof", vm.tr("Roof and technical floor above entrance 2", "Дах і технічний поверх над підʼїздом 2"), ruta.IconHome)))
+	a.Items[0].Current, a.Items[1].Badge = true, "3"
+	b := place("b", vm.tr("Building B", "Будинок Б"), ruta.IconBuilding, place("b-1", vm.tr("Entrance 1", "Підʼїзд 1"), ruta.IconKey))
+	b.Collapsed, b.Badge = true, "12"
+	yard := ruta.TreeItem{ID: "yard", Label: vm.tr("Yard", "Двір"), Href: "#navigation", Icon: ruta.IconMap}
+	return ruta.TreeProps{ID: "places", Label: vm.tr("Places", "Місця"), Items: []ruta.TreeItem{a, b, yard}, Attrs: ds.On("ruta:tree-move", movedToast(vm))}
+}
+
+func movedToast(vm pageVM) string {
+	return "document.dispatchEvent(new CustomEvent('ruta:toast', { detail: { tone: 'info', message: '" +
+		vm.tr("Your application would move it now.", "Тут ваш застосунок перемістив би його.") + "' } }))"
+}
+
+templ placeActions(vm pageVM, label string) {
+	@ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconPlus, Size: ruta.Small, Label: vm.tr("Add to ", "Додати в ") + label})
+	@ruta.IconButton(ruta.IconButtonProps{Icon: ruta.IconTrash, Size: ruta.Small, Label: vm.tr("Delete ", "Видалити ") + label})
+}

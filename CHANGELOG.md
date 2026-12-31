@@ -2,6 +2,20 @@
 
 Until v1.0.0, a minor version can contain breaking changes. They are listed first.
 
+## v0.8.0 (2026-12-31)
+
+A tree. No breaking changes.
+
+### New components
+
+- `Tree` shows links inside links: folders, categories, buildings with their entrances. Rows have an icon, a counter, a current state and actions, and can be collapsed; with an `ID` the browser remembers that. Arrow keys move between rows.
+- Rows with `Movable` can be dragged onto rows with `Accepts` and out to the top level, which sends `ruta:tree-move`. `ruta:tree-drag` and `ruta:tree-drop` let the application drop anything else on a row, such as ticked messages on a folder.
+
+### Additions
+
+- `Locale` has `TreeItems` and `TreeTop`. Fill them in your own locales.
+- A new stylesheet module, `tree` (`CSSTree`), and a runtime module, `tree.js`.
+
 ## v0.7.0 (2026-12-30)
 
 Components for working through a list of records: a split view, list rows with selection, files and keyboard shortcuts. No breaking changes.

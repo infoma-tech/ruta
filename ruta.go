@@ -170,6 +170,7 @@ const (
 	CSSTable     CSSModule = "table"
 	CSSPanels    CSSModule = "panels"
 	CSSList      CSSModule = "list"
+	CSSTree      CSSModule = "tree"
 	CSSShell     CSSModule = "shell"
 	CSSLayout    CSSModule = "layout"
 	CSSUtilities CSSModule = "utilities"

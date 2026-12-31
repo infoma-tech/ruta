@@ -1,0 +1,64 @@
+/* ruta/tree.css — Tree */
+@layer ruta.components {
+	.r-tree, .r-tree ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .125rem; }
+	.r-tree ul { margin-top: .125rem; padding-inline-start: var(--r-tree-indent, var(--r-space-4)); }
+	.r-tree-row { position: relative; display: flex; align-items: center; border-radius: var(--r-radius-md); --_bg: transparent; }
+	.r-tree-link {
+		flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--r-space-2); min-height: 2.25rem; padding-inline: var(--r-space-3);
+		border-radius: inherit; background: var(--_bg); color: var(--r-fg-muted); font-weight: var(--r-weight-medium); text-decoration: none;
+	}
+	.r-tree-link > .r-icon { flex: none; font-size: 1.125rem; }
+	.r-tree-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.r-tree-row:hover { --_bg: var(--r-surface-2); }
+	.r-tree-row:hover > .r-tree-link { color: var(--r-fg); }
+	.r-tree-row:has(> [aria-current]) { --_bg: var(--r-brand-soft); }
+	.r-tree-row > .r-tree-link[aria-current] { color: var(--r-brand-text); }
+	/* Without this Safari drags every link. */
+	.r-tree-link[draggable=false] { -webkit-user-drag: none; }
+
+	/* The toggle lies over the start of the link; rows without one keep its
+	   place, so that icons line up. */
+	.r-tree-branched .r-tree-link { padding-inline-start: 1.75rem; }
+	.r-tree-toggle { position: absolute; inset-block: 0; inset-inline-start: 0; display: flex; }
+	.r-tree-toggle > summary { display: grid; place-items: center; width: 1.625rem; height: 100%; border-radius: var(--r-radius-md); color: var(--r-fg-muted); list-style: none; cursor: pointer; }
+	.r-tree-toggle > summary::-webkit-details-marker { display: none; }
+	.r-tree-toggle > summary:hover { color: var(--r-fg); }
+	.r-tree-toggle > summary:focus-visible { outline-offset: -2px; }
+	.r-tree-toggle .r-icon { transition: rotate var(--r-duration) var(--r-ease); }
+	.r-tree-toggle:dir(rtl) .r-icon { scale: -1 1; }
+	.r-tree-toggle[open] .r-icon { rotate: 90deg; }
+	.r-tree-toggle:dir(rtl)[open] .r-icon { rotate: -90deg; }
+	.r-tree-row:has(> .r-tree-toggle:not([open])) + ul { display: none; }
+	/* The current page is in here, out of sight. */
+	.r-tree li:has(> ul [aria-current]) > .r-tree-row > .r-tree-toggle:not([open]) > summary { color: var(--r-brand-text); }
+
+	.r-tree-actions { flex: none; display: flex; }
+	@media (hover: hover) and (pointer: fine) {
+		/* In place of the counter and over the end of a long name, on the color of the row. */
+		.r-tree-actions {
+			position: absolute; inset-block: 0; inset-inline-end: 0; align-items: center; padding-inline-end: var(--r-space-1);
+			border-radius: inherit; background: linear-gradient(var(--_bg) 0 0), var(--r-surface);
+			/* Not opacity: what is clipped is neither in the way of the pointer nor over the text. */
+			clip-path: inset(100%);
+		}
+		.r-tree-row:hover > .r-tree-actions, .r-tree-actions:focus-within { clip-path: none; }
+		.r-tree-row:has(> .r-tree-actions):hover .r-count, .r-tree-row:has(> .r-tree-actions:focus-within) .r-count { visibility: hidden; }
+	}
+
+	/* ── Dragging ── */
+	.r-tree-drop { outline: 2px dashed var(--r-brand); outline-offset: -2px; --_bg: var(--r-brand-soft); }
+	.r-tree-drop > .r-tree-link { color: var(--r-brand-text); }
+	.r-tree-top { display: none; padding: var(--r-space-2) var(--r-space-3); border: 1px dashed var(--r-border); border-radius: var(--r-radius-md); color: var(--r-fg-muted); font-size: var(--r-text-sm); }
+	.r-tree-moving > .r-tree-top { display: block; }
+	.r-tree-top.r-tree-drop { background: var(--r-brand-soft); color: var(--r-brand-text); }
+	/* Above the page: the browser takes its picture for the pointer. */
+	.r-tree-note {
+		position: fixed; inset: -10rem auto auto 0; max-width: 20rem; padding: var(--r-space-2) var(--r-space-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+		border: 1px solid var(--r-border); border-radius: var(--r-radius-md); background: var(--r-surface); color: var(--r-fg); font-size: var(--r-text-sm);
+	}
+
+	@media (forced-colors: active) {
+		.r-tree-row:has(> [aria-current]) > .r-tree-link { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+		.r-tree-row:has(> [aria-current]) > .r-tree-toggle > summary { color: HighlightText; forced-color-adjust: none; }
+	}
+}

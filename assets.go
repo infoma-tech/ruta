@@ -26,7 +26,7 @@ func (m CSSModule) path() string { return "css/" + string(m) + ".css" }
 // (always including "tokens") in any order: see HeadProps.CSSModules.
 var CSSModules = []CSSModule{
 	CSSTokens, CSSReset, CSSBase,
-	CSSButton, CSSBadge, CSSFeedback, CSSSurface, CSSForm, CSSPicker, CSSOverlay, CSSNav, CSSTable, CSSPanels, CSSShell, CSSLayout, CSSList,
+	CSSButton, CSSBadge, CSSFeedback, CSSSurface, CSSForm, CSSPicker, CSSOverlay, CSSNav, CSSTable, CSSPanels, CSSShell, CSSLayout, CSSList, CSSTree,
 	CSSUtilities,
 }
 

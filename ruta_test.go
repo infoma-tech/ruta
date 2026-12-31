@@ -57,6 +57,8 @@ func TestRequiredPropsRefuseToRender(t *testing.T) {
 		"SplitView":       ruta.SplitView(ruta.SplitViewProps{}),
 		"SplitViewDetail": ruta.SplitView(ruta.SplitViewProps{ListLabel: "Requests", Detail: templ.Raw("open")}),
 		"ListRow":         ruta.ListRow(ruta.ListRowProps{Href: "/requests/1"}),
+		"TreeItem":        ruta.Tree(ruta.TreeProps{Items: []ruta.TreeItem{{Label: "Work"}}}),
+		"TreeMovable":     ruta.Tree(ruta.TreeProps{Items: []ruta.TreeItem{{Label: "Work", Href: "/work", Movable: true}}}),
 		"AppShell":        ruta.AppShell(ruta.AppShellProps{TabBar: []ruta.NavItem{{Label: "Home", Href: "/", Icon: ruta.IconHome}}}),
 	}
 	for name, c := range cases {
@@ -346,4 +348,30 @@ func TestFileListRemovesByName(t *testing.T) {
 	require.NotContains(t, html, `aria-label="Remove b.pdf"`)
 	require.Contains(t, html, `aria-label="Files"`)
 	require.Empty(t, render(t, context.Background(), ruta.FileList(ruta.FileListProps{})))
+}
+
+func TestTreeOpensTheRowsAroundTheCurrentOne(t *testing.T) {
+	tree := func(current bool) string {
+		return render(t, context.Background(), ruta.Tree(ruta.TreeProps{Items: []ruta.TreeItem{
+			{Label: "Work", Href: "/work", Collapsed: true, Items: []ruta.TreeItem{{Label: "Bills", Href: "/bills", Current: current}}},
+		}}))
+	}
+	require.Contains(t, tree(true), `<details class="r-tree-toggle" open`)
+	require.Contains(t, tree(true), `aria-current="page"`)
+	require.NotContains(t, tree(false), `<details class="r-tree-toggle" open`)
+	require.Contains(t, tree(false), `<summary aria-label="Items in Work">`)
+}
+
+func TestTreeCanBeDraggedOnlyWhereItSaysSo(t *testing.T) {
+	plain := render(t, context.Background(), ruta.Tree(ruta.TreeProps{Items: []ruta.TreeItem{{Label: "Work", Href: "/work"}}}))
+	require.NotContains(t, plain, "draggable")
+	require.NotContains(t, plain, "r-tree-top")
+
+	html := render(t, context.Background(), ruta.Tree(ruta.TreeProps{Items: []ruta.TreeItem{
+		{Label: "Inbox", Href: "/inbox", ID: "inbox", Accepts: true},
+		{Label: "Work", Href: "/work", ID: "work", Movable: true},
+	}}))
+	require.Contains(t, html, `data-ruta-tree-id="inbox" data-ruta-tree-accepts draggable="false"`)
+	require.Contains(t, html, `data-ruta-tree-id="work" draggable="true"`)
+	require.Contains(t, html, "Drop here for the top level")
 }

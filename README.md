@@ -62,6 +62,8 @@ Every screenshot comes from the showcase (`make screenshots`) and follows your G
 | <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dialog-dark.png">   <img src="docs/images/dialog-light.png" alt="Modal dialog with a form"> </picture> | <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/command-palette-dark.png">   <img src="docs/images/command-palette-light.png" alt="Command palette filtering actions"> </picture> |
 | **Tables** | **Feedback** |
 | <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/tables-dark.png">   <img src="docs/images/tables-light.png" alt="Table with filter, statuses, amounts and pagination"> </picture> | <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/feedback-dark.png">   <img src="docs/images/feedback-light.png" alt="Callouts in four tones and an empty state"> </picture> |
+| **Tree** | |
+| <picture>   <source media="(prefers-color-scheme: dark)" srcset="docs/images/tree-dark.png">   <img src="docs/images/tree-light.png" alt="Tree of buildings and entrances with collapsed rows, counters and the current row"> </picture> | |
 
 ## Components
 
@@ -113,6 +115,7 @@ Every component has a usage page in English and Ukrainian (`ruta docs <page>`), 
 | Component | What it does |
 | --- | --- |
 | [Tabs, Pagination](docs/components/tabs.md) | Link-based tabs and view switches, and server-side pagination. |
+| [Tree](docs/components/tree.md) | Links inside links (folders, categories, buildings): collapsed rows are remembered, each row can have a counter and actions, and rows, or anything else on the page, can be dragged onto them. |
 | [Stepper](docs/components/stepper.md) | Progress through a multi-step form or process. |
 
 ### Overlays and feedback

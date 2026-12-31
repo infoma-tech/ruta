@@ -56,7 +56,13 @@ type Locale struct {
 	// Unread marks a ListRow for screen readers.
 	Unread string
 	// SelectedItems names the actions for ticked rows in a PaneHead.
-	SelectedItems      string
+	SelectedItems string
+	// TreeItems names the button that shows and hides the rows inside a row of
+	// a Tree: "Items in Building A".
+	TreeItems func(name string) string
+	// TreeTop is shown while a row of a Tree is dragged: the place to drop it
+	// to move it out of all others.
+	TreeTop            string
 	Files              string
 	CommandPlaceholder string
 
@@ -115,6 +121,8 @@ var English = Locale{
 	Unread:              "Unread",
 	SelectedItems:       "Selected items",
 	Files:               "Files",
+	TreeItems:           func(name string) string { return "Items in " + name },
+	TreeTop:             "Drop here for the top level",
 	CommandPlaceholder:  "Search pages and actions…",
 	UnreadCount: func(n int) string {
 		if n == 0 {
@@ -172,6 +180,8 @@ var Ukrainian = Locale{
 	Unread:              "Непрочитане",
 	SelectedItems:       "Вибране",
 	Files:               "Файли",
+	TreeItems:           func(name string) string { return "Вміст: " + name },
+	TreeTop:             "Відпустіть тут, щоб винести на верхній рівень",
 	CommandPlaceholder:  "Пошук сторінки або дії…",
 	UnreadCount: func(n int) string {
 		if n == 0 {

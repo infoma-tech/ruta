@@ -21,5 +21,6 @@ import * as daterange from './daterange.js';
 import * as hint from './hint.js';
 import * as command from './command.js';
 import * as nav from './nav.js';
+import * as tree from './tree.js';
 
-for (const m of [polyfills, theme, dialog, confirm, copy, toast, table, filter, reveal, menu, combobox, tags, emoji, phone, pin, daterange, hint, command, nav]) m.init();
+for (const m of [polyfills, theme, dialog, confirm, copy, toast, table, filter, reveal, menu, combobox, tags, emoji, phone, pin, daterange, hint, command, nav, tree]) m.init();

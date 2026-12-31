@@ -1,0 +1,133 @@
+package ruta
+
+import (
+	"slices"
+	"strconv"
+)
+
+// TreeItem is one row of a Tree, with the rows inside it.
+type TreeItem struct {
+	// Label and Href are required: the row is a link.
+	Label string
+	Href  string
+	Icon  IconName
+	// Badge is a counter at the end of the row; empty hides it.
+	Badge string
+	// Current marks the page that is open. The rows around it start open.
+	Current bool
+	// Actions are IconButtons about this row. With a mouse they show over the
+	// end of the row on hover and focus, on touch screens always.
+	Actions templ.Component
+	// Items are the rows inside; Collapsed starts with them hidden.
+	Items     []TreeItem
+	Collapsed bool
+	// ID names the row in events and remembers whether it is collapsed.
+	// Required with Movable and Accepts.
+	ID string
+	// Movable rows can be dragged onto rows with Accepts, and out to the top
+	// level. The drop sends ruta:tree-move; moving is up to the application.
+	Movable bool
+	Accepts bool
+	// Attrs go on the link.
+	Attrs templ.Attributes
+}
+
+func (it TreeItem) hasCurrent() bool {
+	return it.Current || slices.ContainsFunc(it.Items, TreeItem.hasCurrent)
+}
+
+func (it TreeItem) hasMovable() bool {
+	return it.Movable || slices.ContainsFunc(it.Items, TreeItem.hasMovable)
+}
+
+// TreeProps configures Tree.
+type TreeProps struct {
+	// ID remembers in the browser which rows are collapsed. Without it they
+	// start as the server says.
+	ID string
+	// Label names the tree for screen readers. Leave it empty when the
+	// navigation or section around the tree already has the same name.
+	Label string
+	Items []TreeItem
+	Attrs templ.Attributes
+}
+
+// Tree shows links inside links: folders, categories, buildings with their
+// entrances. Rows can be collapsed, have actions and be dragged onto each
+// other. For the main navigation of an application use AppShell.
+templ Tree(p TreeProps) {
+	{{ movable := slices.ContainsFunc(p.Items, TreeItem.hasMovable) }}
+	<ul
+		class={ cls("r-tree", when(slices.ContainsFunc(p.Items, func(it TreeItem) bool { return len(it.Items) > 0 }), "r-tree-branched"), attrClass(p.Attrs)) }
+		role="list"
+		if p.ID != "" {
+			id={ p.ID }
+		}
+		if p.Label != "" {
+			aria-label={ p.Label }
+		}
+		{ withoutClass(p.Attrs)... }
+	>
+		for _, it := range p.Items {
+			@treeItem(it, movable)
+		}
+		if movable {
+			<li class="r-tree-top" aria-hidden="true">{ LocaleFrom(ctx).TreeTop }</li>
+		}
+	</ul>
+}
+
+templ treeItem(it TreeItem, movable bool) {
+	if it.Label == "" || it.Href == "" {
+		@missing("TreeItem", "Label and Href", "the row is a link and its label is the name")
+	} else if it.ID == "" && (it.Movable || it.Accepts) {
+		@missing("TreeItem", "ID", "events name the rows by it")
+	} else {
+		<li>
+			<div class="r-tree-row">
+				<a
+					class={ cls("r-tree-link", attrClass(it.Attrs)) }
+					href={ templ.SafeURL(it.Href) }
+					if it.Current {
+						aria-current="page"
+					}
+					if it.ID != "" {
+						data-ruta-tree-id={ it.ID }
+					}
+					data-ruta-tree-accepts?={ it.Accepts }
+					if movable {
+						draggable={ strconv.FormatBool(it.Movable) }
+					}
+					{ withoutClass(it.Attrs)... }
+				>
+					if it.Icon != "" {
+						@Icon(it.Icon)
+					}
+					<span class="r-tree-label">{ it.Label }</span>
+					if it.Badge != "" {
+						<span class="r-count">{ it.Badge }</span>
+					}
+				</a>
+				if len(it.Items) > 0 {
+					<details class="r-tree-toggle" open?={ !it.Collapsed || slices.ContainsFunc(it.Items, TreeItem.hasCurrent) } data-preserve-attr="open">
+						<summary aria-label={ LocaleFrom(ctx).TreeItems(it.Label) }>
+							@Icon(IconChevronRight)
+						</summary>
+					</details>
+				}
+				if hasSlot(it.Actions) {
+					<div class="r-tree-actions">
+						@it.Actions
+					</div>
+				}
+			</div>
+			if len(it.Items) > 0 {
+				<ul role="list">
+					for _, in := range it.Items {
+						@treeItem(in, movable)
+					}
+				</ul>
+			}
+		</li>
+	}
+}

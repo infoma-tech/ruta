@@ -423,6 +423,11 @@ templ navigation(vm pageVM) {
 			{Label: vm.tr("Accruals", "Нарахування"), Href: "#navigation", Active: true},
 			{Label: vm.tr("Balances", "Баланси"), Href: "#navigation"},
 		}})
+		@ruta.Grid(ruta.GridProps{}) {
+			@ruta.Card(ruta.CardProps{Title: vm.tr("Places", "Місця")}) {
+				@ruta.Tree(places(vm))
+			}
+		}
 	}
 }
 

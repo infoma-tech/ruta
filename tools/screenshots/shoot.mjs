@@ -22,6 +22,7 @@ const shots = [
     await input.click();
     await page.waitForTimeout(200);
   } },
+  { name: 'tree', section: '#navigation .r-card' },
   { name: 'tables', section: '#tables' },
   { name: 'feedback', section: '#feedback' },
   { name: 'dialog', before: async (page) => {
