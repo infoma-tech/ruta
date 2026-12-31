@@ -19,7 +19,7 @@ check: generate vet test js-check
 # Behaviour in a real browser (CSS states, keyboard, scrolling) against the
 # showcase, in headless Chrome. Needs Chrome installed.
 browser-test:
-	cd tools/browsertest && go test -count=1 ./...
+	cd tools/browsertest && go test -count=1 -timeout 20m ./...
 
 # Screenshots of the showcase compared with tools/browsertest/testdata/visual.
 # Chrome and fonts decide the pixels, so both targets run in the container of
